@@ -65,5 +65,14 @@ def test_taxels_slip_from_the_edge_and_do_not_creep() -> None:
 
 
 @pytest.mark.physics
-def test_rigid_elements_creep_below_the_friction_limit() -> None:
-    assert creep_rate(rigid_elements()) > 1e-4
+def test_rigid_elements_report_sliding_without_any_motion() -> None:
+    """Which rigid contacts sit at the limit is the solver's choice, not partial slip."""
+    curve = ramp(rigid_elements())
+    assert curve.at(0.5) > 0.3
+    assert curve.shift_m[curve.load < 0.95].max() < 1e-9
+
+
+@pytest.mark.physics
+def test_the_pads_hold_a_constant_load_without_creep() -> None:
+    for build in (flat_pad, rigid_elements):
+        assert abs(creep_rate(build())) < 1e-9

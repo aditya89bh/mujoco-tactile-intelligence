@@ -52,6 +52,9 @@ def _base(timestep_s: float) -> mujoco.MjSpec:
     body.mass, body.inertia, body.ipos = 0.3, (1e-3, 1e-3, 1e-3), (0.0, 0.0, 0.0)
     slide = mujoco.mjtJoint.mjJNT_SLIDE
     body.add_joint(name="shear", type=slide, axis=[1, 0, 0])
+    # Unloaded, but needed: without any motion along y a contact's friction block is
+    # singular, and MuJoCo's noslip solver then leaves the contact uncorrected.
+    body.add_joint(name="side", type=slide, axis=[0, 1, 0])
     body.add_joint(name="press", type=slide, axis=[0, 0, 1], damping=[20, 0, 0])
     body.add_geom(
         name="object",
@@ -171,6 +174,7 @@ def flex_slab(
         <body name="object" pos="0 0 {CURVATURE_M + 0.0005}">
           <inertial pos="0 0 0" mass="0.3" diaginertia="1e-3 1e-3 1e-3"/>
           <joint name="shear" type="slide" axis="1 0 0"/>
+          <joint name="side" type="slide" axis="0 1 0"/>
           <joint name="press" type="slide" axis="0 0 1" damping="20"/>
           <geom name="object" type="sphere" size="{CURVATURE_M}" contype="1" conaffinity="0"
                 priority="1" condim="3" friction="{FRICTION} 0.005 0.0001" solref="0.002 1"
