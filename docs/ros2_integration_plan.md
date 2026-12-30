@@ -1,7 +1,8 @@
 # ROS 2 Jazzy integration plan
 
 For Phase 08. **No ROS 2 code exists yet and nothing here has been tested.** This
-page fixes the boundaries that Phase 01 code already respects.
+page fixes the boundaries that the code already respects. Names, frames and interfaces
+for the Panda are in [franka_integration.md](franka_integration.md#preparation-for-ros-2).
 
 ## Principle
 

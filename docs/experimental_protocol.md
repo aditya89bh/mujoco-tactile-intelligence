@@ -22,6 +22,9 @@ claim is made across platforms or versions; manifests record both.
 Only `held` counts as success. The 1 mm threshold is about 280 times the largest
 creep measured at 1.5 times the required force.
 
+On the arm, success also requires that the object pivots by at most 0.05 rad
+([protocol](baseline_evaluation_protocol.md)).
+
 ## Data splits
 
 | Split | Seeds | Use |

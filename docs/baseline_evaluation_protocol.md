@@ -96,4 +96,4 @@ Proportions carry 95 % Wilson intervals.
 
 ## Changes after the first run
 
-None.
+None. Results: [Phase 02 report](phase_02_report.md#6-c0-against-c1).

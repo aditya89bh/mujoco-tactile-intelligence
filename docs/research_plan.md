@@ -61,8 +61,8 @@ Commit counts are planning estimates, not quotas.
 
 | Phase | Content | Estimate | Exit criterion |
 | --- | --- | --- | --- |
-| 01 | Repository, gripper bench, C0 and C1 | 25 | Friction limits match theory; paired baselines |
-| 02 | Industrial tactile laboratory with a Franka Panda | 25 | Bench results reproduced on the arm |
+| 01 (done) | Repository, gripper bench, C0 and C1 | 25 | Friction limits match theory; paired baselines |
+| 02 (done) | Industrial tactile laboratory with a Franka Panda | 25 | Bench results reproduced on the arm |
 | 03 | Tactile sensing and contact physics | 35 | Taxel array validated against contact truth |
 | 04 | Slip detection and signal processing | 30 | Detectors scored on labelled episodes |
 | 05 | Adaptive controllers C2-C4 and the oracle | 35 | Tuned on the tuning split only |

@@ -5,28 +5,34 @@ objects without dropping or over-squeezing them? This repository studies that qu
 in [MuJoCo](https://mujoco.org), with strong conventional baselines and negative
 results included.
 
-> **Status: Phase 01 of 12, simulation only.** There is a validated gripper bench and
-> two baseline controllers. Slip detection, tactile arrays, adaptive control, the
-> three industrial stations and ROS 2 are planned, not implemented. Nothing here has
-> been compared with hardware.
+> **Status: Phase 02 of 12, simulation only.** There is a validated gripper bench, a
+> Franka Panda in an industrial laboratory cell and two baseline controllers. Slip
+> detection, tactile arrays, adaptive control, two further stations and ROS 2 are planned,
+> not implemented. Nothing here has been compared with hardware.
 
-![Gripper bench holding a cuboid, with contact forces](docs/figures/bench.png)
+![Panda in the tactile laboratory](docs/media/laboratory_overview.png)
+
+Videos: [pick and place](docs/media/pick_and_place.mp4) ·
+[push resisted](docs/media/disturbance_held.mp4) ·
+[push, drop and recovery](docs/media/disturbance_drop.mp4)
 
 ## Findings so far
 
-1. **The bench reproduces Coulomb friction.** In 27 combinations of shape, mass and
-   friction, the smallest force that lifts an object is 0.95-0.98 of the analytical
-   requirement at peak acceleration.
-2. **Closed-loop force control regulates force much better but does not hold measurably
-   more objects.** With an uncalibrated drive, C1 cuts the hold-force error at a 20 N
-   target from 1.5 N to 0.0002 N. Across 60 paired scenarios per setting, no difference
-   in success was detected. What decides success is whether the setpoint suits the
-   object, and neither baseline can adapt it.
-3. **Default-looking contact settings can fake slip signals.** With a stiff pad, the
-   normal force chatters by up to 127 % of the command while an object slides. A slip
-   detector could learn that artefact. The bench uses a compliant pad that avoids it.
+1. **The simulation reproduces Coulomb friction, on the bench and on the arm.** The
+   smallest force that holds an object is 0.95-0.99 of the analytical requirement in the
+   same 27 cases.
+2. **A moving arm needs a correction that MuJoCo leaves out.** Its contacts ignore a
+   velocity term of rotating joints. A firmly held object then creeps by up to 2 mm during
+   transport, which looks like slip. With the term restored, 3 µm remain.
+3. **Closed-loop force control regulates force much better but does not hold measurably
+   more objects.** On the arm at 20 N, the fixed-effort baseline kept 227 and the force
+   loop 225 of 240 scenarios. The setpoint decides, and neither baseline can adapt it.
+4. **Contact settings can fake slip signals.** A stiff pad chatters while an object
+   slides, and a pad of many rigid points reports sliding contacts under an object that
+   does not move.
 
-Details: [Phase 01 report](docs/phase_01_report.md).
+Details: [Phase 02 report](docs/phase_02_report.md),
+[Phase 01 report](docs/phase_01_report.md).
 
 ## Quick start
 
@@ -48,7 +54,18 @@ episode on Linux:
 uv run tactile-bench view configs/disturbed_hold.toml
 ```
 
-macOS needs MuJoCo's own launcher:
+Run a task with the Panda, or save it as an annotated video (needs `ffmpeg`; headless
+Linux also needs `MUJOCO_GL=egl` and Mesa):
+
+```bash
+uv run tactile-bench lab configs/laboratory/pick_and_place.toml
+```
+
+```bash
+uv run tactile-bench lab configs/laboratory/pick_and_place.toml --video lab.mp4
+```
+
+macOS needs MuJoCo's own launcher for the viewer:
 
 ```bash
 uv run mjpython -m tactile_intelligence view configs/disturbed_hold.toml
@@ -68,10 +85,15 @@ scripts/check.sh
 | [Architecture](docs/architecture.md) | Packages, boundaries, technical decisions |
 | [Physics assumptions](docs/physics_assumptions.md) | Conventions, solver settings, known artefacts |
 | [Experimental protocol](docs/experimental_protocol.md) | Outcomes, splits, statistics, reproduction |
-| [Environment design](docs/environment_design.md) | Proposed stations and asset licences |
+| [Environment design](docs/environment_design.md) | The laboratory, proposed stations, asset licences |
 | [ROS 2 plan](docs/ros2_integration_plan.md) | Proposed Jazzy integration |
-| [Phase 01 report](docs/phase_01_report.md) | Results, limitations, open questions |
+| [Panda integration](docs/franka_integration.md) | Model, frames, control, failure handling, ROS 2 preparation |
+| [Arm physics](docs/dynamic_physics_validation.md) | Validation under motion, the contact correction |
+| [Baseline protocol](docs/baseline_evaluation_protocol.md) | Rules fixed before the C0/C1 benchmark |
+| [Incipient slip](docs/incipient_slip_feasibility.md) | Which contact models could support it |
+| Reports: [01](docs/phase_01_report.md), [02](docs/phase_02_report.md) | Results, limitations, open questions |
 
 ## Licence
 
-[MIT](LICENSE). The repository contains no third-party assets.
+[MIT](LICENSE). The Franka Panda model is from MuJoCo Menagerie under Apache-2.0; see
+[third-party assets](src/tactile_intelligence/assets/README.md).
