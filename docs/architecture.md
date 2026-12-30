@@ -25,22 +25,36 @@ configs/laboratory/*.toml ─► ManipulationConfig ─► plan_task ─► moni
 | `config` | Validated, immutable configuration and its digest | no |
 | `interfaces` | `Observation`, `GripRequest`, `GripController` | no |
 | `simulation` | Model building, contact extraction, disturbances | yes |
-| `sensors` | Simulator signals to observations | yes |
+| `sensors` | Simulator signals to observations; tactile fingertip and its error stages | yes |
 | `controllers` | C0 and C1 | **no** (tested) |
 | `robot` | Panda model, kinematics, trajectories, joint control | yes |
-| `environments` | `GraspEnvironment`: the bench and the Panda cell | yes |
+| `environments` | `GraspEnvironment`: the bench and the Panda cell; the fingertip rig | yes |
 | `experiments` | Sequence, episode, manipulation tasks, trace, metrics, splits, statistics | no |
-| `analysis` | Friction limits, limit analysis, partial slip | no |
-| `studies` | Studies and figures | only `incipient_slip` |
+| `analysis` | Friction limits, brush contact patch, tactile estimates, slip labels | no |
+| `studies` | Studies and figures | only `incipient_slip` and `rig_experiments` |
 | `assets` | Vendored third-party models | no |
 
+## Tactile path
+
+```
+taxel springs ──┐
+load cell ──────┼─► TactileFingertip ─► SensorErrors ─► TactileFrame ─► Observation.tactile
+load cell ► brush ┘      (one source)     (off = ideal)        │
+                                                               └─► estimate_contact (pressure,
+contacts ─► TaxelTruth ─► PatchTruth ─► GroundTruth.patches        area, centre: derived)
+                              └─► SlipLabeller ─► label/ channels (never to a controller)
+```
+
+`TactileConfig.source` selects the source; consumers see the same `TactileFrame`. Its
+`source` field says whether the numbers are a simulated measurement or a model's guess.
+
 `experiments/provenance.py` imports MuJoCo only to record its version, and
-`visualisation.py` and `laboratory_media.py` use its viewer and renderer.
+`visualisation.py`, `laboratory_media.py` and `tactile_media.py` use its viewer and renderer.
 
 ## Boundary between observation and truth
 
-`Observation` holds gripper opening, closing speed and one tared three-axis force per
-fingertip. A physical gripper with fingertip load cells could supply all of them.
+`Observation` holds gripper opening, closing speed, one tared three-axis force per
+fingertip and, if configured, one tactile frame per fingertip. A physical gripper with fingertip load cells could supply all of them.
 Contacts, object pose, friction and slip live in `GroundTruth`.
 
 Two tests guard this. One parses the controllers' imports. The other pins the fields
@@ -78,4 +92,7 @@ recording are the same code for both. `GraspProbe` holds what they share.
 | Contact correction instead of stiffer contacts | Drift in the hand came from a missing term. A stiffer pad would have hidden it and brought back the chatter |
 | Plan completely, then move | An impossible task fails before anything moves |
 | Decoration lives in one module | Physics studies compile without it, and a test proves it has no effect |
+| Taxels on springs, not a flexible body | Flex does not work with the noslip solver ([feasibility](incipient_slip_feasibility.md)) |
+| Contact pairs for taxels | Only pairs can regularise friction differently from the normal direction |
+| Slip labels from motion, readings from springs | A detector must not be scored against its own input |
 | No C++ yet | Nothing so far needs it. It arrives with the `ros2_control` plugins |

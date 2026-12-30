@@ -2,7 +2,7 @@
 
 Research on tactile slip detection and grip-force control in MuJoCo. Work goes one
 phase at a time and stops for review at each phase boundary. The current state is in
-`docs/phase_02_report.md`; the roadmap is in `docs/research_plan.md`.
+`docs/phase_03_report.md`; the roadmap is in `docs/research_plan.md`.
 
 ## Rules
 
@@ -12,8 +12,11 @@ phase at a time and stops for review at each phase boundary. The current state i
   before the final evaluation (`experiments/scenarios.py`).
 - Fix selection rules before running a study. If nothing qualifies, report it and
   change the design, not the rule.
-- Do not change contact or solver parameters to improve a result. The one physics
-  addition since Phase 01 is `simulation/contact_bias.py`.
+- Do not change contact or solver parameters to improve a result. Additions since Phase 01:
+  `simulation/contact_bias.py`, and the optional fingertip in `simulation/taxels.py`, whose
+  gates are in `docs/tactile_physics_validation.md`. Run them again after touching it.
+- Slip labels (`label/`, `GroundTruth.patches`) are privileged. The brush model is a
+  reference, not a measurement. Never use the grip-force rise during slip as a signal.
 - Decoration (`simulation/decoration.py`) must never affect the physics; a test checks it.
 - Report negative results. Simulated contact force is not a tactile measurement, and
   excessive force is a damage-risk proxy only.
