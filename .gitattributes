@@ -1,0 +1,2 @@
+# Vendored files stay byte-identical, whatever the platform.
+src/tactile_intelligence/assets/franka_emika_panda/** -text linguist-vendored

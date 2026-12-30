@@ -16,3 +16,4 @@ MUJOCO_LOG.TXT
 runs/
 *.npz
 *.mp4
+!docs/media/*.mp4
