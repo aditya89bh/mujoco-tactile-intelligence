@@ -35,6 +35,7 @@ STUDIES = {
     "signal-processing": ("phase_04", "signal_processing"),
     "slip-detection": ("phase_04", "slip_detection"),
     "grip-response": ("phase_04", "grip_response"),
+    "false-alarms": ("phase_04", "false_alarms"),
 }
 
 

@@ -156,3 +156,22 @@ def test_figures_are_drawn_from_the_committed_results(tmp_path: Path) -> None:
 
     slip_figures.run(RESULTS, tmp_path)
     assert len(list(tmp_path.glob("*.png"))) == 11
+
+
+@pytest.mark.skipif(not RESULTS.exists(), reason="results not generated")
+def test_listed_false_alarms_match_the_reported_rate() -> None:
+    def rows(name: str) -> list[dict[str, str]]:
+        with (RESULTS / name).open() as file:
+            return list(csv.DictReader(file))
+
+    listed = [
+        r for r in rows("false_alarms.csv")
+        if (r["condition"], r["detector"], r["point"]) == ("moderate", "D3 distribution", "risk")
+    ]  # fmt: skip
+    [reported] = [
+        r for r in rows("detector_validation.csv")
+        if (r["condition"], r["detector"], r["point"]) == ("moderate", "D3 distribution", "risk")
+    ]  # fmt: skip
+    far = sum(r["near_limit"] == "False" for r in listed)
+    ratio = float(reported["unjustified_per_min"]) / float(reported["false_per_min"])
+    assert far / len(listed) == pytest.approx(ratio, abs=1e-6)
