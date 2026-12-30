@@ -1,0 +1,12 @@
+# The same object held with about half the force that friction needs.
+name = "object_drop"
+
+[object]
+shape = "cuboid"
+size_m = [0.05, 0.05, 0.08]
+mass_kg = 0.3
+friction = 0.5
+
+[controller]
+kind = "c0_fixed"
+target_force_n = 1.5

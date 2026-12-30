@@ -1,0 +1,320 @@
+"""Immutable, validated experiment configuration.
+
+Units are SI throughout: metres, kilograms, seconds, newtons, radians. Grip force
+always means the normal force *per finger*, not the sum over both fingers.
+"""
+
+from __future__ import annotations
+
+import dataclasses
+import hashlib
+import json
+import math
+import tomllib
+import types
+import typing
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Literal
+
+ObjectShape = Literal["cuboid", "cylinder", "sphere"]
+DisturbanceShape = Literal["step", "half_sine"]
+ControllerKind = Literal["c0_fixed", "c1_force"]
+FrictionCone = Literal["elliptic", "pyramidal"]
+
+Vector3 = tuple[float, float, float]
+
+
+def _require(condition: bool, message: str) -> None:
+    if not condition:
+        raise ValueError(message)
+
+
+def _require_positive(owner: object, *names: str) -> None:
+    for name in names:
+        value = getattr(owner, name)
+        _require(math.isfinite(value) and value > 0, f"{name} must be positive, got {value}")
+
+
+def _require_non_negative(owner: object, *names: str) -> None:
+    for name in names:
+        value = getattr(owner, name)
+        _require(math.isfinite(value) and value >= 0, f"{name} must be >= 0, got {value}")
+
+
+@dataclass(frozen=True)
+class SolverConfig:
+    """MuJoCo solver settings; see docs/physics_assumptions.md for the evidence."""
+
+    timestep_s: float = 0.001
+    cone: FrictionCone = "elliptic"
+    impratio: float = 10.0
+    noslip_iterations: int = 10
+    iterations: int = 100
+    gravity_m_s2: float = 9.81
+
+    def __post_init__(self) -> None:
+        _require_positive(self, "timestep_s", "impratio", "iterations")
+        _require_non_negative(self, "noslip_iterations", "gravity_m_s2")
+        _require(self.timestep_s <= 0.005, "timestep_s must be at most 0.005")
+
+
+@dataclass(frozen=True)
+class ContactConfig:
+    """Fingertip-object contact compliance.
+
+    ``time_constant_s`` and ``damping_ratio`` are MuJoCo ``solref``. They are
+    numerical choices, not a calibrated model of an elastomer.
+    """
+
+    time_constant_s: float = 0.005
+    damping_ratio: float = 1.0
+    impedance_min: float = 0.95
+    impedance_max: float = 0.99
+    impedance_width_m: float = 0.001
+    torsional_friction_m: float = 0.005
+    rolling_friction_m: float = 0.0001
+
+    def __post_init__(self) -> None:
+        _require_positive(self, "time_constant_s", "damping_ratio", "impedance_width_m")
+        _require_non_negative(self, "torsional_friction_m", "rolling_friction_m")
+        _require(
+            0 < self.impedance_min <= self.impedance_max < 1,
+            "impedances must satisfy 0 < impedance_min <= impedance_max < 1",
+        )
+
+
+@dataclass(frozen=True)
+class ObjectConfig:
+    """A rigid test object.
+
+    ``size_m`` is (width along the closing axis, depth, height) for a cuboid,
+    (diameter, height) for an upright cylinder and (diameter,) for a sphere.
+    ``friction`` is the pad-object sliding coefficient; the object's value takes
+    priority, so it is exactly the coefficient the contact uses.
+    ``inertia_kg_m2`` overrides the uniform-density principal moments.
+    """
+
+    shape: ObjectShape = "cuboid"
+    size_m: tuple[float, ...] = (0.05, 0.05, 0.08)
+    mass_kg: float = 0.3
+    friction: float = 0.5
+    inertia_kg_m2: Vector3 | None = None
+
+    def __post_init__(self) -> None:
+        expected = {"cuboid": 3, "cylinder": 2, "sphere": 1}[self.shape]
+        _require(
+            len(self.size_m) == expected, f"{self.shape} needs {expected} dimensions in size_m"
+        )
+        _require(
+            all(math.isfinite(s) and s > 0 for s in self.size_m), "size_m must all be positive"
+        )
+        _require_positive(self, "mass_kg", "friction")
+        if self.inertia_kg_m2 is not None:
+            a, b, c = sorted(self.inertia_kg_m2)
+            _require(a > 0, "inertia_kg_m2 must be positive")
+            _require(a + b >= c, "inertia_kg_m2 violates the triangle inequality")
+
+    @property
+    def grasp_width_m(self) -> float:
+        return self.size_m[0]
+
+    @property
+    def height_m(self) -> float:
+        return self.size_m[-1]
+
+
+@dataclass(frozen=True)
+class GripperConfig:
+    """Parallel-jaw gripper on a vertical carriage.
+
+    ``effort_gain`` scales the commanded effort into applied effort. It and
+    ``friction_loss_n`` are the actuator errors that an open-loop force command
+    cannot see and a closed force loop can correct.
+    """
+
+    max_force_n: float = 60.0
+    max_opening_m: float = 0.10
+    finger_mass_kg: float = 0.15
+    pad_mass_kg: float = 0.02
+    pad_half_size_m: Vector3 = (0.004, 0.01, 0.01)
+    finger_damping_n_s_m: float = 80.0
+    friction_loss_n: float = 0.3
+    effort_gain: float = 1.0
+    carriage_mass_kg: float = 1.0
+    carriage_stiffness_n_m: float = 50000.0
+
+    def __post_init__(self) -> None:
+        _require_positive(
+            self,
+            "max_force_n",
+            "max_opening_m",
+            "finger_mass_kg",
+            "pad_mass_kg",
+            "finger_damping_n_s_m",
+            "effort_gain",
+            "carriage_mass_kg",
+            "carriage_stiffness_n_m",
+        )
+        _require_non_negative(self, "friction_loss_n")
+        _require(all(s > 0 for s in self.pad_half_size_m), "pad_half_size_m must be positive")
+
+
+@dataclass(frozen=True)
+class SequenceConfig:
+    """Fixed-duration grasp, lift, hold and release schedule."""
+
+    settle_s: float = 0.1
+    grasp_s: float = 0.7
+    lift_s: float = 0.6
+    hold_s: float = 1.0
+    release_s: float = 0.4
+    lift_height_m: float = 0.10
+
+    def __post_init__(self) -> None:
+        _require_positive(self, "settle_s", "grasp_s", "lift_s", "hold_s", "release_s")
+        _require_positive(self, "lift_height_m")
+
+    @property
+    def duration_s(self) -> float:
+        return self.settle_s + self.grasp_s + self.lift_s + self.hold_s + self.release_s
+
+
+@dataclass(frozen=True)
+class DisturbanceConfig:
+    """External wrench on the object's centre of mass, in world axes.
+
+    ``start_s`` is measured from the beginning of the hold phase.
+    """
+
+    start_s: float = 0.2
+    duration_s: float = 0.2
+    force_n: Vector3 = (0.0, 0.0, 0.0)
+    torque_n_m: Vector3 = (0.0, 0.0, 0.0)
+    shape: DisturbanceShape = "step"
+
+    def __post_init__(self) -> None:
+        _require_non_negative(self, "start_s")
+        _require_positive(self, "duration_s")
+
+
+@dataclass(frozen=True)
+class ControllerConfig:
+    """Baseline controller choice and parameters; forces are per finger."""
+
+    kind: ControllerKind = "c0_fixed"
+    target_force_n: float = 10.0
+    period_s: float = 0.002
+    # C1 only.
+    kp: float = 0.4
+    ki_per_s: float = 20.0
+    approach_effort_n: float = 4.0
+    contact_threshold_n: float = 0.5
+    force_rate_n_s: float = 100.0
+
+    def __post_init__(self) -> None:
+        _require_positive(
+            self, "target_force_n", "period_s", "approach_effort_n", "contact_threshold_n"
+        )
+        _require_positive(self, "force_rate_n_s")
+        _require_non_negative(self, "kp", "ki_per_s")
+
+
+@dataclass(frozen=True)
+class ExperimentConfig:
+    """Everything that determines one episode."""
+
+    name: str = "default"
+    solver: SolverConfig = field(default_factory=SolverConfig)
+    contact: ContactConfig = field(default_factory=ContactConfig)
+    object: ObjectConfig = field(default_factory=ObjectConfig)
+    gripper: GripperConfig = field(default_factory=GripperConfig)
+    sequence: SequenceConfig = field(default_factory=SequenceConfig)
+    controller: ControllerConfig = field(default_factory=ControllerConfig)
+    disturbances: tuple[DisturbanceConfig, ...] = ()
+
+    def __post_init__(self) -> None:
+        dt = self.solver.timestep_s
+        _require(
+            self.contact.time_constant_s >= 2 * dt - 1e-12,
+            "contact time_constant_s must be at least twice the timestep",
+        )
+        ratio = self.controller.period_s / dt
+        _require(
+            ratio >= 1 - 1e-9 and abs(ratio - round(ratio)) < 1e-6,
+            "controller period_s must be a whole multiple of the timestep",
+        )
+        _require(
+            self.object.grasp_width_m <= self.gripper.max_opening_m - 0.005,
+            "object is too wide for the gripper opening",
+        )
+        _require(
+            self.object.height_m / 2 >= self.gripper.pad_half_size_m[2] + 0.002,
+            "object is too low: the pads would touch the support",
+        )
+        _require(
+            self.controller.target_force_n <= self.gripper.max_force_n,
+            "target_force_n exceeds the gripper's max_force_n",
+        )
+
+    def to_dict(self) -> dict[str, Any]:
+        return dataclasses.asdict(self)
+
+    @property
+    def digest(self) -> str:
+        """SHA-256 of the canonical configuration, excluding its name."""
+        content = self.to_dict()
+        del content["name"]
+        canonical = json.dumps(content, sort_keys=True, separators=(",", ":"))
+        return hashlib.sha256(canonical.encode()).hexdigest()
+
+
+def _convert(annotation: Any, value: Any, path: str) -> Any:
+    if dataclasses.is_dataclass(annotation):
+        if not isinstance(value, dict):
+            raise ValueError(f"{path} must be a table")
+        return _build(typing.cast(type, annotation), value, path)
+    origin, args = typing.get_origin(annotation), typing.get_args(annotation)
+    if origin is Literal:
+        if value not in args:
+            raise ValueError(f"{path} must be one of {args}, got {value!r}")
+        return value
+    if origin is types.UnionType:
+        if value is None:
+            return None
+        return _convert(next(a for a in args if a is not type(None)), value, path)
+    if origin is tuple:
+        if not isinstance(value, list | tuple):
+            raise ValueError(f"{path} must be an array")
+        variadic = args[-1] is Ellipsis
+        if not variadic and len(value) != len(args):
+            raise ValueError(f"{path} must have {len(args)} elements")
+        items = [args[0]] * len(value) if variadic else list(args)
+        return tuple(
+            _convert(a, v, f"{path}[{i}]")
+            for i, (a, v) in enumerate(zip(items, value, strict=True))
+        )
+    if annotation is float and isinstance(value, int) and not isinstance(value, bool):
+        return float(value)
+    if not isinstance(value, annotation) or (isinstance(value, bool) and annotation is not bool):
+        raise ValueError(f"{path} must be {annotation.__name__}, got {value!r}")
+    return value
+
+
+def _build[T](cls: type[T], values: dict[str, Any], path: str) -> T:
+    hints = typing.get_type_hints(cls)
+    unknown = values.keys() - hints.keys()
+    if unknown:
+        raise ValueError(f"unknown keys in {path}: {sorted(unknown)}")
+    return cls(**{k: _convert(hints[k], v, f"{path}.{k}") for k, v in values.items()})
+
+
+def config_from_dict(values: dict[str, Any]) -> ExperimentConfig:
+    """Build a configuration, rejecting unknown keys and wrong types."""
+    return _build(ExperimentConfig, values, "config")
+
+
+def load_config(path: Path) -> ExperimentConfig:
+    """Load a TOML experiment configuration."""
+    with path.open("rb") as stream:
+        return config_from_dict(tomllib.load(stream))
