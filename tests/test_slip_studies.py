@@ -16,6 +16,7 @@ from tactile_intelligence.detection.filters import FILTERS
 from tactile_intelligence.experiments.slip_dataset import record_scenario, save
 from tactile_intelligence.experiments.slip_scenarios import SlipSet, scenarios
 from tactile_intelligence.experiments.tactile_episodes import preliminary_configs
+from tactile_intelligence.experiments.trace import Trace
 from tactile_intelligence.studies.grip_response import step_response
 from tactile_intelligence.studies.signal_processing import characterise, timing
 from tactile_intelligence.studies.slip_detection import (
@@ -183,7 +184,6 @@ def test_the_command_line_option_gives_the_taxels_errors(tmp_path: Path) -> None
     for i, extra in enumerate(([], ["--moderate-errors"])):
         path = tmp_path / f"{i}.npz"
         main(["tactile", "configs/tactile/stable.toml", "--record", str(path), *extra])
-        with np.load(path) as trace:
-            force = trace["obs/tactile_normal_n"]
+        force = Trace.load(path).arrays["obs/tactile_normal_n"]
         noise.append(float(np.abs(np.diff(force[-400:-300, 0], axis=0)).max()))
     assert noise[0] < 0.002 < noise[1]
