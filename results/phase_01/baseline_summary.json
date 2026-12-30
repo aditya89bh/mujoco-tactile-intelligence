@@ -1,0 +1,18 @@
+{
+  "split": "development",
+  "episodes": 960,
+  "c1_episodes": 480,
+  "c1_outcomes_matching_theory": 470,
+  "not_grasped": 0,
+  "versions": {
+    "tactile_intelligence": "0.1.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.6.0",
+    "python": "3.12.16",
+    "platform": "Darwin-arm64"
+  },
+  "git": {
+    "commit": "8d66ec3a5b7c1e7feb995830ab3e6b4dc1db74b8",
+    "dirty": false
+  }
+}
