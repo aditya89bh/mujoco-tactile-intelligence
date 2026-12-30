@@ -6,11 +6,9 @@ controller would receive; ``truth/taxel_*`` and ``label/*`` must never reach one
 
 from __future__ import annotations
 
-import dataclasses
 import itertools
 from collections.abc import Callable
 from dataclasses import dataclass
-from pathlib import Path
 
 import numpy as np
 
@@ -34,12 +32,10 @@ from tactile_intelligence.config import (
 )
 from tactile_intelligence.environments.base import GraspEnvironment
 from tactile_intelligence.environments.bench import GripperBench
-from tactile_intelligence.experiments.batch import parallel_map
 from tactile_intelligence.experiments.episode import EpisodeResult, run_episode
 from tactile_intelligence.experiments.sequence import Phase, sequence_at
 from tactile_intelligence.experiments.trace import Trace
 from tactile_intelligence.interfaces import FloatArray
-from tactile_intelligence.studies.output import Row, write_csv, write_summary
 
 SIZES: dict[ObjectShape, tuple[float, ...]] = {
     "cuboid": (0.05, 0.05, 0.08),
@@ -170,44 +166,3 @@ def preliminary_configs(errors: SensorErrorConfig | None = None) -> list[Experim
                 )
             )
     return configs
-
-
-def _generate(task: tuple[ExperimentConfig, Path | None]) -> Row:
-    config, folder = task
-    episode = record_episode(config)
-    if folder is not None:
-        folder.mkdir(parents=True, exist_ok=True)
-        episode.trace.save(folder / f"{config.name}.npz")
-    states = episode.trace["label/object_state"]
-    carry = np.isin(episode.trace["phase"], (Phase.LIFT, Phase.HOLD))
-    metrics = episode.result.metrics
-    return {
-        "name": config.name,
-        "config_digest": config.digest[:16],
-        "trace_digest": episode.trace.digest[:16],
-        "outcome": metrics.outcome,
-        "samples": len(states),
-        "stick_share": float((states[carry] == SlipState.STICK).mean()),
-        "partial_share": float((states[carry] == SlipState.PARTIAL).mean()),
-        "gross_share": float((states[carry] == SlipState.GROSS).mean()),
-        "partial_onset_s": episode.onset_s(SlipState.PARTIAL),
-        "gross_onset_s": episode.onset_s(SlipState.GROSS),
-        "displaced_1mm_s": metrics.slip_time_s,
-        "drop_s": metrics.drop_time_s,
-    }
-
-
-def generate(results: Path, workers: int | None = None, folder: Path | None = None) -> list[Row]:
-    """Write the episodes to ``folder`` and their index to ``results``."""
-    rows = parallel_map(_generate, [(c, folder) for c in preliminary_configs()], workers)
-    write_csv(results / "labelled_episodes.csv", rows)
-    write_summary(
-        results / "labelled_episodes_summary.json",
-        {
-            "episodes": len(rows),
-            "criteria": dataclasses.asdict(SlipCriteria()),
-            "with_partial_slip": sum(r["partial_share"] > 0 for r in rows),
-            "with_gross_slip": sum(r["gross_share"] > 0 for r in rows),
-        },
-    )
-    return rows

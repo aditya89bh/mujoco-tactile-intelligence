@@ -21,6 +21,12 @@ STUDIES = {
     "arm-physics": ("phase_02", "arm_physics"),
     "arm-benchmark": ("phase_02", "arm_benchmark"),
     "incipient-slip": ("phase_02", "incipient_slip"),
+    "brush-validation": ("phase_03", "brush_validation"),
+    "tactile-gates": ("phase_03", "tactile_gates"),
+    "tactile-calibration": ("phase_03", "tactile_calibration"),
+    "tactile-sweeps": ("phase_03", "tactile_sweeps"),
+    "labelled-episodes": ("phase_03", "labelled_episodes"),
+    "slip-observability": ("phase_03", "slip_observability"),
 }
 
 
