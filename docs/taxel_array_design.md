@@ -109,18 +109,18 @@ Values: `results/phase_03/rejected_designs.csv` and `gates.csv`.
 | Grid | Taxels in contact at 10 N | Sliding share, error to theory | Centre of pressure, error | Physics step, one fingertip | Bench episode, wall time per simulated second |
 | --- | --- | --- | --- | --- | --- |
 | Rigid pad | | | | | 0.3 s |
-| Rigid pad and brush | | | | brush: 0.3 ms per update | 1.8 s |
-| 4 x 4 | 4 | 0.32 | 0.54 mm | 0.02 ms | 1.6 s |
-| **8 x 8** | 32 | 0.08 | 0.03 mm | 0.32 ms | 2.3 s |
-| 16 x 16 | 112 | 0.03 | 0.03 mm | 3.5 ms | 4.8 s |
+| Rigid pad and brush | | | | brush: 0.3 ms per update | 0.9 s |
+| 4 x 4 | 4 | 0.32 | 0.54 mm | 0.02 ms | 0.8 s |
+| **8 x 8** | 32 | 0.08 | 0.03 mm | 0.21 ms | 1.4 s |
+| 16 x 16 | 112 | 0.03 | 0.03 mm | 2.7 ms | 3.9 s |
 
 Times are single-process, the fastest of two or three runs on a shared cloud CPU. They varied by
-up to 80 % between two runs of the study; read them as orders of magnitude. Bench times include
+up to a factor of two between runs of the study; read them as orders of magnitude. Bench times include
 extracting truth and labels in Python.
 
 - **4 x 4 cannot show partial slip** on a flat object: its four loaded taxels are equal.
 - **8 x 8 is the default.** It has five steps between stick and gross slip.
-- 16 x 16 resolves twice as many steps for about ten times the physics cost. The centre of
+- 16 x 16 resolves twice as many steps for about twelve times the physics cost. The centre of
   pressure gains nothing. Worth it only if Phase 04 finds that the number of steps limits a
   detector.
 

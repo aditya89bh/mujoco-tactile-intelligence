@@ -33,14 +33,14 @@ once with assumed errors (5 % gain, 3 % crosstalk, 10 mN bias, hysteresis and re
 | Shear force into normal | 0.0000 | 0.0000 |
 | Repeatability, standard deviation (N) | 0.0002 | 0.15 |
 | Centre of pressure, rms / worst error (mm) | 0.12 / 0.21 | 0.14 / 0.24 |
-| Latency (ms) | 0 | 10.5 |
+| Latency (ms) | 0 | 10.8 |
 
 - **The ideal sensor reports the contact force.** That is expected: the taxel springs carry
   it. It checks signs, units, frames and summation, not realism.
 - **The centre of pressure is limited by the grid, not by noise.** With 2.5 mm pitch the
   error is 0.12 mm without any sensor error.
 - Hysteresis adds up over the loaded taxels: 10 mN each becomes 0.6 N in total.
-- Of the 10.5 ms latency, 10 ms are the configured delay. The rest comes with the other
+- Of the 10.8 ms latency, 10 ms are the configured delay. The rest comes with the other
   errors, which change the shape of the step.
 
 ## Pressure

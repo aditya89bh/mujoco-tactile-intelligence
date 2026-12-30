@@ -174,5 +174,5 @@ All nine library objects were carried through a combined move with a 4 N push at
 kinds of pads. On taxels the bottle turned by 49 mrad and the unbalanced housing by 35 mrad: close to the
 50 mrad limit, for the reason above. On rigid pads all stayed below 0.3 mrad.
 
-Cost: 4.7 to 6.6 s of wall time per simulated second against 1.0 to 1.5 s for rigid pads, four
+Cost: 4.4 to 5.8 s of wall time per simulated second against 0.8 to 1.3 s for rigid pads, four
 processes at once.
