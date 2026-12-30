@@ -47,6 +47,25 @@ area, so that they approximate the same skin.
 Gates G2, G5 and G8 to G13 run at 10 N and friction 0.5, and G2, G9 and G10 also at 2 and
 20 N and at friction 0.3 and 0.8.
 
+## Checks on the arm
+
+Fixed after the bench gates and before the arm study. One exploratory run had been seen by
+then: a 0.3 kg cuboid at 12 N, moved 0.24 m in 0.8 s, shifted 53 µm with the
+rotating-contact correction and 8 mm without it.
+
+| Check | Quantity | Criterion | Why this number |
+| --- | --- | --- | --- |
+| A1 | Friction limit under smooth motion, over the prediction for 1 mm of slip | 0.93-1.07 | The band of G1 around a prediction that already includes the slip |
+| A2 | Off-centre and unbalanced limits, over the brush model under combined force and moment | 0.90-1.10 | The brush's own error for moments is 2 %; the 1 mm and rotation allowances add to it |
+| A3 | Displacement in a 15 N grip during fast motions; drift in the hold after it | At most 100 µm; at most 10 µm/s | A tenth of the slip criterion, because the skin must shift under load; G4 |
+| A4 | Newton-Euler residual on the object | At most 1 % of its weight | G3 |
+| A5 | Sum of taxels against contact force: held still, and during fast motion | 1 %; 2 % of the grip force | G11; the skin's own 2 g accelerate too |
+| A6 | Grip-force ripple while sliding below 100 mm/s | At most 5 % | G6 |
+| A7 | A3 at 0.5 ms against 1 ms | Within 20 µm | A fifth of A3 |
+| A8 | Rejected plans, solver warnings, non-finite states | None | |
+
+If a check fails, rigid pads stay the default in the Panda cell and the failure is reported.
+
 ## What the gates cannot show
 
 They test whether the fingertip solves its own model correctly: independent springs with
