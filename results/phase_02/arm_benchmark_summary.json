@@ -1,0 +1,36 @@
+{
+  "tuning_split": "tuning",
+  "evaluation_split": "development",
+  "selected_target_n": {
+    "c0_fixed": 20.0,
+    "c1_force": 20.0
+  },
+  "requirement_met": {
+    "c0_fixed": true,
+    "c1_force": true
+  },
+  "evaluation_episodes": 1040,
+  "profile_effect": {
+    "c0_fixed": {
+      "minimum_jerk_kept": 38,
+      "trapezoidal_kept": 38,
+      "mcnemar_p": 1.0
+    },
+    "c1_force": {
+      "minimum_jerk_kept": 38,
+      "trapezoidal_kept": 38,
+      "mcnemar_p": 1.0
+    }
+  },
+  "versions": {
+    "tactile_intelligence": "0.1.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.6.0",
+    "python": "3.12.3",
+    "platform": "Linux-x86_64"
+  },
+  "git": {
+    "commit": "7e7d32483544ed05df22b6b900f5e2ce18d84134",
+    "dirty": false
+  }
+}
