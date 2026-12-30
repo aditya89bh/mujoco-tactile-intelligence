@@ -36,6 +36,7 @@ line-length = 99
 
 [tool.ruff.lint]
 select = ["E", "W", "F", "I", "N", "UP", "B", "A", "C4", "SIM", "PTH", "RUF", "ANN", "NPY"]
+ignore = ["ANN401"]  # Any is needed at the TOML and MuJoCo boundaries; mypy strict covers the rest
 
 [tool.mypy]
 python_version = "3.12"
