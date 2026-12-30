@@ -175,7 +175,9 @@ def measure_sliding(
     fingertip, shape, mass, protocol = case
     friction = 0.5
     force = 0.95 * minimum_grip_force(tangential_load(mass, GRAVITY), friction)
-    sequence = SequenceConfig(grasp_s=0.6, lift_s=protocol.lift_s, hold_s=0.1)
+    # The progressive rigid pads need twice as long to close, as in Phase 01.
+    grasp = 1.2 if fingertip is None else 0.6
+    sequence = SequenceConfig(grasp_s=grasp, lift_s=protocol.lift_s, hold_s=0.1)
     config = bench_config(fingertip, shape, mass, friction, force, sequence)
     trace = run_episode(config).trace
     offset = trace["truth/object_in_gripper_m"][:, 2]
@@ -400,14 +402,7 @@ def bench_gates(
         for shape, mass, friction in itertools.product(SIZES, (0.1, 0.3, 0.8), (0.3, 0.5, 0.8))
     ]
     cases = parallel_map(measure_bench_case, grid, workers)
-    slides = [
-        (pad, shape, mass, protocol)
-        for protocol, pads in ((ON_THE_TIP, (fingertip, None)), (PHASE_01, (fingertip,)))
-        for pad in pads
-        for shape in SIZES
-        for mass in (0.1, 0.3)
-    ]
-    sliding = [row for rows in parallel_map(measure_sliding, slides, workers) for row in rows]
+    sliding = sliding_table(fingertip, workers)
     base = BenchCase(fingertip, "cuboid", 0.3, 0.5)
     fine, coarse = parallel_map(
         measure_limit, [dataclasses.replace(base, timestep_s=0.0005), base], workers
@@ -431,6 +426,18 @@ def bench_gates(
         _gate("G8", "friction ratio, 0.5 against 1 ms", abs(fine - coarse), 0, 0.02),
     ]
     return gates, cases, sliding
+
+
+def sliding_table(fingertip: FingertipConfig, workers: int | None = None) -> list[Row]:
+    """Both protocols for the fingertip, and rigid pads for comparison."""
+    slides = [
+        (pad, shape, mass, protocol)
+        for protocol, pads in ((ON_THE_TIP, (fingertip, None)), (PHASE_01, (fingertip,)))
+        for pad in pads
+        for shape in SIZES
+        for mass in (0.1, 0.3)
+    ]
+    return [row for rows in parallel_map(measure_sliding, slides, workers) for row in rows]
 
 
 def run(output: Path, workers: int | None = None) -> None:

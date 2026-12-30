@@ -160,11 +160,11 @@ def patch_grip_force(
         return low
     load, moment = np.array([0.0, tangential_n / 2]), tangential_n * lever_m / 2
     high = low
-    while not brush().update(high, load, torsion_n_m=moment):
+    while not brush().carries(high, load, moment):
         low, high = high, 1.5 * high
     for _ in range(9):
         middle = 0.5 * (low + high)
-        holds = brush().update(middle, load, torsion_n_m=moment)
+        holds = brush().carries(middle, load, moment)
         low, high = (low, middle) if holds else (middle, high)
     return high
 

@@ -151,6 +151,16 @@ class BrushPatch:
             self.shear_n = np.outer(limit, tangential_n / np.linalg.norm(tangential_n))
         return False
 
+    def carries(self, normal_n: float, tangential_n: FloatArray, torsion_n_m: float) -> bool:
+        """Whether a fresh patch can hold a load. Approaches it in steps, because one large
+        step to a load just below the limit may not converge."""
+        self.reset()
+        shares = (0.7, 0.9, 0.95, 0.975, 0.99, 1.0)
+        return all(
+            self.update(normal_n, share * tangential_n, torsion_n_m=share * torsion_n_m)
+            for share in shares
+        )
+
     def _accept(self, move: FloatArray, shear: FloatArray, before: FloatArray) -> bool:
         self.shift = self.shift + move
         travelled = self._modes @ move - (shear - before) / self._ks

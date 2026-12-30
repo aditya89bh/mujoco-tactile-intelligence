@@ -62,7 +62,7 @@ def compare(elements: int) -> tuple[Row, list[Row]]:
     moment = 8 / 15 * limit * radius
     for _ in range(12):
         middle = 0.5 * (low + high)
-        holds = patch(elements).update(NORMAL_N, np.zeros(2), torsion_n_m=middle * moment)
+        holds = patch(elements).carries(NORMAL_N, np.zeros(2), middle * moment)
         low, high = (middle, high) if holds else (low, middle)
 
     brush = patch(elements)

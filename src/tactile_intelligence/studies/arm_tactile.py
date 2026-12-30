@@ -14,16 +14,24 @@ from typing import Any
 
 import numpy as np
 
+from tactile_intelligence.analysis.partial_slip import BrushPatch
+from tactile_intelligence.analysis.slip_labels import SlipState
 from tactile_intelligence.config import (
+    ControllerConfig,
     DisturbanceConfig,
+    ExperimentConfig,
     FingertipConfig,
+    GripperConfig,
     MotionConfig,
+    SequenceConfig,
     SolverConfig,
 )
 from tactile_intelligence.environments.panda_cell import PandaCell
 from tactile_intelligence.experiments.batch import parallel_map
 from tactile_intelligence.experiments.manipulation import Stage, run_manipulation
+from tactile_intelligence.experiments.tactile_episodes import record_episode
 from tactile_intelligence.simulation.library import LIBRARY
+from tactile_intelligence.simulation.taxels import taxel_stiffness
 from tactile_intelligence.studies.arm_physics import (
     BENCH_LIFT,
     CENTRE_LIFT,
@@ -191,6 +199,53 @@ def handle(task: tuple[str, bool]) -> Row:
     }
 
 
+def slow_moment(lever_m: float) -> Row:
+    """Force and moment raised slowly on a held object, against the brush model.
+
+    A diagnosis of check A2, added after it had failed. Without lift-off the patch is
+    loaded quasi-statically, which is what the brush model describes.
+    """
+    grip, friction, ramp_s = 10.0, 0.5, 2.0
+    weight = MASS_KG * GRAVITY
+    # Per newton of extra pull there is the moment of the whole load at this lever.
+    pull = 2.6 * friction * grip - weight
+    torque = lever_m * (weight + pull)
+    config = ExperimentConfig(
+        object=_part(MASS_KG),
+        gripper=GripperConfig(friction_loss_n=0.0),
+        controller=ControllerConfig(target_force_n=grip),
+        sequence=SequenceConfig(grasp_s=0.6, lift_s=0.8, hold_s=0.2 + ramp_s, release_s=0.05),
+        disturbances=(
+            DisturbanceConfig(0.2, ramp_s, (0.0, 0.0, -pull), (torque, 0.0, 0.0), "ramp"),
+        ),
+        fingertip=SKIN,
+    )
+    begin = config.sequence.settle_s + 0.6 + 0.8 + 0.2
+    onset = record_episode(config).onset_s(SlipState.GROSS)
+    normal, shear = taxel_stiffness(SKIN, config.gripper.pad_half_size_m[1:])
+    model = BrushPatch(SKIN.taxels, 0.02, SKIN.curvature_radius_m, normal, friction, shear)
+    predicted = next(
+        share
+        for share in np.linspace(0, 1, 401)
+        if not model.update(
+            grip,
+            np.array([0.0, (weight + share * pull) / 2]),
+            torsion_n_m=share * torque / 2,
+        )
+    )
+    measured = None if onset is None else (onset - begin) / ramp_s
+    return {
+        "lever_mm": lever_m * 1e3,
+        "predicted_ramp_share": float(predicted),
+        "measured_ramp_share": measured,
+        "predicted_load_n": weight + float(predicted) * pull,
+        "measured_load_n": None if measured is None else weight + measured * pull,
+        "measured_over_predicted": None
+        if measured is None
+        else (weight + measured * pull) / (weight + float(predicted) * pull),
+    }
+
+
 def _check(name: str, quantity: str, values: list[float], low: float, high: float) -> Row:
     return {
         "check": name,
@@ -268,6 +323,8 @@ def run(output: Path, workers: int | None = None) -> None:
     write_csv(output / "arm_tactile_sliding.csv", slides)
     objects = parallel_map(handle, [(n, c) for n in LIBRARY for c in (True, False)], workers)
     write_csv(output / "arm_tactile_objects.csv", objects)
+    moments = parallel_map(slow_moment, [0.0, 0.003, 0.006, 0.010, 0.014], workers)
+    write_csv(output / "slow_moment.csv", moments)
     checks = evaluate(limits, carries, slides)
     write_csv(output / "arm_tactile_checks.csv", checks)
     write_summary(
