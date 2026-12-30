@@ -27,7 +27,20 @@ zero.
 
 ![Three pads under a rising load](figures/incipient_slip.png)
 
-@@TABLE@@
+| Model | Sliding share at 25 / 50 / 75 / 90 % load | Error | All slide at | Creep (mm/s) | Shift at 90 % (mm) | Cost |
+| --- | --- | --- | --- | --- | --- | --- |
+| flat rigid pad (present model) | 0.00 / 0.00 / 0.00 / 0.00 | 0.32 | 1.00 | 0.00 | 0.00 | 0.006 |
+| 64 rigid elements, curved | 0.27 / 0.48 / 0.66 / 0.80 | 0.16 | 1.00 | 0.00 | 0.00 | 0.045 |
+| 8x8 taxels | 0.00 / 0.25 / 0.50 / 0.62 | 0.06 | 0.99 | 0.00 | 0.31 | 0.132 |
+| 8x8 taxels, 0.5 ms | 0.00 / 0.25 / 0.50 / 0.62 | 0.06 | 0.99 | 0.00 | 0.31 | 0.212 |
+| 8x8 taxels, 0.3 g each | 0.00 / 0.25 / 0.00 / 0.00 | 0.31 | 0.37 | 3.39 | 1.96 | 0.106 |
+| 8x8 taxels, 0.3 g each, 0.5 ms | 0.00 / 0.25 / 0.50 / 0.62 | 0.08 | 0.99 | 0.00 | 0.29 | 0.209 |
+| 8x8 taxels, flat | 0.00 / 0.00 / 0.00 / 0.00 | 0.32 | 1.00 | 0.00 | 0.10 | 0.436 |
+| 5x5 taxels | 0.00 / 0.38 / 0.57 / 0.76 | 0.10 | 1.01 | 0.00 | 0.49 | 0.065 |
+| 12x12 taxels | 0.15 / 0.38 / 0.54 / 0.69 | 0.07 | 1.00 | 0.00 | 0.21 | 0.253 |
+| flex slab, 1 MPa | 0.06 / 0.15 / 0.41 / 0.54 | 0.18 | 1.01 | 2.08 | 1.58 | 1.146 |
+| flex slab, 0.2 MPa | 0.12 / 0.18 / 0.84 / 0.81 | 0.13 | 0.77 | 0.23 | 4.64 | 1.467 |
+| brush patch, post-processed | 0.25 / 0.50 / 0.62 / 0.62 | 0.08 | 1.00 | - | - | 0.076 |
 
 "Error" is the mean difference between the sliding share and the matching theory for loads
 of 5 to 95 %. Cost is processor time per simulated second for **one pad**, measured
@@ -64,7 +77,7 @@ once. Two warnings:
 **Flex is not ready for this.** MuJoCo 4.2 accepts elastic flexes only with its `discrete`
 or `Euler` integrators. `Euler` was unstable at every step tried, down to 0.05 ms.
 `discrete` rejects the noslip solver, and without it the object creeps by 2 mm/s at 1 MPa.
-It also costs about ten times as much as the taxels.
+It also costs about nine times as much as the taxels.
 
 **The brush patch** distributes the total force of an ordinary contact over virtual taxels
 after each step. It cannot disturb the dynamics. The price is that it cannot influence

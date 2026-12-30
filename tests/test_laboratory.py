@@ -17,6 +17,7 @@ from tactile_intelligence.laboratory_media import _Plots, in_hand_displacement_m
 from tactile_intelligence.simulation.decoration import CAMERAS, VISUAL_GROUP
 from tactile_intelligence.simulation.laboratory import build_cell_spec
 from tactile_intelligence.simulation.library import LIBRARY
+from tactile_intelligence.studies import laboratory_figures
 
 EXAMPLES = Path(__file__).parents[1] / "configs/laboratory"
 
@@ -105,3 +106,8 @@ def test_plots_reveal_the_trace_up_to_the_present(capsys: pytest.CaptureFixture[
     # The command line runs the same task.
     assert main(["lab", str(path)]) == 0
     assert "status: completed" in capsys.readouterr().out
+
+
+def test_figures_are_drawn_from_the_committed_results(tmp_path: Path) -> None:
+    laboratory_figures.run(Path(__file__).parents[1] / "results/phase_02", tmp_path)
+    assert len(list(tmp_path.glob("*.png"))) == 4

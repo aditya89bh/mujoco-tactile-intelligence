@@ -1,0 +1,2410 @@
+model,load,sliding,shift_mm
+flat rigid pad (present model),0.005,0.0,5.78241e-21
+flat rigid pad (present model),0.01,0.0,1.79255e-19
+flat rigid pad (present model),0.015,0.0,4.68375e-19
+flat rigid pad (present model),0.02,0.0,6.88107e-19
+flat rigid pad (present model),0.025,0.0,1.18539e-18
+flat rigid pad (present model),0.03,0.0,1.59016e-18
+flat rigid pad (present model),0.035,0.0,2.17997e-18
+flat rigid pad (present model),0.04,0.0,2.67726e-18
+flat rigid pad (present model),0.045,0.0,3.17454e-18
+flat rigid pad (present model),0.05,0.0,4.04191e-18
+flat rigid pad (present model),0.055,0.0,5.0943e-18
+flat rigid pad (present model),0.06,0.0,6.51678e-18
+flat rigid pad (present model),0.065,0.0,8.12429e-18
+flat rigid pad (present model),0.07,0.0,1.0657e-17
+flat rigid pad (present model),0.075,0.0,1.24495e-17
+flat rigid pad (present model),0.08,0.0,1.42421e-17
+flat rigid pad (present model),0.085,0.0,1.64047e-17
+flat rigid pad (present model),0.09,0.0,1.83823e-17
+flat rigid pad (present model),0.095,0.0,1.98048e-17
+flat rigid pad (present model),0.1,0.0,2.19674e-17
+flat rigid pad (present model),0.105,0.0,2.30198e-17
+flat rigid pad (present model),0.11,0.0,2.62926e-17
+flat rigid pad (present model),0.115,0.0,2.88253e-17
+flat rigid pad (present model),0.12,0.0,3.06179e-17
+flat rigid pad (present model),0.125,0.0,3.38907e-17
+flat rigid pad (present model),0.13,0.0,3.75336e-17
+flat rigid pad (present model),0.135,0.0,4.11766e-17
+flat rigid pad (present model),0.14,0.0,4.51895e-17
+flat rigid pad (present model),0.145,0.0,4.69821e-17
+flat rigid pad (present model),0.15,0.0,5.09951e-17
+flat rigid pad (present model),0.155,0.0,5.57482e-17
+flat rigid pad (present model),0.16,0.0,6.08714e-17
+flat rigid pad (present model),0.165,0.0,6.48844e-17
+flat rigid pad (present model),0.17,0.0,6.92675e-17
+flat rigid pad (present model),0.175,0.0,7.29104e-17
+flat rigid pad (present model),0.18,0.0,7.72935e-17
+flat rigid pad (present model),0.185,0.0,8.01963e-17
+flat rigid pad (present model),0.19,0.0,8.45793e-17
+flat rigid pad (present model),0.195,0.0,8.85923e-17
+flat rigid pad (present model),0.2,0.0,9.40856e-17
+flat rigid pad (present model),0.205,0.0,9.73585e-17
+flat rigid pad (present model),0.21,0.0,1.00631e-16
+flat rigid pad (present model),0.215,0.0,1.04644e-16
+flat rigid pad (present model),0.22,0.0,1.09397e-16
+flat rigid pad (present model),0.225,0.0,1.1193e-16
+flat rigid pad (present model),0.23,0.0,1.15943e-16
+flat rigid pad (present model),0.235,0.0,1.20696e-16
+flat rigid pad (present model),0.24,0.0,1.23969e-16
+flat rigid pad (present model),0.245,0.0,1.30943e-16
+flat rigid pad (present model),0.25,0.0,1.38656e-16
+flat rigid pad (present model),0.255,0.0,1.41929e-16
+flat rigid pad (present model),0.26,0.0,1.48163e-16
+flat rigid pad (present model),0.265,0.0,1.57357e-16
+flat rigid pad (present model),0.27,0.0,1.66551e-16
+flat rigid pad (present model),0.275,0.0,1.73524e-16
+flat rigid pad (present model),0.28,0.0,1.82718e-16
+flat rigid pad (present model),0.285,0.0,1.91172e-16
+flat rigid pad (present model),0.29,0.0,1.99626e-16
+flat rigid pad (present model),0.295,0.0,2.11041e-16
+flat rigid pad (present model),0.3,0.0,2.18014e-16
+flat rigid pad (present model),0.305,0.0,2.27948e-16
+flat rigid pad (present model),0.31,0.0,2.37883e-16
+flat rigid pad (present model),0.315,0.0,2.50037e-16
+flat rigid pad (present model),0.32,0.0,2.61452e-16
+flat rigid pad (present model),0.325,0.0,2.70646e-16
+flat rigid pad (present model),0.33,0.0,2.828e-16
+flat rigid pad (present model),0.335,0.0,2.92735e-16
+flat rigid pad (present model),0.34,0.0,3.01188e-16
+flat rigid pad (present model),0.345,0.0,3.10383e-16
+flat rigid pad (present model),0.35,0.0,3.22537e-16
+flat rigid pad (present model),0.355,0.0,3.33211e-16
+flat rigid pad (present model),0.36,0.0,3.43146e-16
+flat rigid pad (present model),0.365,0.0,3.5604e-16
+flat rigid pad (present model),0.37,0.0,3.65234e-16
+flat rigid pad (present model),0.375,0.0,3.78869e-16
+flat rigid pad (present model),0.38,0.0,3.87323e-16
+flat rigid pad (present model),0.385,0.0,3.90596e-16
+flat rigid pad (present model),0.39,0.0,3.9979e-16
+flat rigid pad (present model),0.395,0.0,4.10464e-16
+flat rigid pad (present model),0.4,0.0,4.20399e-16
+flat rigid pad (present model),0.405,0.0,4.35514e-16
+flat rigid pad (present model),0.41,0.0,4.46188e-16
+flat rigid pad (present model),0.415,0.0,4.55382e-16
+flat rigid pad (present model),0.42,0.0,4.64576e-16
+flat rigid pad (present model),0.425,0.0,4.76731e-16
+flat rigid pad (present model),0.43,0.0,4.85925e-16
+flat rigid pad (present model),0.435,0.0,4.95119e-16
+flat rigid pad (present model),0.44,0.0,5.08754e-16
+flat rigid pad (present model),0.445,0.0,5.19428e-16
+flat rigid pad (present model),0.45,0.0,5.28622e-16
+flat rigid pad (present model),0.455,0.0,5.43738e-16
+flat rigid pad (present model),0.46,0.0,5.58853e-16
+flat rigid pad (present model),0.465,0.0,5.71007e-16
+flat rigid pad (present model),0.47,0.0,5.87603e-16
+flat rigid pad (present model),0.475,0.0,5.99758e-16
+flat rigid pad (present model),0.48,0.0,6.08952e-16
+flat rigid pad (present model),0.485,0.0,6.28508e-16
+flat rigid pad (present model),0.49,0.0,6.40662e-16
+flat rigid pad (present model),0.495,0.0,6.55778e-16
+flat rigid pad (present model),0.5,0.0,6.72373e-16
+flat rigid pad (present model),0.505,0.0,6.90449e-16
+flat rigid pad (present model),0.51,0.0,7.05564e-16
+flat rigid pad (present model),0.515,0.0,7.13278e-16
+flat rigid pad (present model),0.52,0.0,7.16551e-16
+flat rigid pad (present model),0.525,0.0,7.30186e-16
+flat rigid pad (present model),0.53,0.0,7.45301e-16
+flat rigid pad (present model),0.535,0.0,7.55975e-16
+flat rigid pad (present model),0.54,0.0,7.72571e-16
+flat rigid pad (present model),0.545,0.0,7.83245e-16
+flat rigid pad (present model),0.55,0.0,7.99841e-16
+flat rigid pad (present model),0.555,0.0,8.13475e-16
+flat rigid pad (present model),0.56,0.0,8.31551e-16
+flat rigid pad (present model),0.565,0.0,8.51107e-16
+flat rigid pad (present model),0.57,0.0,8.60301e-16
+flat rigid pad (present model),0.575,0.0,8.75417e-16
+flat rigid pad (present model),0.58,0.0,8.84611e-16
+flat rigid pad (present model),0.585,0.0,8.98246e-16
+flat rigid pad (present model),0.59,0.0,9.0744e-16
+flat rigid pad (present model),0.595,0.0,9.15153e-16
+flat rigid pad (present model),0.6,0.0,9.3619e-16
+flat rigid pad (present model),0.605,0.0,9.58706e-16
+flat rigid pad (present model),0.61,0.0,9.73822e-16
+flat rigid pad (present model),0.615,0.0,9.83016e-16
+flat rigid pad (present model),0.62,0.0,9.99611e-16
+flat rigid pad (present model),0.625,0.0,1.01769e-15
+flat rigid pad (present model),0.63,0.0,1.0328e-15
+flat rigid pad (present model),0.635,0.0,1.04496e-15
+flat rigid pad (present model),0.64,0.0,1.06303e-15
+flat rigid pad (present model),0.645,0.0,1.08111e-15
+flat rigid pad (present model),0.65,0.0,1.0977e-15
+flat rigid pad (present model),0.655,0.0,1.10986e-15
+flat rigid pad (present model),0.66,0.0,1.12349e-15
+flat rigid pad (present model),0.665,0.0,1.14453e-15
+flat rigid pad (present model),0.67,0.0,1.16409e-15
+flat rigid pad (present model),0.675,0.0,1.17772e-15
+flat rigid pad (present model),0.68,0.0,1.19136e-15
+flat rigid pad (present model),0.685,0.0,1.20795e-15
+flat rigid pad (present model),0.69,0.0,1.22455e-15
+flat rigid pad (present model),0.695,0.0,1.24854e-15
+flat rigid pad (present model),0.7,0.0,1.26662e-15
+flat rigid pad (present model),0.705,0.0,1.27729e-15
+flat rigid pad (present model),0.71,0.0,1.28797e-15
+flat rigid pad (present model),0.715,0.0,1.30752e-15
+flat rigid pad (present model),0.72,0.0,1.32708e-15
+flat rigid pad (present model),0.725,0.0,1.34812e-15
+flat rigid pad (present model),0.73,0.0,1.36619e-15
+flat rigid pad (present model),0.735,0.0,1.38427e-15
+flat rigid pad (present model),0.74,0.0,1.39938e-15
+flat rigid pad (present model),0.745,0.0,1.41894e-15
+flat rigid pad (present model),0.75,0.0,1.4385e-15
+flat rigid pad (present model),0.755,0.0,1.45805e-15
+flat rigid pad (present model),0.76,0.0,1.47169e-15
+flat rigid pad (present model),0.765,0.0,1.49272e-15
+flat rigid pad (present model),0.77,0.0,1.50932e-15
+flat rigid pad (present model),0.775,0.0,1.52443e-15
+flat rigid pad (present model),0.78,0.0,1.55435e-15
+flat rigid pad (present model),0.785,0.0,1.57835e-15
+flat rigid pad (present model),0.79,0.0,1.59198e-15
+flat rigid pad (present model),0.795,0.0,1.60414e-15
+flat rigid pad (present model),0.8,0.0,1.6237e-15
+flat rigid pad (present model),0.805,0.0,1.64473e-15
+flat rigid pad (present model),0.81,0.0,1.65985e-15
+flat rigid pad (present model),0.815,0.0,1.67792e-15
+flat rigid pad (present model),0.82,0.0,1.69304e-15
+flat rigid pad (present model),0.825,0.0,1.71704e-15
+flat rigid pad (present model),0.83,0.0,1.73511e-15
+flat rigid pad (present model),0.835,0.0,1.75023e-15
+flat rigid pad (present model),0.84,0.0,1.76534e-15
+flat rigid pad (present model),0.845,0.0,1.7775e-15
+flat rigid pad (present model),0.85,0.0,1.78965e-15
+flat rigid pad (present model),0.855,0.0,1.80477e-15
+flat rigid pad (present model),0.86,0.0,1.8258e-15
+flat rigid pad (present model),0.865,0.0,1.8498e-15
+flat rigid pad (present model),0.87,0.0,1.85899e-15
+flat rigid pad (present model),0.875,0.0,1.88003e-15
+flat rigid pad (present model),0.88,0.0,1.89218e-15
+flat rigid pad (present model),0.885,0.0,1.9073e-15
+flat rigid pad (present model),0.89,0.0,1.91057e-15
+flat rigid pad (present model),0.895,0.0,1.92569e-15
+flat rigid pad (present model),0.9,0.0,1.94968e-15
+flat rigid pad (present model),0.905,0.0,1.95888e-15
+flat rigid pad (present model),0.91,0.0,1.9888e-15
+flat rigid pad (present model),0.915,0.0,2.00983e-15
+flat rigid pad (present model),0.92,0.0,2.02495e-15
+flat rigid pad (present model),0.925,0.0,2.04006e-15
+flat rigid pad (present model),0.93,0.0,2.04334e-15
+flat rigid pad (present model),0.935,0.25,2.04365e-15
+flat rigid pad (present model),0.94,0.25,2.05284e-15
+flat rigid pad (present model),0.945,0.25,2.065e-15
+flat rigid pad (present model),0.95,0.25,2.09196e-15
+flat rigid pad (present model),0.955,0.25,2.11003e-15
+flat rigid pad (present model),0.96,0.25,2.12811e-15
+flat rigid pad (present model),0.965,0.25,2.16099e-15
+flat rigid pad (present model),0.97,0.25,2.19386e-15
+flat rigid pad (present model),0.975,0.25,2.22378e-15
+flat rigid pad (present model),0.98,0.5,2.2685e-15
+flat rigid pad (present model),0.985,0.5,2.31026e-15
+flat rigid pad (present model),0.99,0.5,2.35795e-15
+flat rigid pad (present model),0.995,0.75,2.39082e-15
+flat rigid pad (present model),1.0,1.0,2.43259e-15
+flat rigid pad (present model),1.005,1.0,0.000583333
+flat rigid pad (present model),1.01,1.0,0.00366667
+flat rigid pad (present model),1.015,1.0,0.0111822
+flat rigid pad (present model),1.02,1.0,0.0244532
+flat rigid pad (present model),1.025,1.0,0.0449407
+flat rigid pad (present model),1.03,1.0,0.0743747
+flat rigid pad (present model),1.035,1.0,0.11462
+flat rigid pad (present model),1.04,1.0,0.167583
+flat rigid pad (present model),1.045,1.0,0.235169
+flat rigid pad (present model),1.05,1.0,0.319264
+flat rigid pad (present model),1.055,1.0,0.421737
+flat rigid pad (present model),1.06,1.0,0.544446
+flat rigid pad (present model),1.065,1.0,0.689242
+flat rigid pad (present model),1.07,1.0,0.857978
+flat rigid pad (present model),1.075,1.0,1.05251
+flat rigid pad (present model),1.08,1.0,1.27469
+flat rigid pad (present model),1.085,1.0,1.52639
+flat rigid pad (present model),1.09,1.0,1.80947
+flat rigid pad (present model),1.095,1.0,2.1258
+"64 rigid elements, curved",0.005,0.0,4.62593e-20
+"64 rigid elements, curved",0.01,0.0,1.50343e-19
+"64 rigid elements, curved",0.015,0.0,-2.54426e-19
+"64 rigid elements, curved",0.02,0.0,-4.74158e-19
+"64 rigid elements, curved",0.025,0.0,-6.4763e-19
+"64 rigid elements, curved",0.03,0.0,3.3538e-19
+"64 rigid elements, curved",0.035,0.0,4.85723e-19
+"64 rigid elements, curved",0.04,0.0,1.93133e-18
+"64 rigid elements, curved",0.045,0.0,1.34152e-18
+"64 rigid elements, curved",0.05,0.0,1.21431e-18
+"64 rigid elements, curved",0.055,0.0,3.46945e-19
+"64 rigid elements, curved",0.06,0.0,2.19732e-19
+"64 rigid elements, curved",0.065,0.0,1.0177e-18
+"64 rigid elements, curved",0.07,0.0227273,2.74086e-18
+"64 rigid elements, curved",0.075,0.0227273,3.3538e-18
+"64 rigid elements, curved",0.08,0.0227273,4.15177e-18
+"64 rigid elements, curved",0.085,0.0454545,3.46945e-18
+"64 rigid elements, curved",0.09,0.0681818,4.45246e-18
+"64 rigid elements, curved",0.095,0.0681818,4.69532e-18
+"64 rigid elements, curved",0.1,0.272727,5.49329e-18
+"64 rigid elements, curved",0.105,0.272727,6.84638e-18
+"64 rigid elements, curved",0.11,0.272727,8.56953e-18
+"64 rigid elements, curved",0.115,0.272727,7.70217e-18
+"64 rigid elements, curved",0.12,0.272727,1.20159e-17
+"64 rigid elements, curved",0.125,0.272727,1.89201e-17
+"64 rigid elements, curved",0.13,0.272727,2.36038e-17
+"64 rigid elements, curved",0.135,0.272727,2.16262e-17
+"64 rigid elements, curved",0.14,0.272727,2.81603e-17
+"64 rigid elements, curved",0.145,0.272727,3.54346e-17
+"64 rigid elements, curved",0.15,0.272727,5.01104e-17
+"64 rigid elements, curved",0.155,0.272727,5.59044e-17
+"64 rigid elements, curved",0.16,0.272727,6.57691e-17
+"64 rigid elements, curved",0.165,0.272727,7.15631e-17
+"64 rigid elements, curved",0.17,0.272727,7.32863e-17
+"64 rigid elements, curved",0.175,0.272727,7.46394e-17
+"64 rigid elements, curved",0.18,0.272727,7.41421e-17
+"64 rigid elements, curved",0.185,0.272727,6.88338e-17
+"64 rigid elements, curved",0.19,0.272727,6.5746e-17
+"64 rigid elements, curved",0.195,0.272727,6.96896e-17
+"64 rigid elements, curved",0.2,0.272727,6.84522e-17
+"64 rigid elements, curved",0.205,0.272727,7.57265e-17
+"64 rigid elements, curved",0.21,0.272727,8.22606e-17
+"64 rigid elements, curved",0.215,0.272727,8.58341e-17
+"64 rigid elements, curved",0.22,0.272727,8.71872e-17
+"64 rigid elements, curved",0.225,0.272727,9.66819e-17
+"64 rigid elements, curved",0.23,0.272727,1.05436e-16
+"64 rigid elements, curved",0.235,0.272727,1.0753e-16
+"64 rigid elements, curved",0.24,0.272727,1.03702e-16
+"64 rigid elements, curved",0.245,0.272727,1.08756e-16
+"64 rigid elements, curved",0.25,0.272727,1.19731e-16
+"64 rigid elements, curved",0.255,0.272727,1.24044e-16
+"64 rigid elements, curved",0.26,0.272727,1.33539e-16
+"64 rigid elements, curved",0.265,0.272727,1.36372e-16
+"64 rigid elements, curved",0.27,0.272727,1.48828e-16
+"64 rigid elements, curved",0.275,0.272727,1.59803e-16
+"64 rigid elements, curved",0.28,0.272727,1.71518e-16
+"64 rigid elements, curved",0.285,0.272727,1.78792e-16
+"64 rigid elements, curved",0.29,0.272727,1.83846e-16
+"64 rigid elements, curved",0.295,0.272727,1.8964e-16
+"64 rigid elements, curved",0.3,0.272727,1.88773e-16
+"64 rigid elements, curved",0.305,0.272727,1.99748e-16
+"64 rigid elements, curved",0.31,0.272727,2.04061e-16
+"64 rigid elements, curved",0.315,0.295455,2.08375e-16
+"64 rigid elements, curved",0.32,0.295455,2.26751e-16
+"64 rigid elements, curved",0.325,0.295455,2.24404e-16
+"64 rigid elements, curved",0.33,0.295455,2.30198e-16
+"64 rigid elements, curved",0.335,0.295455,2.47834e-16
+"64 rigid elements, curved",0.34,0.295455,2.57329e-16
+"64 rigid elements, curved",0.345,0.295455,2.72745e-16
+"64 rigid elements, curved",0.35,0.295455,2.81499e-16
+"64 rigid elements, curved",0.355,0.295455,2.90994e-16
+"64 rigid elements, curved",0.36,0.295455,2.94568e-16
+"64 rigid elements, curved",0.365,0.295455,3.21086e-16
+"64 rigid elements, curved",0.37,0.295455,3.41683e-16
+"64 rigid elements, curved",0.375,0.295455,3.53398e-16
+"64 rigid elements, curved",0.38,0.295455,3.59192e-16
+"64 rigid elements, curved",0.385,0.295455,3.75348e-16
+"64 rigid elements, curved",0.39,0.295455,3.99646e-16
+"64 rigid elements, curved",0.395,0.295455,4.0766e-16
+"64 rigid elements, curved",0.4,0.295455,4.08273e-16
+"64 rigid elements, curved",0.405,0.295455,4.18508e-16
+"64 rigid elements, curved",0.41,0.295455,4.30223e-16
+"64 rigid elements, curved",0.415,0.454545,4.40458e-16
+"64 rigid elements, curved",0.42,0.454545,4.46252e-16
+"64 rigid elements, curved",0.425,0.454545,4.52046e-16
+"64 rigid elements, curved",0.43,0.454545,4.51919e-16
+"64 rigid elements, curved",0.435,0.454545,4.71035e-16
+"64 rigid elements, curved",0.44,0.454545,4.84231e-16
+"64 rigid elements, curved",0.445,0.454545,4.94466e-16
+"64 rigid elements, curved",0.45,0.454545,4.83976e-16
+"64 rigid elements, curved",0.455,0.454545,4.95691e-16
+"64 rigid elements, curved",0.46,0.454545,5.11848e-16
+"64 rigid elements, curved",0.465,0.454545,5.04319e-16
+"64 rigid elements, curved",0.47,0.454545,5.01231e-16
+"64 rigid elements, curved",0.475,0.477273,5.15907e-16
+"64 rigid elements, curved",0.48,0.477273,5.40945e-16
+"64 rigid elements, curved",0.485,0.477273,5.63022e-16
+"64 rigid elements, curved",0.49,0.477273,5.92501e-16
+"64 rigid elements, curved",0.495,0.477273,6.17538e-16
+"64 rigid elements, curved",0.5,0.477273,6.17411e-16
+"64 rigid elements, curved",0.505,0.477273,6.40969e-16
+"64 rigid elements, curved",0.51,0.477273,6.67487e-16
+"64 rigid elements, curved",0.515,0.477273,6.79202e-16
+"64 rigid elements, curved",0.52,0.477273,6.99799e-16
+"64 rigid elements, curved",0.525,0.5,7.17435e-16
+"64 rigid elements, curved",0.53,0.5,7.39513e-16
+"64 rigid elements, curved",0.535,0.5,7.46787e-16
+"64 rigid elements, curved",0.54,0.5,7.25936e-16
+"64 rigid elements, curved",0.545,0.5,7.3321e-16
+"64 rigid elements, curved",0.55,0.5,7.46405e-16
+"64 rigid elements, curved",0.555,0.5,7.40357e-16
+"64 rigid elements, curved",0.56,0.5,7.4171e-16
+"64 rigid elements, curved",0.565,0.5,7.53425e-16
+"64 rigid elements, curved",0.57,0.5,7.69581e-16
+"64 rigid elements, curved",0.575,0.5,7.4873e-16
+"64 rigid elements, curved",0.58,0.5,7.26398e-16
+"64 rigid elements, curved",0.585,0.5,7.04066e-16
+"64 rigid elements, curved",0.59,0.636364,6.89136e-16
+"64 rigid elements, curved",0.595,0.636364,7.14174e-16
+"64 rigid elements, curved",0.6,0.636364,6.93323e-16
+"64 rigid elements, curved",0.605,0.636364,6.88755e-16
+"64 rigid elements, curved",0.61,0.636364,6.88627e-16
+"64 rigid elements, curved",0.615,0.636364,6.97382e-16
+"64 rigid elements, curved",0.62,0.636364,7.07617e-16
+"64 rigid elements, curved",0.625,0.636364,7.26733e-16
+"64 rigid elements, curved",0.63,0.636364,7.48811e-16
+"64 rigid elements, curved",0.635,0.636364,7.73849e-16
+"64 rigid elements, curved",0.64,0.636364,8.03327e-16
+"64 rigid elements, curved",0.645,0.636364,8.34286e-16
+"64 rigid elements, curved",0.65,0.659091,8.62285e-16
+"64 rigid elements, curved",0.655,0.659091,8.74e-16
+"64 rigid elements, curved",0.66,0.659091,8.70912e-16
+"64 rigid elements, curved",0.665,0.659091,8.69305e-16
+"64 rigid elements, curved",0.67,0.659091,9.20988e-16
+"64 rigid elements, curved",0.675,0.659091,9.6971e-16
+"64 rigid elements, curved",0.68,0.659091,9.75504e-16
+"64 rigid elements, curved",0.685,0.659091,9.62055e-16
+"64 rigid elements, curved",0.69,0.659091,9.44164e-16
+"64 rigid elements, curved",0.695,0.659091,8.99628e-16
+"64 rigid elements, curved",0.7,0.659091,8.995e-16
+"64 rigid elements, curved",0.705,0.659091,9.24538e-16
+"64 rigid elements, curved",0.71,0.659091,9.27372e-16
+"64 rigid elements, curved",0.715,0.659091,9.50929e-16
+"64 rigid elements, curved",0.72,0.659091,9.59684e-16
+"64 rigid elements, curved",0.725,0.659091,9.7732e-16
+"64 rigid elements, curved",0.73,0.659091,1.01864e-15
+"64 rigid elements, curved",0.735,0.659091,1.05404e-15
+"64 rigid elements, curved",0.74,0.659091,1.04799e-15
+"64 rigid elements, curved",0.745,0.659091,1.03158e-15
+"64 rigid elements, curved",0.75,0.659091,1.05366e-15
+"64 rigid elements, curved",0.755,0.659091,1.0861e-15
+"64 rigid elements, curved",0.76,0.727273,1.10374e-15
+"64 rigid elements, curved",0.765,0.727273,1.11545e-15
+"64 rigid elements, curved",0.77,0.727273,1.15085e-15
+"64 rigid elements, curved",0.775,0.727273,1.20105e-15
+"64 rigid elements, curved",0.78,0.727273,1.24682e-15
+"64 rigid elements, curved",0.785,0.727273,1.2911e-15
+"64 rigid elements, curved",0.79,0.727273,1.31613e-15
+"64 rigid elements, curved",0.795,0.727273,1.33525e-15
+"64 rigid elements, curved",0.8,0.727273,1.34105e-15
+"64 rigid elements, curved",0.805,0.727273,1.35572e-15
+"64 rigid elements, curved",0.81,0.727273,1.38224e-15
+"64 rigid elements, curved",0.815,0.727273,1.36139e-15
+"64 rigid elements, curved",0.82,0.727273,1.3435e-15
+"64 rigid elements, curved",0.825,0.75,1.40258e-15
+"64 rigid elements, curved",0.83,0.75,1.42022e-15
+"64 rigid elements, curved",0.835,0.75,1.44378e-15
+"64 rigid elements, curved",0.84,0.75,1.44661e-15
+"64 rigid elements, curved",0.845,0.75,1.43168e-15
+"64 rigid elements, curved",0.85,0.75,1.42563e-15
+"64 rigid elements, curved",0.855,0.75,1.42846e-15
+"64 rigid elements, curved",0.86,0.75,1.46386e-15
+"64 rigid elements, curved",0.865,0.75,1.53183e-15
+"64 rigid elements, curved",0.87,0.75,1.57019e-15
+"64 rigid elements, curved",0.875,0.772727,1.55526e-15
+"64 rigid elements, curved",0.88,0.772727,1.54921e-15
+"64 rigid elements, curved",0.885,0.772727,1.57869e-15
+"64 rigid elements, curved",0.89,0.795455,1.63481e-15
+"64 rigid elements, curved",0.895,0.795455,1.68502e-15
+"64 rigid elements, curved",0.9,0.795455,1.77963e-15
+"64 rigid elements, curved",0.905,0.795455,1.77654e-15
+"64 rigid elements, curved",0.91,0.795455,1.80602e-15
+"64 rigid elements, curved",0.915,0.795455,1.82958e-15
+"64 rigid elements, curved",0.92,0.795455,1.84425e-15
+"64 rigid elements, curved",0.925,0.795455,1.89742e-15
+"64 rigid elements, curved",0.93,0.909091,1.93874e-15
+"64 rigid elements, curved",0.935,0.909091,1.9623e-15
+"64 rigid elements, curved",0.94,0.909091,2.0125e-15
+"64 rigid elements, curved",0.945,0.909091,2.0331e-15
+"64 rigid elements, curved",0.95,0.909091,2.06554e-15
+"64 rigid elements, curved",0.955,0.909091,2.10982e-15
+"64 rigid elements, curved",0.96,0.909091,2.19555e-15
+"64 rigid elements, curved",0.965,0.909091,2.3168e-15
+"64 rigid elements, curved",0.97,0.931818,2.40846e-15
+"64 rigid elements, curved",0.975,0.931818,2.51195e-15
+"64 rigid elements, curved",0.98,0.931818,2.57103e-15
+"64 rigid elements, curved",0.985,0.931818,2.58571e-15
+"64 rigid elements, curved",0.99,0.954545,2.63887e-15
+"64 rigid elements, curved",0.995,0.954545,2.695e-15
+"64 rigid elements, curved",1.0,1.0,2.70079e-15
+"64 rigid elements, curved",1.005,1.0,0.000564134
+"64 rigid elements, curved",1.01,1.0,0.00354006
+"64 rigid elements, curved",1.015,1.0,0.0104377
+"64 rigid elements, curved",1.02,1.0,0.0225677
+"64 rigid elements, curved",1.025,1.0,0.0413256
+"64 rigid elements, curved",1.03,1.0,0.0681371
+"64 rigid elements, curved",1.035,1.0,0.104432
+"64 rigid elements, curved",1.04,1.0,0.151634
+"64 rigid elements, curved",1.045,1.0,0.21115
+"64 rigid elements, curved",1.05,1.0,0.28444
+"64 rigid elements, curved",1.055,1.0,0.373899
+"64 rigid elements, curved",1.06,1.0,0.480783
+"64 rigid elements, curved",1.065,1.0,0.606187
+"64 rigid elements, curved",1.07,1.0,0.751337
+"64 rigid elements, curved",1.075,1.0,0.917494
+"64 rigid elements, curved",1.08,1.0,1.1059
+"64 rigid elements, curved",1.085,1.0,1.31775
+"64 rigid elements, curved",1.09,1.0,1.55417
+"64 rigid elements, curved",1.095,1.0,1.82023
+8x8 taxels,0.005,0.0,0.000439868
+8x8 taxels,0.01,0.0,0.00195529
+8x8 taxels,0.015,0.0,0.00378315
+8x8 taxels,0.02,0.0,0.00496689
+8x8 taxels,0.025,0.0,0.00558745
+8x8 taxels,0.03,0.0,0.00639925
+8x8 taxels,0.035,0.0,0.00772874
+8x8 taxels,0.04,0.0,0.00918114
+8x8 taxels,0.045,0.0,0.0103109
+8x8 taxels,0.05,0.0,0.0111836
+8x8 taxels,0.055,0.0,0.0121651
+8x8 taxels,0.06,0.0,0.0133939
+8x8 taxels,0.065,0.0,0.0146684
+8x8 taxels,0.07,0.0,0.0157821
+8x8 taxels,0.075,0.0,0.0167794
+8x8 taxels,0.08,0.0,0.0178368
+8x8 taxels,0.085,0.0,0.0190119
+8x8 taxels,0.09,0.0,0.0202024
+8x8 taxels,0.095,0.0,0.0213133
+8x8 taxels,0.1,0.0,0.0223719
+8x8 taxels,0.105,0.0,0.023463
+8x8 taxels,0.11,0.0,0.0246098
+8x8 taxels,0.115,0.0,0.025761
+8x8 taxels,0.12,0.0,0.0268729
+8x8 taxels,0.125,0.0,0.0279615
+8x8 taxels,0.13,0.0,0.0290674
+8x8 taxels,0.135,0.0,0.0301996
+8x8 taxels,0.14,0.0,0.0313324
+8x8 taxels,0.145,0.0,0.0324459
+8x8 taxels,0.15,0.0,0.0335492
+8x8 taxels,0.155,0.0,0.0346616
+8x8 taxels,0.16,0.0,0.0357863
+8x8 taxels,0.165,0.0,0.0369107
+8x8 taxels,0.17,0.0,0.0380256
+8x8 taxels,0.175,0.0,0.0391361
+8x8 taxels,0.18,0.0,0.0402513
+8x8 taxels,0.185,0.0,0.0413723
+8x8 taxels,0.19,0.0,0.0424927
+8x8 taxels,0.195,0.0,0.0436087
+8x8 taxels,0.2,0.0,0.0447224
+8x8 taxels,0.205,0.0,0.0458376
+8x8 taxels,0.21,0.0,0.0469549
+8x8 taxels,0.215,0.0,0.0480723
+8x8 taxels,0.22,0.0,0.0491881
+8x8 taxels,0.225,0.0,0.050303
+8x8 taxels,0.23,0.0,0.0514187
+8x8 taxels,0.235,0.0,0.0525354
+8x8 taxels,0.24,0.0,0.053652
+8x8 taxels,0.245,0.0,0.0547679
+8x8 taxels,0.25,0.0,0.0558834
+8x8 taxels,0.255,0.0,0.0569993
+8x8 taxels,0.26,0.0,0.0581157
+8x8 taxels,0.265,0.0,0.059232
+8x8 taxels,0.27,0.0,0.0603479
+8x8 taxels,0.275,0.25,0.0615153
+8x8 taxels,0.28,0.25,0.0629563
+8x8 taxels,0.285,0.25,0.0646529
+8x8 taxels,0.29,0.25,0.0663386
+8x8 taxels,0.295,0.25,0.067824
+8x8 taxels,0.3,0.25,0.069163
+8x8 taxels,0.305,0.25,0.0705379
+8x8 taxels,0.31,0.25,0.0720493
+8x8 taxels,0.315,0.25,0.0736395
+8x8 taxels,0.32,0.25,0.0751891
+8x8 taxels,0.325,0.25,0.0766486
+8x8 taxels,0.33,0.25,0.0780688
+8x8 taxels,0.335,0.25,0.0795255
+8x8 taxels,0.34,0.25,0.0810397
+8x8 taxels,0.345,0.25,0.0825712
+8x8 taxels,0.35,0.25,0.0840733
+8x8 taxels,0.355,0.25,0.0855399
+8x8 taxels,0.36,0.25,0.0870007
+8x8 taxels,0.365,0.25,0.0884836
+8x8 taxels,0.37,0.25,0.0899879
+8x8 taxels,0.375,0.25,0.0914922
+8x8 taxels,0.38,0.25,0.0929807
+8x8 taxels,0.385,0.25,0.0944569
+8x8 taxels,0.39,0.25,0.0959354
+8x8 taxels,0.395,0.25,0.0974247
+8x8 taxels,0.4,0.25,0.0989208
+8x8 taxels,0.405,0.25,0.100414
+8x8 taxels,0.41,0.25,0.1019
+8x8 taxels,0.415,0.25,0.103383
+8x8 taxels,0.42,0.25,0.104868
+8x8 taxels,0.425,0.25,0.106358
+8x8 taxels,0.43,0.25,0.107849
+8x8 taxels,0.435,0.25,0.109338
+8x8 taxels,0.44,0.25,0.110825
+8x8 taxels,0.445,0.25,0.11231
+8x8 taxels,0.45,0.25,0.113798
+8x8 taxels,0.455,0.25,0.115287
+8x8 taxels,0.46,0.25,0.116776
+8x8 taxels,0.465,0.25,0.118264
+8x8 taxels,0.47,0.25,0.119752
+8x8 taxels,0.475,0.25,0.121239
+8x8 taxels,0.48,0.25,0.122727
+8x8 taxels,0.485,0.25,0.124215
+8x8 taxels,0.49,0.25,0.125704
+8x8 taxels,0.495,0.25,0.127192
+8x8 taxels,0.5,0.25,0.128679
+8x8 taxels,0.505,0.25,0.130167
+8x8 taxels,0.51,0.25,0.131655
+8x8 taxels,0.515,0.25,0.133143
+8x8 taxels,0.52,0.25,0.134631
+8x8 taxels,0.525,0.25,0.136119
+8x8 taxels,0.53,0.25,0.137607
+8x8 taxels,0.535,0.25,0.139095
+8x8 taxels,0.54,0.25,0.140583
+8x8 taxels,0.545,0.25,0.142071
+8x8 taxels,0.55,0.25,0.143559
+8x8 taxels,0.555,0.25,0.145047
+8x8 taxels,0.56,0.25,0.146535
+8x8 taxels,0.565,0.25,0.148022
+8x8 taxels,0.57,0.25,0.14951
+8x8 taxels,0.575,0.25,0.150998
+8x8 taxels,0.58,0.5,0.152486
+8x8 taxels,0.585,0.5,0.154095
+8x8 taxels,0.59,0.5,0.156193
+8x8 taxels,0.595,0.5,0.158789
+8x8 taxels,0.6,0.5,0.161527
+8x8 taxels,0.605,0.5,0.164024
+8x8 taxels,0.61,0.5,0.166133
+8x8 taxels,0.615,0.5,0.168007
+8x8 taxels,0.62,0.5,0.169945
+8x8 taxels,0.625,0.5,0.172148
+8x8 taxels,0.63,0.5,0.174592
+8x8 taxels,0.635,0.5,0.177082
+8x8 taxels,0.64,0.5,0.179425
+8x8 taxels,0.645,0.5,0.181566
+8x8 taxels,0.65,0.5,0.183605
+8x8 taxels,0.655,0.5,0.185699
+8x8 taxels,0.66,0.5,0.187938
+8x8 taxels,0.665,0.5,0.190291
+8x8 taxels,0.67,0.5,0.192653
+8x8 taxels,0.675,0.5,0.194927
+8x8 taxels,0.68,0.5,0.197099
+8x8 taxels,0.685,0.5,0.199229
+8x8 taxels,0.69,0.5,0.201398
+8x8 taxels,0.695,0.5,0.203645
+8x8 taxels,0.7,0.5,0.205945
+8x8 taxels,0.705,0.5,0.208241
+8x8 taxels,0.71,0.5,0.210487
+8x8 taxels,0.715,0.5,0.212681
+8x8 taxels,0.72,0.5,0.214861
+8x8 taxels,0.725,0.5,0.217065
+8x8 taxels,0.73,0.5,0.21931
+8x8 taxels,0.735,0.5,0.22158
+8x8 taxels,0.74,0.5,0.223842
+8x8 taxels,0.745,0.5,0.226077
+8x8 taxels,0.75,0.5,0.228287
+8x8 taxels,0.755,0.5,0.230492
+8x8 taxels,0.76,0.5,0.232713
+8x8 taxels,0.765,0.5,0.234954
+8x8 taxels,0.77,0.5,0.237206
+8x8 taxels,0.775,0.5,0.239453
+8x8 taxels,0.78,0.5,0.241684
+8x8 taxels,0.785,0.5,0.243903
+8x8 taxels,0.79,0.625,0.24613
+8x8 taxels,0.795,0.625,0.248583
+8x8 taxels,0.8,0.625,0.251512
+8x8 taxels,0.805,0.625,0.25486
+8x8 taxels,0.81,0.625,0.258356
+8x8 taxels,0.815,0.625,0.261694
+8x8 taxels,0.82,0.625,0.2647
+8x8 taxels,0.825,0.625,0.267408
+8x8 taxels,0.83,0.625,0.27001
+8x8 taxels,0.835,0.625,0.272727
+8x8 taxels,0.84,0.625,0.275684
+8x8 taxels,0.845,0.625,0.278856
+8x8 taxels,0.85,0.625,0.282102
+8x8 taxels,0.855,0.625,0.285263
+8x8 taxels,0.86,0.625,0.28825
+8x8 taxels,0.865,0.625,0.291083
+8x8 taxels,0.87,0.625,0.293864
+8x8 taxels,0.875,0.625,0.296708
+8x8 taxels,0.88,0.625,0.299677
+8x8 taxels,0.885,0.625,0.302757
+8x8 taxels,0.89,0.625,0.305874
+8x8 taxels,0.895,0.625,0.308944
+8x8 taxels,0.9,0.625,0.311923
+8x8 taxels,0.905,0.625,0.314823
+8x8 taxels,0.91,0.625,0.317698
+8x8 taxels,0.915,0.625,0.320607
+8x8 taxels,0.92,0.625,0.323581
+8x8 taxels,0.925,0.625,0.326612
+8x8 taxels,0.93,0.625,0.329662
+8x8 taxels,0.935,0.625,0.332686
+8x8 taxels,0.94,0.625,0.335662
+8x8 taxels,0.945,0.875,0.338597
+8x8 taxels,0.95,0.875,0.341672
+8x8 taxels,0.955,0.875,0.345829
+8x8 taxels,0.96,0.875,0.351938
+8x8 taxels,0.965,0.875,0.360373
+8x8 taxels,0.97,0.875,0.371096
+8x8 taxels,0.975,0.875,0.383646
+8x8 taxels,0.98,0.875,0.397195
+8x8 taxels,0.985,0.875,0.410748
+8x8 taxels,0.99,0.875,0.423367
+8x8 taxels,0.995,1.0,0.434358
+8x8 taxels,1.0,1.0,0.443973
+8x8 taxels,1.005,1.0,0.453871
+8x8 taxels,1.01,1.0,0.465904
+8x8 taxels,1.015,1.0,0.48196
+8x8 taxels,1.02,1.0,0.504
+8x8 taxels,1.025,1.0,0.533988
+8x8 taxels,1.03,1.0,0.57388
+8x8 taxels,1.035,1.0,0.625627
+8x8 taxels,1.04,1.0,0.69502
+8x8 taxels,1.045,1.0,0.776903
+8x8 taxels,1.05,1.0,0.877892
+8x8 taxels,1.055,1.0,0.999179
+8x8 taxels,1.06,0.75,1.14907
+8x8 taxels,1.065,1.0,1.32119
+8x8 taxels,1.07,1.0,1.51966
+8x8 taxels,1.075,0.875,1.7481
+8x8 taxels,1.08,1.0,2.01159
+8x8 taxels,1.085,0.714286,2.31381
+8x8 taxels,1.09,1.0,2.66287
+8x8 taxels,1.095,0.875,3.04008
+"8x8 taxels, 0.5 ms",0.005,0.0,0.000332389
+"8x8 taxels, 0.5 ms",0.01,0.0,0.00161377
+"8x8 taxels, 0.5 ms",0.015,0.0,0.00325921
+"8x8 taxels, 0.5 ms",0.02,0.0,0.00451471
+"8x8 taxels, 0.5 ms",0.025,0.0,0.00538533
+"8x8 taxels, 0.5 ms",0.03,0.0,0.00631142
+"8x8 taxels, 0.5 ms",0.035,0.0,0.00748581
+"8x8 taxels, 0.5 ms",0.04,0.0,0.00873839
+"8x8 taxels, 0.5 ms",0.045,0.0,0.00988152
+"8x8 taxels, 0.5 ms",0.05,0.0,0.0109306
+"8x8 taxels, 0.5 ms",0.055,0.0,0.0120014
+"8x8 taxels, 0.5 ms",0.06,0.0,0.0131367
+"8x8 taxels, 0.5 ms",0.065,0.0,0.0142879
+"8x8 taxels, 0.5 ms",0.07,0.0,0.0154089
+"8x8 taxels, 0.5 ms",0.075,0.0,0.0165071
+"8x8 taxels, 0.5 ms",0.08,0.0,0.0176129
+"8x8 taxels, 0.5 ms",0.085,0.0,0.0187352
+"8x8 taxels, 0.5 ms",0.09,0.0,0.0198606
+"8x8 taxels, 0.5 ms",0.095,0.0,0.0209777
+"8x8 taxels, 0.5 ms",0.1,0.0,0.0220894
+"8x8 taxels, 0.5 ms",0.105,0.0,0.0232035
+"8x8 taxels, 0.5 ms",0.11,0.0,0.0243219
+"8x8 taxels, 0.5 ms",0.115,0.0,0.0254408
+"8x8 taxels, 0.5 ms",0.12,0.0,0.0265575
+"8x8 taxels, 0.5 ms",0.125,0.0,0.0276729
+"8x8 taxels, 0.5 ms",0.13,0.0,0.0287891
+"8x8 taxels, 0.5 ms",0.135,0.0,0.0299064
+"8x8 taxels, 0.5 ms",0.14,0.0,0.0310238
+"8x8 taxels, 0.5 ms",0.145,0.0,0.0321406
+"8x8 taxels, 0.5 ms",0.15,0.0,0.0332571
+"8x8 taxels, 0.5 ms",0.155,0.0,0.0343739
+"8x8 taxels, 0.5 ms",0.16,0.0,0.0354909
+"8x8 taxels, 0.5 ms",0.165,0.0,0.036608
+"8x8 taxels, 0.5 ms",0.17,0.0,0.037725
+"8x8 taxels, 0.5 ms",0.175,0.0,0.0388419
+"8x8 taxels, 0.5 ms",0.18,0.0,0.0399589
+"8x8 taxels, 0.5 ms",0.185,0.0,0.041076
+"8x8 taxels, 0.5 ms",0.19,0.0,0.0421931
+"8x8 taxels, 0.5 ms",0.195,0.0,0.0433102
+"8x8 taxels, 0.5 ms",0.2,0.0,0.044427
+"8x8 taxels, 0.5 ms",0.205,0.0,0.045543
+"8x8 taxels, 0.5 ms",0.21,0.0,0.0466586
+"8x8 taxels, 0.5 ms",0.215,0.0,0.0477745
+"8x8 taxels, 0.5 ms",0.22,0.0,0.0488907
+"8x8 taxels, 0.5 ms",0.225,0.0,0.050007
+"8x8 taxels, 0.5 ms",0.23,0.0,0.051123
+"8x8 taxels, 0.5 ms",0.235,0.0,0.0522389
+"8x8 taxels, 0.5 ms",0.24,0.0,0.0533549
+"8x8 taxels, 0.5 ms",0.245,0.0,0.054471
+"8x8 taxels, 0.5 ms",0.25,0.0,0.0555871
+"8x8 taxels, 0.5 ms",0.255,0.0,0.0567031
+"8x8 taxels, 0.5 ms",0.26,0.0,0.0578192
+"8x8 taxels, 0.5 ms",0.265,0.0,0.0589352
+"8x8 taxels, 0.5 ms",0.27,0.0,0.0600513
+"8x8 taxels, 0.5 ms",0.275,0.25,0.061204
+"8x8 taxels, 0.5 ms",0.28,0.25,0.062596
+"8x8 taxels, 0.5 ms",0.285,0.25,0.0642219
+"8x8 taxels, 0.5 ms",0.29,0.25,0.0658667
+"8x8 taxels, 0.5 ms",0.295,0.25,0.0673806
+"8x8 taxels, 0.5 ms",0.3,0.25,0.0687906
+"8x8 taxels, 0.5 ms",0.305,0.25,0.0702078
+"8x8 taxels, 0.5 ms",0.31,0.25,0.0716938
+"8x8 taxels, 0.5 ms",0.315,0.25,0.0732239
+"8x8 taxels, 0.5 ms",0.32,0.25,0.0747427
+"8x8 taxels, 0.5 ms",0.325,0.25,0.0762266
+"8x8 taxels, 0.5 ms",0.33,0.25,0.0776927
+"8x8 taxels, 0.5 ms",0.335,0.25,0.0791678
+"8x8 taxels, 0.5 ms",0.34,0.25,0.0806601
+"8x8 taxels, 0.5 ms",0.345,0.25,0.082159
+"8x8 taxels, 0.5 ms",0.35,0.25,0.083652
+"8x8 taxels, 0.5 ms",0.355,0.25,0.0851368
+"8x8 taxels, 0.5 ms",0.36,0.25,0.0866195
+"8x8 taxels, 0.5 ms",0.365,0.25,0.0881056
+"8x8 taxels, 0.5 ms",0.37,0.25,0.0895956
+"8x8 taxels, 0.5 ms",0.375,0.25,0.0910861
+"8x8 taxels, 0.5 ms",0.38,0.25,0.0925746
+"8x8 taxels, 0.5 ms",0.385,0.25,0.0940614
+"8x8 taxels, 0.5 ms",0.39,0.25,0.0955482
+"8x8 taxels, 0.5 ms",0.395,0.25,0.097036
+"8x8 taxels, 0.5 ms",0.4,0.25,0.0985246
+"8x8 taxels, 0.5 ms",0.405,0.25,0.100013
+"8x8 taxels, 0.5 ms",0.41,0.25,0.101501
+"8x8 taxels, 0.5 ms",0.415,0.25,0.102989
+"8x8 taxels, 0.5 ms",0.42,0.25,0.104476
+"8x8 taxels, 0.5 ms",0.425,0.25,0.105964
+"8x8 taxels, 0.5 ms",0.43,0.25,0.107453
+"8x8 taxels, 0.5 ms",0.435,0.25,0.108941
+"8x8 taxels, 0.5 ms",0.44,0.25,0.110428
+"8x8 taxels, 0.5 ms",0.445,0.25,0.111916
+"8x8 taxels, 0.5 ms",0.45,0.25,0.113404
+"8x8 taxels, 0.5 ms",0.455,0.25,0.114892
+"8x8 taxels, 0.5 ms",0.46,0.25,0.11638
+"8x8 taxels, 0.5 ms",0.465,0.25,0.117868
+"8x8 taxels, 0.5 ms",0.47,0.25,0.119356
+"8x8 taxels, 0.5 ms",0.475,0.25,0.120844
+"8x8 taxels, 0.5 ms",0.48,0.25,0.122332
+"8x8 taxels, 0.5 ms",0.485,0.25,0.12382
+"8x8 taxels, 0.5 ms",0.49,0.25,0.125308
+"8x8 taxels, 0.5 ms",0.495,0.25,0.126796
+"8x8 taxels, 0.5 ms",0.5,0.25,0.128284
+"8x8 taxels, 0.5 ms",0.505,0.25,0.129772
+"8x8 taxels, 0.5 ms",0.51,0.25,0.13126
+"8x8 taxels, 0.5 ms",0.515,0.25,0.132748
+"8x8 taxels, 0.5 ms",0.52,0.25,0.134236
+"8x8 taxels, 0.5 ms",0.525,0.25,0.135724
+"8x8 taxels, 0.5 ms",0.53,0.25,0.137212
+"8x8 taxels, 0.5 ms",0.535,0.25,0.1387
+"8x8 taxels, 0.5 ms",0.54,0.25,0.140188
+"8x8 taxels, 0.5 ms",0.545,0.25,0.141675
+"8x8 taxels, 0.5 ms",0.55,0.25,0.143163
+"8x8 taxels, 0.5 ms",0.555,0.25,0.144651
+"8x8 taxels, 0.5 ms",0.56,0.25,0.146139
+"8x8 taxels, 0.5 ms",0.565,0.25,0.147627
+"8x8 taxels, 0.5 ms",0.57,0.25,0.149115
+"8x8 taxels, 0.5 ms",0.575,0.25,0.150603
+"8x8 taxels, 0.5 ms",0.58,0.5,0.152091
+"8x8 taxels, 0.5 ms",0.585,0.5,0.153668
+"8x8 taxels, 0.5 ms",0.59,0.5,0.155678
+"8x8 taxels, 0.5 ms",0.595,0.5,0.158151
+"8x8 taxels, 0.5 ms",0.6,0.5,0.16079
+"8x8 taxels, 0.5 ms",0.605,0.5,0.16327
+"8x8 taxels, 0.5 ms",0.61,0.5,0.165464
+"8x8 taxels, 0.5 ms",0.615,0.5,0.167476
+"8x8 taxels, 0.5 ms",0.62,0.5,0.169509
+"8x8 taxels, 0.5 ms",0.625,0.5,0.171693
+"8x8 taxels, 0.5 ms",0.63,0.5,0.174021
+"8x8 taxels, 0.5 ms",0.635,0.5,0.176386
+"8x8 taxels, 0.5 ms",0.64,0.5,0.178688
+"8x8 taxels, 0.5 ms",0.645,0.5,0.180894
+"8x8 taxels, 0.5 ms",0.65,0.5,0.18305
+"8x8 taxels, 0.5 ms",0.655,0.5,0.185221
+"8x8 taxels, 0.5 ms",0.66,0.5,0.187445
+"8x8 taxels, 0.5 ms",0.665,0.5,0.189714
+"8x8 taxels, 0.5 ms",0.67,0.5,0.191989
+"8x8 taxels, 0.5 ms",0.675,0.5,0.194239
+"8x8 taxels, 0.5 ms",0.68,0.5,0.196459
+"8x8 taxels, 0.5 ms",0.685,0.5,0.198665
+"8x8 taxels, 0.5 ms",0.69,0.5,0.200879
+"8x8 taxels, 0.5 ms",0.695,0.5,0.203111
+"8x8 taxels, 0.5 ms",0.7,0.5,0.205356
+"8x8 taxels, 0.5 ms",0.705,0.5,0.207602
+"8x8 taxels, 0.5 ms",0.71,0.5,0.209839
+"8x8 taxels, 0.5 ms",0.715,0.5,0.212065
+"8x8 taxels, 0.5 ms",0.72,0.5,0.214289
+"8x8 taxels, 0.5 ms",0.725,0.5,0.216515
+"8x8 taxels, 0.5 ms",0.73,0.5,0.218748
+"8x8 taxels, 0.5 ms",0.735,0.5,0.220985
+"8x8 taxels, 0.5 ms",0.74,0.5,0.223221
+"8x8 taxels, 0.5 ms",0.745,0.5,0.225454
+"8x8 taxels, 0.5 ms",0.75,0.5,0.227684
+"8x8 taxels, 0.5 ms",0.755,0.5,0.229913
+"8x8 taxels, 0.5 ms",0.76,0.5,0.232144
+"8x8 taxels, 0.5 ms",0.765,0.5,0.234377
+"8x8 taxels, 0.5 ms",0.77,0.5,0.23661
+"8x8 taxels, 0.5 ms",0.775,0.5,0.238843
+"8x8 taxels, 0.5 ms",0.78,0.5,0.241076
+"8x8 taxels, 0.5 ms",0.785,0.5,0.243307
+"8x8 taxels, 0.5 ms",0.79,0.625,0.245542
+"8x8 taxels, 0.5 ms",0.795,0.625,0.247957
+"8x8 taxels, 0.5 ms",0.8,0.625,0.250799
+"8x8 taxels, 0.5 ms",0.805,0.625,0.254031
+"8x8 taxels, 0.5 ms",0.81,0.625,0.257422
+"8x8 taxels, 0.5 ms",0.815,0.625,0.260718
+"8x8 taxels, 0.5 ms",0.82,0.625,0.26377
+"8x8 taxels, 0.5 ms",0.825,0.625,0.266594
+"8x8 taxels, 0.5 ms",0.83,0.625,0.269324
+"8x8 taxels, 0.5 ms",0.835,0.625,0.272111
+"8x8 taxels, 0.5 ms",0.84,0.625,0.275044
+"8x8 taxels, 0.5 ms",0.845,0.625,0.278111
+"8x8 taxels, 0.5 ms",0.85,0.625,0.281234
+"8x8 taxels, 0.5 ms",0.855,0.625,0.284321
+"8x8 taxels, 0.5 ms",0.86,0.625,0.287322
+"8x8 taxels, 0.5 ms",0.865,0.625,0.290242
+"8x8 taxels, 0.5 ms",0.87,0.625,0.293131
+"8x8 taxels, 0.5 ms",0.875,0.625,0.296041
+"8x8 taxels, 0.5 ms",0.88,0.625,0.299003
+"8x8 taxels, 0.5 ms",0.885,0.625,0.302012
+"8x8 taxels, 0.5 ms",0.89,0.625,0.305041
+"8x8 taxels, 0.5 ms",0.895,0.625,0.308055
+"8x8 taxels, 0.5 ms",0.9,0.625,0.311039
+"8x8 taxels, 0.5 ms",0.905,0.625,0.313995
+"8x8 taxels, 0.5 ms",0.91,0.625,0.31694
+"8x8 taxels, 0.5 ms",0.915,0.625,0.319893
+"8x8 taxels, 0.5 ms",0.92,0.625,0.322864
+"8x8 taxels, 0.5 ms",0.925,0.625,0.325852
+"8x8 taxels, 0.5 ms",0.93,0.625,0.328847
+"8x8 taxels, 0.5 ms",0.935,0.625,0.331836
+"8x8 taxels, 0.5 ms",0.94,0.625,0.334815
+"8x8 taxels, 0.5 ms",0.945,0.875,0.337783
+"8x8 taxels, 0.5 ms",0.95,0.875,0.340854
+"8x8 taxels, 0.5 ms",0.955,0.875,0.344875
+"8x8 taxels, 0.5 ms",0.96,0.875,0.350717
+"8x8 taxels, 0.5 ms",0.965,0.875,0.358755
+"8x8 taxels, 0.5 ms",0.97,0.875,0.36896
+"8x8 taxels, 0.5 ms",0.975,0.875,0.380913
+"8x8 taxels, 0.5 ms",0.98,0.875,0.393865
+"8x8 taxels, 0.5 ms",0.985,0.875,0.406919
+"8x8 taxels, 0.5 ms",0.99,0.875,0.419236
+"8x8 taxels, 0.5 ms",0.995,1.0,0.430196
+"8x8 taxels, 0.5 ms",1.0,1.0,0.439809
+"8x8 taxels, 0.5 ms",1.005,1.0,0.449526
+"8x8 taxels, 0.5 ms",1.01,1.0,0.461181
+"8x8 taxels, 0.5 ms",1.015,1.0,0.476673
+"8x8 taxels, 0.5 ms",1.02,1.0,0.497952
+"8x8 taxels, 0.5 ms",1.025,1.0,0.526982
+"8x8 taxels, 0.5 ms",1.03,1.0,0.56572
+"8x8 taxels, 0.5 ms",1.035,1.0,0.616363
+"8x8 taxels, 0.5 ms",1.04,1.0,0.68186
+"8x8 taxels, 0.5 ms",1.045,1.0,0.762446
+"8x8 taxels, 0.5 ms",1.05,1.0,0.861202
+"8x8 taxels, 0.5 ms",1.055,1.0,0.979737
+"8x8 taxels, 0.5 ms",1.06,1.0,1.12376
+"8x8 taxels, 0.5 ms",1.065,1.0,1.28947
+"8x8 taxels, 0.5 ms",1.07,1.0,1.48164
+"8x8 taxels, 0.5 ms",1.075,1.0,1.70452
+"8x8 taxels, 0.5 ms",1.08,1.0,1.95681
+"8x8 taxels, 0.5 ms",1.085,1.0,2.24222
+"8x8 taxels, 0.5 ms",1.09,1.0,2.57044
+"8x8 taxels, 0.5 ms",1.095,1.0,2.92836
+"8x8 taxels, 0.3 g each",0.005,0.0,0.000515202
+"8x8 taxels, 0.3 g each",0.01,0.0,0.00255467
+"8x8 taxels, 0.3 g each",0.015,0.0,0.00527572
+"8x8 taxels, 0.3 g each",0.02,0.0,0.00657064
+"8x8 taxels, 0.3 g each",0.025,0.0,0.0057526
+"8x8 taxels, 0.3 g each",0.03,0.0,0.00497891
+"8x8 taxels, 0.3 g each",0.035,0.0,0.00699225
+"8x8 taxels, 0.3 g each",0.04,0.0,0.0113359
+"8x8 taxels, 0.3 g each",0.045,0.0,0.0140502
+"8x8 taxels, 0.3 g each",0.05,0.0,0.0123365
+"8x8 taxels, 0.3 g each",0.055,0.0,0.00894858
+"8x8 taxels, 0.3 g each",0.06,0.0,0.00988729
+"8x8 taxels, 0.3 g each",0.065,0.0,0.0167115
+"8x8 taxels, 0.3 g each",0.07,0.0,0.0229495
+"8x8 taxels, 0.3 g each",0.075,0.0,0.0210277
+"8x8 taxels, 0.3 g each",0.08,0.0,0.012877
+"8x8 taxels, 0.3 g each",0.085,0.0,0.0100055
+"8x8 taxels, 0.3 g each",0.09,0.0,0.0197618
+"8x8 taxels, 0.3 g each",0.095,0.0,0.0334695
+"8x8 taxels, 0.3 g each",0.1,0.0,0.0341334
+"8x8 taxels, 0.3 g each",0.105,0.0,0.0184796
+"8x8 taxels, 0.3 g each",0.11,0.0,0.00581511
+"8x8 taxels, 0.3 g each",0.115,0.0,0.0169423
+"8x8 taxels, 0.3 g each",0.12,0.0,0.0445661
+"8x8 taxels, 0.3 g each",0.125,0.0,0.0553703
+"8x8 taxels, 0.3 g each",0.13,0.0,0.0302996
+"8x8 taxels, 0.3 g each",0.135,0.0,-0.00362709
+"8x8 taxels, 0.3 g each",0.14,0.0,0.00153388
+"8x8 taxels, 0.3 g each",0.145,0.0,0.0517091
+"8x8 taxels, 0.3 g each",0.15,0.0,0.089599
+"8x8 taxels, 0.3 g each",0.155,0.0,0.0583955
+"8x8 taxels, 0.3 g each",0.16,0.0,-0.0160261
+"8x8 taxels, 0.3 g each",0.165,0.0,-0.037584
+"8x8 taxels, 0.3 g each",0.17,0.0,0.0423842
+"8x8 taxels, 0.3 g each",0.175,0.25,0.140621
+"8x8 taxels, 0.3 g each",0.18,0.0,0.12809
+"8x8 taxels, 0.3 g each",0.185,0.0,0.00388088
+"8x8 taxels, 0.3 g each",0.19,0.25,-0.0804381
+"8x8 taxels, 0.3 g each",0.195,0.0,0.00562765
+"8x8 taxels, 0.3 g each",0.2,0.0,0.182698
+"8x8 taxels, 0.3 g each",0.205,0.5,0.231325
+"8x8 taxels, 0.3 g each",0.21,0.0,0.0857515
+"8x8 taxels, 0.3 g each",0.215,0.25,-0.0788728
+"8x8 taxels, 0.3 g each",0.22,0.0,-0.0513326
+"8x8 taxels, 0.3 g each",0.225,0.25,0.156732
+"8x8 taxels, 0.3 g each",0.23,0.625,0.305567
+"8x8 taxels, 0.3 g each",0.235,0.0,0.222225
+"8x8 taxels, 0.3 g each",0.24,0.25,0.00462162
+"8x8 taxels, 0.3 g each",0.245,0.5,-0.0874276
+"8x8 taxels, 0.3 g each",0.25,0.0,0.0628785
+"8x8 taxels, 0.3 g each",0.255,0.25,0.291462
+"8x8 taxels, 0.3 g each",0.26,0.625,0.336056
+"8x8 taxels, 0.3 g each",0.265,0.0,0.149443
+"8x8 taxels, 0.3 g each",0.27,0.25,-0.0484906
+"8x8 taxels, 0.3 g each",0.275,0.25,-0.0270619
+"8x8 taxels, 0.3 g each",0.28,0.25,0.192387
+"8x8 taxels, 0.3 g each",0.285,0.5,0.356396
+"8x8 taxels, 0.3 g each",0.29,0.0,0.281575
+"8x8 taxels, 0.3 g each",0.295,0.25,0.0578775
+"8x8 taxels, 0.3 g each",0.3,0.5,-0.0502114
+"8x8 taxels, 0.3 g each",0.305,0.0,0.0836531
+"8x8 taxels, 0.3 g each",0.31,0.25,0.308278
+"8x8 taxels, 0.3 g each",0.315,0.875,0.363934
+"8x8 taxels, 0.3 g each",0.32,0.0,0.192702
+"8x8 taxels, 0.3 g each",0.325,0.25,-0.000279181
+"8x8 taxels, 0.3 g each",0.33,0.25,0.0149454
+"8x8 taxels, 0.3 g each",0.335,0.25,0.229988
+"8x8 taxels, 0.3 g each",0.34,0.5,0.397787
+"8x8 taxels, 0.3 g each",0.345,0.0,0.331141
+"8x8 taxels, 0.3 g each",0.35,0.25,0.119354
+"8x8 taxels, 0.3 g each",0.355,0.5,0.0200074
+"8x8 taxels, 0.3 g each",0.36,0.0,0.159459
+"8x8 taxels, 0.3 g each",0.365,0.25,0.386777
+"8x8 taxels, 0.3 g each",0.37,1.0,0.440606
+"8x8 taxels, 0.3 g each",0.375,0.0,0.271924
+"8x8 taxels, 0.3 g each",0.38,0.25,0.0896767
+"8x8 taxels, 0.3 g each",0.385,0.25,0.115855
+"8x8 taxels, 0.3 g each",0.39,0.25,0.336221
+"8x8 taxels, 0.3 g each",0.395,0.625,0.499937
+"8x8 taxels, 0.3 g each",0.4,0.0,0.431162
+"8x8 taxels, 0.3 g each",0.405,0.25,0.236728
+"8x8 taxels, 0.3 g each",0.41,0.25,0.162246
+"8x8 taxels, 0.3 g each",0.415,0.0,0.312065
+"8x8 taxels, 0.3 g each",0.42,0.25,0.525189
+"8x8 taxels, 0.3 g each",0.425,1.0,0.556527
+"8x8 taxels, 0.3 g each",0.43,0.0,0.394857
+"8x8 taxels, 0.3 g each",0.435,0.25,0.252437
+"8x8 taxels, 0.3 g each",0.44,0.0,0.313211
+"8x8 taxels, 0.3 g each",0.445,0.25,0.524745
+"8x8 taxels, 0.3 g each",0.45,1.0,0.641224
+"8x8 taxels, 0.3 g each",0.455,0.0,0.543279
+"8x8 taxels, 0.3 g each",0.46,0.25,0.372596
+"8x8 taxels, 0.3 g each",0.465,0.25,0.350353
+"8x8 taxels, 0.3 g each",0.47,0.0,0.522463
+"8x8 taxels, 0.3 g each",0.475,0.25,0.694578
+"8x8 taxels, 0.3 g each",0.48,0.75,0.670546
+"8x8 taxels, 0.3 g each",0.485,0.0,0.508247
+"8x8 taxels, 0.3 g each",0.49,0.25,0.422846
+"8x8 taxels, 0.3 g each",0.495,0.0,0.536342
+"8x8 taxels, 0.3 g each",0.5,0.25,0.730137
+"8x8 taxels, 0.3 g each",0.505,1.0,0.774204
+"8x8 taxels, 0.3 g each",0.51,0.0,0.644011
+"8x8 taxels, 0.3 g each",0.515,0.25,0.520562
+"8x8 taxels, 0.3 g each",0.52,0.0,0.573929
+"8x8 taxels, 0.3 g each",0.525,0.0,0.760942
+"8x8 taxels, 0.3 g each",0.53,1.0,0.859031
+"8x8 taxels, 0.3 g each",0.535,0.0,0.771359
+"8x8 taxels, 0.3 g each",0.54,0.25,0.634463
+"8x8 taxels, 0.3 g each",0.545,0.25,0.638074
+"8x8 taxels, 0.3 g each",0.55,0.0,0.801939
+"8x8 taxels, 0.3 g each",0.555,1.0,0.93537
+"8x8 taxels, 0.3 g each",0.56,0.0,0.888739
+"8x8 taxels, 0.3 g each",0.565,0.0,0.754486
+"8x8 taxels, 0.3 g each",0.57,0.25,0.721747
+"8x8 taxels, 0.3 g each",0.575,0.0,0.8581
+"8x8 taxels, 0.3 g each",0.58,0.25,1.01159
+"8x8 taxels, 0.3 g each",0.585,0.75,1.00132
+"8x8 taxels, 0.3 g each",0.59,0.0,0.880605
+"8x8 taxels, 0.3 g each",0.595,0.25,0.825172
+"8x8 taxels, 0.3 g each",0.6,0.0,0.934669
+"8x8 taxels, 0.3 g each",0.605,0.25,1.09614
+"8x8 taxels, 0.3 g each",0.61,1.0,1.11502
+"8x8 taxels, 0.3 g each",0.615,0.0,1.01095
+"8x8 taxels, 0.3 g each",0.62,0.0,0.943652
+"8x8 taxels, 0.3 g each",0.625,0.0,1.0301
+"8x8 taxels, 0.3 g each",0.63,0.0,1.19274
+"8x8 taxels, 0.3 g each",0.635,1.0,1.23605
+"8x8 taxels, 0.3 g each",0.64,0.0,1.15098
+"8x8 taxels, 0.3 g each",0.645,0.0,1.07879
+"8x8 taxels, 0.3 g each",0.65,0.0,1.13988
+"8x8 taxels, 0.3 g each",0.655,0.0,1.28944
+"8x8 taxels, 0.3 g each",0.66,1.0,1.34806
+"8x8 taxels, 0.3 g each",0.665,0.0,1.27629
+"8x8 taxels, 0.3 g each",0.67,0.0,1.19822
+"8x8 taxels, 0.3 g each",0.675,0.0,1.2385
+"8x8 taxels, 0.3 g each",0.68,0.0,1.37814
+"8x8 taxels, 0.3 g each",0.685,1.0,1.45228
+"8x8 taxels, 0.3 g each",0.69,0.0,1.3986
+"8x8 taxels, 0.3 g each",0.695,0.0,1.32131
+"8x8 taxels, 0.3 g each",0.7,0.0,1.3411
+"8x8 taxels, 0.3 g each",0.705,0.0,1.46256
+"8x8 taxels, 0.3 g each",0.71,1.0,1.54498
+"8x8 taxels, 0.3 g each",0.715,0.0,1.50592
+"8x8 taxels, 0.3 g each",0.72,0.0,1.42898
+"8x8 taxels, 0.3 g each",0.725,0.0,1.43157
+"8x8 taxels, 0.3 g each",0.73,0.0,1.53812
+"8x8 taxels, 0.3 g each",0.735,1.0,1.62905
+"8x8 taxels, 0.3 g each",0.74,0.0,1.60784
+"8x8 taxels, 0.3 g each",0.745,0.0,1.53899
+"8x8 taxels, 0.3 g each",0.75,0.0,1.52936
+"8x8 taxels, 0.3 g each",0.755,0.0,1.61563
+"8x8 taxels, 0.3 g each",0.76,1.0,1.70446
+"8x8 taxels, 0.3 g each",0.765,0.5,1.69496
+"8x8 taxels, 0.3 g each",0.77,0.0,1.6302
+"8x8 taxels, 0.3 g each",0.775,0.0,1.60911
+"8x8 taxels, 0.3 g each",0.78,0.0,1.68034
+"8x8 taxels, 0.3 g each",0.785,0.625,1.77102
+"8x8 taxels, 0.3 g each",0.79,1.0,1.77712
+"8x8 taxels, 0.3 g each",0.795,0.0,1.72507
+"8x8 taxels, 0.3 g each",0.8,0.0,1.69957
+"8x8 taxels, 0.3 g each",0.805,0.0,1.75145
+"8x8 taxels, 0.3 g each",0.81,0.0,1.83139
+"8x8 taxels, 0.3 g each",0.815,1.0,1.84456
+"8x8 taxels, 0.3 g each",0.82,0.0,1.7985
+"8x8 taxels, 0.3 g each",0.825,0.0,1.76756
+"8x8 taxels, 0.3 g each",0.83,0.0,1.80701
+"8x8 taxels, 0.3 g each",0.835,0.0,1.88337
+"8x8 taxels, 0.3 g each",0.84,1.0,1.90714
+"8x8 taxels, 0.3 g each",0.845,0.0,1.87475
+"8x8 taxels, 0.3 g each",0.85,0.0,1.84594
+"8x8 taxels, 0.3 g each",0.855,0.0,1.87047
+"8x8 taxels, 0.3 g each",0.86,0.0,1.93142
+"8x8 taxels, 0.3 g each",0.865,1.0,1.95695
+"8x8 taxels, 0.3 g each",0.87,0.0,1.93109
+"8x8 taxels, 0.3 g each",0.875,0.0,1.90187
+"8x8 taxels, 0.3 g each",0.88,0.0,1.91725
+"8x8 taxels, 0.3 g each",0.885,0.0,1.97089
+"8x8 taxels, 0.3 g each",0.89,1.0,2.00108
+"8x8 taxels, 0.3 g each",0.895,0.0,1.98716
+"8x8 taxels, 0.3 g each",0.9,0.0,1.96496
+"8x8 taxels, 0.3 g each",0.905,0.0,1.97187
+"8x8 taxels, 0.3 g each",0.91,0.0,2.00927
+"8x8 taxels, 0.3 g each",0.915,1.0,2.035
+"8x8 taxels, 0.3 g each",0.92,0.0,2.0261
+"8x8 taxels, 0.3 g each",0.925,0.0,2.00668
+"8x8 taxels, 0.3 g each",0.93,0.0,2.00835
+"8x8 taxels, 0.3 g each",0.935,0.0,2.03748
+"8x8 taxels, 0.3 g each",0.94,1.0,2.0626
+"8x8 taxels, 0.3 g each",0.945,0.0,2.06261
+"8x8 taxels, 0.3 g each",0.95,0.0,2.05331
+"8x8 taxels, 0.3 g each",0.955,0.0,2.05314
+"8x8 taxels, 0.3 g each",0.96,0.0,2.06772
+"8x8 taxels, 0.3 g each",0.965,1.0,2.08233
+"8x8 taxels, 0.3 g each",0.97,0.5,2.0834
+"8x8 taxels, 0.3 g each",0.975,0.0,2.07754
+"8x8 taxels, 0.3 g each",0.98,0.0,2.07598
+"8x8 taxels, 0.3 g each",0.985,0.0,2.08442
+"8x8 taxels, 0.3 g each",0.99,1.0,2.09565
+"8x8 taxels, 0.3 g each",0.995,1.0,2.103
+"8x8 taxels, 0.3 g each",1.0,1.0,2.10936
+"8x8 taxels, 0.3 g each",1.005,1.0,2.1162
+"8x8 taxels, 0.3 g each",1.01,1.0,2.12535
+"8x8 taxels, 0.3 g each",1.015,1.0,2.13878
+"8x8 taxels, 0.3 g each",1.02,1.0,2.15826
+"8x8 taxels, 0.3 g each",1.025,1.0,2.18576
+"8x8 taxels, 0.3 g each",1.03,1.0,2.22348
+"8x8 taxels, 0.3 g each",1.035,1.0,2.2733
+"8x8 taxels, 0.3 g each",1.04,1.0,2.33727
+"8x8 taxels, 0.3 g each",1.045,1.0,2.41736
+"8x8 taxels, 0.3 g each",1.05,1.0,2.51552
+"8x8 taxels, 0.3 g each",1.055,1.0,2.63377
+"8x8 taxels, 0.3 g each",1.06,1.0,2.77406
+"8x8 taxels, 0.3 g each",1.065,1.0,2.93836
+"8x8 taxels, 0.3 g each",1.07,1.0,3.12864
+"8x8 taxels, 0.3 g each",1.075,1.0,3.34686
+"8x8 taxels, 0.3 g each",1.08,1.0,3.59497
+"8x8 taxels, 0.3 g each",1.085,0.75,3.88795
+"8x8 taxels, 0.3 g each",1.09,1.0,4.2153
+"8x8 taxels, 0.3 g each",1.095,0.75,4.58337
+"8x8 taxels, 0.3 g each, 0.5 ms",0.005,0.0,0.000390132
+"8x8 taxels, 0.3 g each, 0.5 ms",0.01,0.0,0.00204536
+"8x8 taxels, 0.3 g each, 0.5 ms",0.015,0.0,0.00419292
+"8x8 taxels, 0.3 g each, 0.5 ms",0.02,0.0,0.00534758
+"8x8 taxels, 0.3 g each, 0.5 ms",0.025,0.0,0.0054569
+"8x8 taxels, 0.3 g each, 0.5 ms",0.03,0.0,0.00597286
+"8x8 taxels, 0.3 g each, 0.5 ms",0.035,0.0,0.00775789
+"8x8 taxels, 0.3 g each, 0.5 ms",0.04,0.0,0.00984555
+"8x8 taxels, 0.3 g each, 0.5 ms",0.045,0.0,0.0108369
+"8x8 taxels, 0.3 g each, 0.5 ms",0.05,0.0,0.0109148
+"8x8 taxels, 0.3 g each, 0.5 ms",0.055,0.0,0.0115761
+"8x8 taxels, 0.3 g each, 0.5 ms",0.06,0.0,0.0134736
+"8x8 taxels, 0.3 g each, 0.5 ms",0.065,0.0,0.0154792
+"8x8 taxels, 0.3 g each, 0.5 ms",0.07,0.0,0.0163125
+"8x8 taxels, 0.3 g each, 0.5 ms",0.075,0.0,0.0163843
+"8x8 taxels, 0.3 g each, 0.5 ms",0.08,0.0,0.0171997
+"8x8 taxels, 0.3 g each, 0.5 ms",0.085,0.0,0.0191894
+"8x8 taxels, 0.3 g each, 0.5 ms",0.09,0.0,0.0210928
+"8x8 taxels, 0.3 g each, 0.5 ms",0.095,0.0,0.0217774
+"8x8 taxels, 0.3 g each, 0.5 ms",0.1,0.0,0.021868
+"8x8 taxels, 0.3 g each, 0.5 ms",0.105,0.0,0.0228423
+"8x8 taxels, 0.3 g each, 0.5 ms",0.11,0.0,0.0249019
+"8x8 taxels, 0.3 g each, 0.5 ms",0.115,0.0,0.026686
+"8x8 taxels, 0.3 g each, 0.5 ms",0.12,0.0,0.0272343
+"8x8 taxels, 0.3 g each, 0.5 ms",0.125,0.0,0.0273679
+"8x8 taxels, 0.3 g each, 0.5 ms",0.13,0.0,0.0285022
+"8x8 taxels, 0.3 g each, 0.5 ms",0.135,0.0,0.0306082
+"8x8 taxels, 0.3 g each, 0.5 ms",0.14,0.0,0.0322587
+"8x8 taxels, 0.3 g each, 0.5 ms",0.145,0.0,0.0326864
+"8x8 taxels, 0.3 g each, 0.5 ms",0.15,0.0,0.0328858
+"8x8 taxels, 0.3 g each, 0.5 ms",0.155,0.0,0.0341772
+"8x8 taxels, 0.3 g each, 0.5 ms",0.16,0.0,0.0363052
+"8x8 taxels, 0.3 g each, 0.5 ms",0.165,0.0,0.0378115
+"8x8 taxels, 0.3 g each, 0.5 ms",0.17,0.0,0.0381368
+"8x8 taxels, 0.3 g each, 0.5 ms",0.175,0.0,0.0384229
+"8x8 taxels, 0.3 g each, 0.5 ms",0.18,0.0,0.0398648
+"8x8 taxels, 0.3 g each, 0.5 ms",0.185,0.0,0.0419905
+"8x8 taxels, 0.3 g each, 0.5 ms",0.19,0.0,0.0433454
+"8x8 taxels, 0.3 g each, 0.5 ms",0.195,0.0,0.0435886
+"8x8 taxels, 0.3 g each, 0.5 ms",0.2,0.0,0.0439801
+"8x8 taxels, 0.3 g each, 0.5 ms",0.205,0.0,0.0455625
+"8x8 taxels, 0.3 g each, 0.5 ms",0.21,0.0,0.0476617
+"8x8 taxels, 0.3 g each, 0.5 ms",0.215,0.0,0.0488618
+"8x8 taxels, 0.3 g each, 0.5 ms",0.22,0.0,0.0490451
+"8x8 taxels, 0.3 g each, 0.5 ms",0.225,0.0,0.0495575
+"8x8 taxels, 0.3 g each, 0.5 ms",0.23,0.0,0.0512672
+"8x8 taxels, 0.3 g each, 0.5 ms",0.235,0.0,0.0533168
+"8x8 taxels, 0.3 g each, 0.5 ms",0.24,0.0,0.0543625
+"8x8 taxels, 0.3 g each, 0.5 ms",0.245,0.0,0.054509
+"8x8 taxels, 0.3 g each, 0.5 ms",0.25,0.0,0.055155
+"8x8 taxels, 0.3 g each, 0.5 ms",0.255,0.0,0.0569759
+"8x8 taxels, 0.3 g each, 0.5 ms",0.26,0.0,0.0589545
+"8x8 taxels, 0.3 g each, 0.5 ms",0.265,0.0,0.0598497
+"8x8 taxels, 0.3 g each, 0.5 ms",0.27,0.0,0.0599832
+"8x8 taxels, 0.3 g each, 0.5 ms",0.275,0.0,0.0607719
+"8x8 taxels, 0.3 g each, 0.5 ms",0.28,0.0,0.0626855
+"8x8 taxels, 0.3 g each, 0.5 ms",0.285,0.0,0.0645736
+"8x8 taxels, 0.3 g each, 0.5 ms",0.29,0.0,0.0653259
+"8x8 taxels, 0.3 g each, 0.5 ms",0.295,0.0,0.06547
+"8x8 taxels, 0.3 g each, 0.5 ms",0.3,0.0,0.0664071
+"8x8 taxels, 0.3 g each, 0.5 ms",0.305,0.0,0.0683931
+"8x8 taxels, 0.3 g each, 0.5 ms",0.31,0.0,0.0701736
+"8x8 taxels, 0.3 g each, 0.5 ms",0.315,0.0,0.0707938
+"8x8 taxels, 0.3 g each, 0.5 ms",0.32,0.0,0.0709715
+"8x8 taxels, 0.3 g each, 0.5 ms",0.325,0.0,0.0720592
+"8x8 taxels, 0.3 g each, 0.5 ms",0.33,0.0,0.0740957
+"8x8 taxels, 0.3 g each, 0.5 ms",0.335,0.0,0.0757543
+"8x8 taxels, 0.3 g each, 0.5 ms",0.34,0.0,0.0762563
+"8x8 taxels, 0.3 g each, 0.5 ms",0.345,0.0,0.0764895
+"8x8 taxels, 0.3 g each, 0.5 ms",0.35,0.0,0.0777261
+"8x8 taxels, 0.3 g each, 0.5 ms",0.355,0.0,0.0797904
+"8x8 taxels, 0.3 g each, 0.5 ms",0.36,0.0,0.0813161
+"8x8 taxels, 0.3 g each, 0.5 ms",0.365,0.0,0.0817163
+"8x8 taxels, 0.3 g each, 0.5 ms",0.37,0.0,0.0820253
+"8x8 taxels, 0.3 g each, 0.5 ms",0.375,0.0,0.0834057
+"8x8 taxels, 0.3 g each, 0.5 ms",0.38,0.0,0.0854747
+"8x8 taxels, 0.3 g each, 0.5 ms",0.385,0.25,0.0868911
+"8x8 taxels, 0.3 g each, 0.5 ms",0.39,0.25,0.0874902
+"8x8 taxels, 0.3 g each, 0.5 ms",0.395,0.25,0.0882902
+"8x8 taxels, 0.3 g each, 0.5 ms",0.4,0.25,0.0900843
+"8x8 taxels, 0.3 g each, 0.5 ms",0.405,0.25,0.0925293
+"8x8 taxels, 0.3 g each, 0.5 ms",0.41,0.25,0.0945316
+"8x8 taxels, 0.3 g each, 0.5 ms",0.415,0.25,0.0954975
+"8x8 taxels, 0.3 g each, 0.5 ms",0.42,0.25,0.0960194
+"8x8 taxels, 0.3 g each, 0.5 ms",0.425,0.25,0.0972042
+"8x8 taxels, 0.3 g each, 0.5 ms",0.43,0.25,0.0994062
+"8x8 taxels, 0.3 g each, 0.5 ms",0.435,0.25,0.101814
+"8x8 taxels, 0.3 g each, 0.5 ms",0.44,0.25,0.103373
+"8x8 taxels, 0.3 g each, 0.5 ms",0.445,0.25,0.103996
+"8x8 taxels, 0.3 g each, 0.5 ms",0.45,0.25,0.10467
+"8x8 taxels, 0.3 g each, 0.5 ms",0.455,0.25,0.106331
+"8x8 taxels, 0.3 g each, 0.5 ms",0.46,0.25,0.108789
+"8x8 taxels, 0.3 g each, 0.5 ms",0.465,0.25,0.110936
+"8x8 taxels, 0.3 g each, 0.5 ms",0.47,0.25,0.112014
+"8x8 taxels, 0.3 g each, 0.5 ms",0.475,0.25,0.112485
+"8x8 taxels, 0.3 g each, 0.5 ms",0.48,0.25,0.113515
+"8x8 taxels, 0.3 g each, 0.5 ms",0.485,0.25,0.115634
+"8x8 taxels, 0.3 g each, 0.5 ms",0.49,0.25,0.118127
+"8x8 taxels, 0.3 g each, 0.5 ms",0.495,0.25,0.119843
+"8x8 taxels, 0.3 g each, 0.5 ms",0.5,0.25,0.120515
+"8x8 taxels, 0.3 g each, 0.5 ms",0.505,0.25,0.121072
+"8x8 taxels, 0.3 g each, 0.5 ms",0.51,0.25,0.122583
+"8x8 taxels, 0.3 g each, 0.5 ms",0.515,0.25,0.125029
+"8x8 taxels, 0.3 g each, 0.5 ms",0.52,0.25,0.127318
+"8x8 taxels, 0.3 g each, 0.5 ms",0.525,0.25,0.128529
+"8x8 taxels, 0.3 g each, 0.5 ms",0.53,0.25,0.128971
+"8x8 taxels, 0.3 g each, 0.5 ms",0.535,0.25,0.129841
+"8x8 taxels, 0.3 g each, 0.5 ms",0.54,0.25,0.131851
+"8x8 taxels, 0.3 g each, 0.5 ms",0.545,0.25,0.134412
+"8x8 taxels, 0.3 g each, 0.5 ms",0.55,0.25,0.136294
+"8x8 taxels, 0.3 g each, 0.5 ms",0.555,0.25,0.137041
+"8x8 taxels, 0.3 g each, 0.5 ms",0.56,0.25,0.137494
+"8x8 taxels, 0.3 g each, 0.5 ms",0.565,0.25,0.138841
+"8x8 taxels, 0.3 g each, 0.5 ms",0.57,0.25,0.14125
+"8x8 taxels, 0.3 g each, 0.5 ms",0.575,0.25,0.143672
+"8x8 taxels, 0.3 g each, 0.5 ms",0.58,0.25,0.145034
+"8x8 taxels, 0.3 g each, 0.5 ms",0.585,0.25,0.145473
+"8x8 taxels, 0.3 g each, 0.5 ms",0.59,0.25,0.146186
+"8x8 taxels, 0.3 g each, 0.5 ms",0.595,0.25,0.148067
+"8x8 taxels, 0.3 g each, 0.5 ms",0.6,0.25,0.150672
+"8x8 taxels, 0.3 g each, 0.5 ms",0.605,0.25,0.152725
+"8x8 taxels, 0.3 g each, 0.5 ms",0.61,0.25,0.153572
+"8x8 taxels, 0.3 g each, 0.5 ms",0.615,0.25,0.15394
+"8x8 taxels, 0.3 g each, 0.5 ms",0.62,0.25,0.155112
+"8x8 taxels, 0.3 g each, 0.5 ms",0.625,0.5,0.157458
+"8x8 taxels, 0.3 g each, 0.5 ms",0.63,0.5,0.160116
+"8x8 taxels, 0.3 g each, 0.5 ms",0.635,0.5,0.162496
+"8x8 taxels, 0.3 g each, 0.5 ms",0.64,0.5,0.164478
+"8x8 taxels, 0.3 g each, 0.5 ms",0.645,0.5,0.166262
+"8x8 taxels, 0.3 g each, 0.5 ms",0.65,0.5,0.168211
+"8x8 taxels, 0.3 g each, 0.5 ms",0.655,0.5,0.170559
+"8x8 taxels, 0.3 g each, 0.5 ms",0.66,0.5,0.173217
+"8x8 taxels, 0.3 g each, 0.5 ms",0.665,0.5,0.175842
+"8x8 taxels, 0.3 g each, 0.5 ms",0.67,0.5,0.178113
+"8x8 taxels, 0.3 g each, 0.5 ms",0.675,0.5,0.179995
+"8x8 taxels, 0.3 g each, 0.5 ms",0.68,0.5,0.181767
+"8x8 taxels, 0.3 g each, 0.5 ms",0.685,0.5,0.183805
+"8x8 taxels, 0.3 g each, 0.5 ms",0.69,0.5,0.186271
+"8x8 taxels, 0.3 g each, 0.5 ms",0.695,0.5,0.18898
+"8x8 taxels, 0.3 g each, 0.5 ms",0.7,0.5,0.191547
+"8x8 taxels, 0.3 g each, 0.5 ms",0.705,0.5,0.193696
+"8x8 taxels, 0.3 g each, 0.5 ms",0.71,0.5,0.195491
+"8x8 taxels, 0.3 g each, 0.5 ms",0.715,0.5,0.197283
+"8x8 taxels, 0.3 g each, 0.5 ms",0.72,0.5,0.199432
+"8x8 taxels, 0.3 g each, 0.5 ms",0.725,0.5,0.20201
+"8x8 taxels, 0.3 g each, 0.5 ms",0.73,0.5,0.204742
+"8x8 taxels, 0.3 g each, 0.5 ms",0.735,0.5,0.207221
+"8x8 taxels, 0.3 g each, 0.5 ms",0.74,0.5,0.209243
+"8x8 taxels, 0.3 g each, 0.5 ms",0.745,0.5,0.210973
+"8x8 taxels, 0.3 g each, 0.5 ms",0.75,0.5,0.212817
+"8x8 taxels, 0.3 g each, 0.5 ms",0.755,0.5,0.215093
+"8x8 taxels, 0.3 g each, 0.5 ms",0.76,0.5,0.217772
+"8x8 taxels, 0.3 g each, 0.5 ms",0.765,0.5,0.220494
+"8x8 taxels, 0.3 g each, 0.5 ms",0.77,0.5,0.22286
+"8x8 taxels, 0.3 g each, 0.5 ms",0.775,0.5,0.224755
+"8x8 taxels, 0.3 g each, 0.5 ms",0.78,0.5,0.22645
+"8x8 taxels, 0.3 g each, 0.5 ms",0.785,0.5,0.228378
+"8x8 taxels, 0.3 g each, 0.5 ms",0.79,0.5,0.230793
+"8x8 taxels, 0.3 g each, 0.5 ms",0.795,0.5,0.23355
+"8x8 taxels, 0.3 g each, 0.5 ms",0.8,0.625,0.236227
+"8x8 taxels, 0.3 g each, 0.5 ms",0.805,0.625,0.238482
+"8x8 taxels, 0.3 g each, 0.5 ms",0.81,0.625,0.240567
+"8x8 taxels, 0.3 g each, 0.5 ms",0.815,0.625,0.243044
+"8x8 taxels, 0.3 g each, 0.5 ms",0.82,0.625,0.246235
+"8x8 taxels, 0.3 g each, 0.5 ms",0.825,0.625,0.250013
+"8x8 taxels, 0.3 g each, 0.5 ms",0.83,0.625,0.25388
+"8x8 taxels, 0.3 g each, 0.5 ms",0.835,0.625,0.257274
+"8x8 taxels, 0.3 g each, 0.5 ms",0.84,0.625,0.259924
+"8x8 taxels, 0.3 g each, 0.5 ms",0.845,0.625,0.262027
+"8x8 taxels, 0.3 g each, 0.5 ms",0.85,0.625,0.264127
+"8x8 taxels, 0.3 g each, 0.5 ms",0.855,0.625,0.266779
+"8x8 taxels, 0.3 g each, 0.5 ms",0.86,0.625,0.270196
+"8x8 taxels, 0.3 g each, 0.5 ms",0.865,0.625,0.27411
+"8x8 taxels, 0.3 g each, 0.5 ms",0.87,0.625,0.277935
+"8x8 taxels, 0.3 g each, 0.5 ms",0.875,0.625,0.281133
+"8x8 taxels, 0.3 g each, 0.5 ms",0.88,0.625,0.283555
+"8x8 taxels, 0.3 g each, 0.5 ms",0.885,0.625,0.285541
+"8x8 taxels, 0.3 g each, 0.5 ms",0.89,0.625,0.287712
+"8x8 taxels, 0.3 g each, 0.5 ms",0.895,0.625,0.290579
+"8x8 taxels, 0.3 g each, 0.5 ms",0.9,0.625,0.294222
+"8x8 taxels, 0.3 g each, 0.5 ms",0.905,0.625,0.298229
+"8x8 taxels, 0.3 g each, 0.5 ms",0.91,0.625,0.301954
+"8x8 taxels, 0.3 g each, 0.5 ms",0.915,0.625,0.304919
+"8x8 taxels, 0.3 g each, 0.5 ms",0.92,0.625,0.307122
+"8x8 taxels, 0.3 g each, 0.5 ms",0.925,0.625,0.30904
+"8x8 taxels, 0.3 g each, 0.5 ms",0.93,0.625,0.311339
+"8x8 taxels, 0.3 g each, 0.5 ms",0.935,0.625,0.314453
+"8x8 taxels, 0.3 g each, 0.5 ms",0.94,0.625,0.318306
+"8x8 taxels, 0.3 g each, 0.5 ms",0.945,0.875,0.322353
+"8x8 taxels, 0.3 g each, 0.5 ms",0.95,0.875,0.32603
+"8x8 taxels, 0.3 g each, 0.5 ms",0.955,0.875,0.329947
+"8x8 taxels, 0.3 g each, 0.5 ms",0.96,0.875,0.335228
+"8x8 taxels, 0.3 g each, 0.5 ms",0.965,0.875,0.342654
+"8x8 taxels, 0.3 g each, 0.5 ms",0.97,0.875,0.352505
+"8x8 taxels, 0.3 g each, 0.5 ms",0.975,0.875,0.364519
+"8x8 taxels, 0.3 g each, 0.5 ms",0.98,0.875,0.378019
+"8x8 taxels, 0.3 g each, 0.5 ms",0.985,0.875,0.392033
+"8x8 taxels, 0.3 g each, 0.5 ms",0.99,0.875,0.405515
+"8x8 taxels, 0.3 g each, 0.5 ms",0.995,1.0,0.417483
+"8x8 taxels, 0.3 g each, 0.5 ms",1.0,1.0,0.427906
+"8x8 taxels, 0.3 g each, 0.5 ms",1.005,1.0,0.438491
+"8x8 taxels, 0.3 g each, 0.5 ms",1.01,1.0,0.451172
+"8x8 taxels, 0.3 g each, 0.5 ms",1.015,1.0,0.467837
+"8x8 taxels, 0.3 g each, 0.5 ms",1.02,1.0,0.490385
+"8x8 taxels, 0.3 g each, 0.5 ms",1.025,1.0,0.520884
+"8x8 taxels, 0.3 g each, 0.5 ms",1.03,1.0,0.561339
+"8x8 taxels, 0.3 g each, 0.5 ms",1.035,1.0,0.613737
+"8x8 taxels, 0.3 g each, 0.5 ms",1.04,1.0,0.680065
+"8x8 taxels, 0.3 g each, 0.5 ms",1.045,1.0,0.762304
+"8x8 taxels, 0.3 g each, 0.5 ms",1.05,1.0,0.862435
+"8x8 taxels, 0.3 g each, 0.5 ms",1.055,1.0,0.982437
+"8x8 taxels, 0.3 g each, 0.5 ms",1.06,1.0,1.12428
+"8x8 taxels, 0.3 g each, 0.5 ms",1.065,1.0,1.28994
+"8x8 taxels, 0.3 g each, 0.5 ms",1.07,1.0,1.48138
+"8x8 taxels, 0.3 g each, 0.5 ms",1.075,1.0,1.70056
+"8x8 taxels, 0.3 g each, 0.5 ms",1.08,1.0,1.94943
+"8x8 taxels, 0.3 g each, 0.5 ms",1.085,1.0,2.23552
+"8x8 taxels, 0.3 g each, 0.5 ms",1.09,0.75,2.55148
+"8x8 taxels, 0.3 g each, 0.5 ms",1.095,1.0,2.90897
+"8x8 taxels, flat",0.005,0.0,0.00034597
+"8x8 taxels, flat",0.01,0.0,0.00120126
+"8x8 taxels, flat",0.015,0.0,0.00182766
+"8x8 taxels, flat",0.02,0.0,0.0022099
+"8x8 taxels, flat",0.025,0.0,0.00276131
+"8x8 taxels, flat",0.03,0.0,0.00341802
+"8x8 taxels, flat",0.035,0.0,0.00396289
+"8x8 taxels, flat",0.04,0.0,0.00446926
+"8x8 taxels, flat",0.045,0.0,0.00504426
+"8x8 taxels, flat",0.05,0.0,0.00562857
+"8x8 taxels, flat",0.055,0.0,0.00617342
+"8x8 taxels, flat",0.06,0.0,0.00672012
+"8x8 taxels, flat",0.065,0.0,0.00728838
+"8x8 taxels, flat",0.07,0.0,0.00785191
+"8x8 taxels, flat",0.075,0.0,0.00840444
+"8x8 taxels, flat",0.08,0.0,0.00896159
+"8x8 taxels, flat",0.085,0.0,0.00952409
+"8x8 taxels, flat",0.09,0.0,0.0100832
+"8x8 taxels, flat",0.095,0.0,0.01064
+"8x8 taxels, flat",0.1,0.0,0.0111992
+"8x8 taxels, flat",0.105,0.0,0.0117593
+"8x8 taxels, flat",0.11,0.0,0.012318
+"8x8 taxels, flat",0.115,0.0,0.0128765
+"8x8 taxels, flat",0.12,0.0,0.0134359
+"8x8 taxels, flat",0.125,0.0,0.0139954
+"8x8 taxels, flat",0.13,0.0,0.0145544
+"8x8 taxels, flat",0.135,0.0,0.0151135
+"8x8 taxels, flat",0.14,0.0,0.015673
+"8x8 taxels, flat",0.145,0.0,0.0162324
+"8x8 taxels, flat",0.15,0.0,0.0167917
+"8x8 taxels, flat",0.155,0.0,0.0173511
+"8x8 taxels, flat",0.16,0.0,0.0179107
+"8x8 taxels, flat",0.165,0.0,0.0184692
+"8x8 taxels, flat",0.17,0.0,0.0190266
+"8x8 taxels, flat",0.175,0.0,0.0195844
+"8x8 taxels, flat",0.18,0.0,0.0201428
+"8x8 taxels, flat",0.185,0.0,0.0207008
+"8x8 taxels, flat",0.19,0.0,0.0212586
+"8x8 taxels, flat",0.195,0.0,0.0218166
+"8x8 taxels, flat",0.2,0.0,0.0223747
+"8x8 taxels, flat",0.205,0.0,0.0229327
+"8x8 taxels, flat",0.21,0.0,0.0234906
+"8x8 taxels, flat",0.215,0.0,0.0240486
+"8x8 taxels, flat",0.22,0.0,0.0246066
+"8x8 taxels, flat",0.225,0.0,0.0251646
+"8x8 taxels, flat",0.23,0.0,0.0257226
+"8x8 taxels, flat",0.235,0.0,0.0262806
+"8x8 taxels, flat",0.24,0.0,0.0268386
+"8x8 taxels, flat",0.245,0.0,0.0273965
+"8x8 taxels, flat",0.25,0.0,0.0279545
+"8x8 taxels, flat",0.255,0.0,0.0285125
+"8x8 taxels, flat",0.26,0.0,0.0290705
+"8x8 taxels, flat",0.265,0.0,0.0296285
+"8x8 taxels, flat",0.27,0.0,0.0301864
+"8x8 taxels, flat",0.275,0.0,0.0307444
+"8x8 taxels, flat",0.28,0.0,0.0313024
+"8x8 taxels, flat",0.285,0.0,0.0318604
+"8x8 taxels, flat",0.29,0.0,0.0324183
+"8x8 taxels, flat",0.295,0.0,0.0329763
+"8x8 taxels, flat",0.3,0.0,0.0335343
+"8x8 taxels, flat",0.305,0.0,0.0340923
+"8x8 taxels, flat",0.31,0.0,0.0346502
+"8x8 taxels, flat",0.315,0.0,0.0352082
+"8x8 taxels, flat",0.32,0.0,0.0357662
+"8x8 taxels, flat",0.325,0.0,0.0363241
+"8x8 taxels, flat",0.33,0.0,0.0368821
+"8x8 taxels, flat",0.335,0.0,0.03744
+"8x8 taxels, flat",0.34,0.0,0.037998
+"8x8 taxels, flat",0.345,0.0,0.038556
+"8x8 taxels, flat",0.35,0.0,0.0391139
+"8x8 taxels, flat",0.355,0.0,0.0396719
+"8x8 taxels, flat",0.36,0.0,0.0402298
+"8x8 taxels, flat",0.365,0.0,0.0407878
+"8x8 taxels, flat",0.37,0.0,0.0413458
+"8x8 taxels, flat",0.375,0.0,0.0419037
+"8x8 taxels, flat",0.38,0.0,0.0424617
+"8x8 taxels, flat",0.385,0.0,0.0430196
+"8x8 taxels, flat",0.39,0.0,0.0435776
+"8x8 taxels, flat",0.395,0.0,0.0441355
+"8x8 taxels, flat",0.4,0.0,0.0446935
+"8x8 taxels, flat",0.405,0.0,0.0452514
+"8x8 taxels, flat",0.41,0.0,0.0458094
+"8x8 taxels, flat",0.415,0.0,0.0463673
+"8x8 taxels, flat",0.42,0.0,0.0469253
+"8x8 taxels, flat",0.425,0.0,0.0474832
+"8x8 taxels, flat",0.43,0.0,0.0480411
+"8x8 taxels, flat",0.435,0.0,0.0485991
+"8x8 taxels, flat",0.44,0.0,0.049157
+"8x8 taxels, flat",0.445,0.0,0.049715
+"8x8 taxels, flat",0.45,0.0,0.0502729
+"8x8 taxels, flat",0.455,0.0,0.0508308
+"8x8 taxels, flat",0.46,0.0,0.0513888
+"8x8 taxels, flat",0.465,0.0,0.0519467
+"8x8 taxels, flat",0.47,0.0,0.0525046
+"8x8 taxels, flat",0.475,0.0,0.0530626
+"8x8 taxels, flat",0.48,0.0,0.0536205
+"8x8 taxels, flat",0.485,0.0,0.0541784
+"8x8 taxels, flat",0.49,0.0,0.0547364
+"8x8 taxels, flat",0.495,0.0,0.0552943
+"8x8 taxels, flat",0.5,0.0,0.0558522
+"8x8 taxels, flat",0.505,0.0,0.0564102
+"8x8 taxels, flat",0.51,0.0,0.0569681
+"8x8 taxels, flat",0.515,0.0,0.057526
+"8x8 taxels, flat",0.52,0.0,0.0580839
+"8x8 taxels, flat",0.525,0.0,0.0586418
+"8x8 taxels, flat",0.53,0.0,0.0591998
+"8x8 taxels, flat",0.535,0.0,0.0597577
+"8x8 taxels, flat",0.54,0.0,0.0603156
+"8x8 taxels, flat",0.545,0.0,0.0608735
+"8x8 taxels, flat",0.55,0.0,0.0614314
+"8x8 taxels, flat",0.555,0.0,0.0619894
+"8x8 taxels, flat",0.56,0.0,0.0625473
+"8x8 taxels, flat",0.565,0.0,0.0631052
+"8x8 taxels, flat",0.57,0.0,0.0636631
+"8x8 taxels, flat",0.575,0.0,0.064221
+"8x8 taxels, flat",0.58,0.0,0.0647789
+"8x8 taxels, flat",0.585,0.0,0.0653368
+"8x8 taxels, flat",0.59,0.0,0.0658947
+"8x8 taxels, flat",0.595,0.0,0.0664526
+"8x8 taxels, flat",0.6,0.0,0.0670105
+"8x8 taxels, flat",0.605,0.0,0.0675685
+"8x8 taxels, flat",0.61,0.0,0.0681264
+"8x8 taxels, flat",0.615,0.0,0.0686843
+"8x8 taxels, flat",0.62,0.0,0.0692422
+"8x8 taxels, flat",0.625,0.0,0.0698001
+"8x8 taxels, flat",0.63,0.0,0.070358
+"8x8 taxels, flat",0.635,0.0,0.0709159
+"8x8 taxels, flat",0.64,0.0,0.0714738
+"8x8 taxels, flat",0.645,0.0,0.0720317
+"8x8 taxels, flat",0.65,0.0,0.0725895
+"8x8 taxels, flat",0.655,0.0,0.0731474
+"8x8 taxels, flat",0.66,0.0,0.0737053
+"8x8 taxels, flat",0.665,0.0,0.0742632
+"8x8 taxels, flat",0.67,0.0,0.0748211
+"8x8 taxels, flat",0.675,0.0,0.075379
+"8x8 taxels, flat",0.68,0.0,0.0759369
+"8x8 taxels, flat",0.685,0.0,0.0764948
+"8x8 taxels, flat",0.69,0.0,0.0770527
+"8x8 taxels, flat",0.695,0.0,0.0776106
+"8x8 taxels, flat",0.7,0.0,0.0781684
+"8x8 taxels, flat",0.705,0.0,0.0787263
+"8x8 taxels, flat",0.71,0.0,0.0792842
+"8x8 taxels, flat",0.715,0.0,0.0798421
+"8x8 taxels, flat",0.72,0.0,0.0804
+"8x8 taxels, flat",0.725,0.0,0.0809578
+"8x8 taxels, flat",0.73,0.0,0.0815157
+"8x8 taxels, flat",0.735,0.0,0.0820736
+"8x8 taxels, flat",0.74,0.0,0.0826315
+"8x8 taxels, flat",0.745,0.0,0.0831893
+"8x8 taxels, flat",0.75,0.0,0.0837472
+"8x8 taxels, flat",0.755,0.0,0.0843051
+"8x8 taxels, flat",0.76,0.0,0.084863
+"8x8 taxels, flat",0.765,0.0,0.0854208
+"8x8 taxels, flat",0.77,0.0,0.0859787
+"8x8 taxels, flat",0.775,0.0,0.0865366
+"8x8 taxels, flat",0.78,0.0,0.0870944
+"8x8 taxels, flat",0.785,0.0,0.0876523
+"8x8 taxels, flat",0.79,0.0,0.0882102
+"8x8 taxels, flat",0.795,0.0,0.088768
+"8x8 taxels, flat",0.8,0.0,0.0893259
+"8x8 taxels, flat",0.805,0.0,0.0898838
+"8x8 taxels, flat",0.81,0.0,0.0904416
+"8x8 taxels, flat",0.815,0.0,0.0909995
+"8x8 taxels, flat",0.82,0.0,0.0915573
+"8x8 taxels, flat",0.825,0.0,0.0921152
+"8x8 taxels, flat",0.83,0.0,0.092673
+"8x8 taxels, flat",0.835,0.0,0.0932309
+"8x8 taxels, flat",0.84,0.0,0.0937887
+"8x8 taxels, flat",0.845,0.0,0.0943466
+"8x8 taxels, flat",0.85,0.0,0.0949045
+"8x8 taxels, flat",0.855,0.0,0.0954623
+"8x8 taxels, flat",0.86,0.0,0.0960202
+"8x8 taxels, flat",0.865,0.0,0.096578
+"8x8 taxels, flat",0.87,0.0,0.0971358
+"8x8 taxels, flat",0.875,0.0,0.0976937
+"8x8 taxels, flat",0.88,0.0,0.0982515
+"8x8 taxels, flat",0.885,0.0,0.0988094
+"8x8 taxels, flat",0.89,0.0,0.0993672
+"8x8 taxels, flat",0.895,0.0,0.0999251
+"8x8 taxels, flat",0.9,0.0,0.100483
+"8x8 taxels, flat",0.905,0.0,0.101041
+"8x8 taxels, flat",0.91,0.0,0.101599
+"8x8 taxels, flat",0.915,0.0,0.102156
+"8x8 taxels, flat",0.92,0.0,0.102714
+"8x8 taxels, flat",0.925,0.0,0.103272
+"8x8 taxels, flat",0.93,0.0,0.10383
+"8x8 taxels, flat",0.935,0.0,0.104388
+"8x8 taxels, flat",0.94,0.0,0.104946
+"8x8 taxels, flat",0.945,0.0,0.105503
+"8x8 taxels, flat",0.95,0.0,0.106061
+"8x8 taxels, flat",0.955,0.0,0.106619
+"8x8 taxels, flat",0.96,0.0,0.107177
+"8x8 taxels, flat",0.965,0.0,0.107735
+"8x8 taxels, flat",0.97,0.0,0.108293
+"8x8 taxels, flat",0.975,0.0,0.10885
+"8x8 taxels, flat",0.98,0.0,0.109408
+"8x8 taxels, flat",0.985,0.0,0.109966
+"8x8 taxels, flat",0.99,0.0,0.110524
+"8x8 taxels, flat",0.995,0.34375,0.111082
+"8x8 taxels, flat",1.0,1.0,0.11164
+"8x8 taxels, flat",1.005,1.0,0.112787
+"8x8 taxels, flat",1.01,1.0,0.116243
+"8x8 taxels, flat",1.015,1.0,0.123642
+"8x8 taxels, flat",1.02,1.0,0.136959
+"8x8 taxels, flat",1.025,1.0,0.158177
+"8x8 taxels, flat",1.03,1.0,0.189242
+"8x8 taxels, flat",1.035,1.0,0.232104
+"8x8 taxels, flat",1.04,1.0,0.288709
+"8x8 taxels, flat",1.045,1.0,0.361002
+"8x8 taxels, flat",1.05,1.0,0.450927
+"8x8 taxels, flat",1.055,1.0,0.628095
+"8x8 taxels, flat",1.06,0.0,0.810319
+"8x8 taxels, flat",1.065,1.0,1.01106
+"8x8 taxels, flat",1.07,1.0,1.26504
+"8x8 taxels, flat",1.075,1.0,1.54349
+"8x8 taxels, flat",1.08,1.0,1.85221
+"8x8 taxels, flat",1.085,1.0,2.18749
+"8x8 taxels, flat",1.09,1.0,2.55509
+"8x8 taxels, flat",1.095,0.0,2.98096
+5x5 taxels,0.005,0.0,0.000482133
+5x5 taxels,0.01,0.0,0.00238464
+5x5 taxels,0.015,0.0,0.00527694
+5x5 taxels,0.02,0.0,0.00788437
+5x5 taxels,0.025,0.0,0.00941702
+5x5 taxels,0.03,0.0,0.0102171
+5x5 taxels,0.035,0.0,0.0112455
+5x5 taxels,0.04,0.0,0.0130852
+5x5 taxels,0.045,0.0,0.0154667
+5x5 taxels,0.05,0.0,0.0176659
+5x5 taxels,0.055,0.0,0.0192531
+5x5 taxels,0.06,0.0,0.0204397
+5x5 taxels,0.065,0.0,0.0217714
+5x5 taxels,0.07,0.0,0.0235647
+5x5 taxels,0.075,0.0,0.0256541
+5x5 taxels,0.08,0.0,0.0276285
+5x5 taxels,0.085,0.0,0.0292547
+5x5 taxels,0.09,0.0,0.0306624
+5x5 taxels,0.095,0.0,0.032161
+5x5 taxels,0.1,0.0,0.0339221
+5x5 taxels,0.105,0.0,0.0358446
+5x5 taxels,0.11,0.0,0.0376954
+5x5 taxels,0.115,0.0,0.0393484
+5x5 taxels,0.12,0.0,0.0408824
+5x5 taxels,0.125,0.0,0.0424728
+5x5 taxels,0.13,0.0,0.0442122
+5x5 taxels,0.135,0.0,0.0460394
+5x5 taxels,0.14,0.0,0.0478224
+5x5 taxels,0.145,0.0,0.0494932
+5x5 taxels,0.15,0.0,0.0510993
+5x5 taxels,0.155,0.0,0.0527401
+5x5 taxels,0.16,0.0,0.0544654
+5x5 taxels,0.165,0.0,0.0562383
+5x5 taxels,0.17,0.0,0.0579842
+5x5 taxels,0.175,0.0,0.0596665
+5x5 taxels,0.18,0.0,0.0613138
+5x5 taxels,0.185,0.0,0.0629822
+5x5 taxels,0.19,0.0,0.0646985
+5x5 taxels,0.195,0.0,0.0664406
+5x5 taxels,0.2,0.0,0.0681662
+5x5 taxels,0.205,0.0,0.0698559
+5x5 taxels,0.21,0.0,0.0715266
+5x5 taxels,0.215,0.0,0.0732101
+5x5 taxels,0.22,0.0,0.0749208
+5x5 taxels,0.225,0.0,0.0766454
+5x5 taxels,0.23,0.0,0.07836
+5x5 taxels,0.235,0.0,0.0800543
+5x5 taxels,0.24,0.0,0.0817384
+5x5 taxels,0.245,0.0,0.0834297
+5x5 taxels,0.25,0.0,0.0851357
+5x5 taxels,0.255,0.0,0.0868489
+5x5 taxels,0.26,0.0,0.0885565
+5x5 taxels,0.265,0.0,0.090253
+5x5 taxels,0.27,0.0,0.0919442
+5x5 taxels,0.275,0.0,0.0936398
+5x5 taxels,0.28,0.0,0.0953437
+5x5 taxels,0.285,0.0,0.0970515
+5x5 taxels,0.29,0.0,0.0987559
+5x5 taxels,0.295,0.0,0.100454
+5x5 taxels,0.3,0.0,0.102149
+5x5 taxels,0.305,0.0,0.103847
+5x5 taxels,0.31,0.0,0.10555
+5x5 taxels,0.315,0.0,0.107255
+5x5 taxels,0.32,0.0,0.108957
+5x5 taxels,0.325,0.0,0.110656
+5x5 taxels,0.33,0.0,0.112354
+5x5 taxels,0.335,0.0,0.114053
+5x5 taxels,0.34,0.0,0.115755
+5x5 taxels,0.345,0.0,0.117458
+5x5 taxels,0.35,0.0,0.11916
+5x5 taxels,0.355,0.0,0.12086
+5x5 taxels,0.36,0.0,0.122558
+5x5 taxels,0.365,0.0,0.124258
+5x5 taxels,0.37,0.380952,0.12596
+5x5 taxels,0.375,0.380952,0.127741
+5x5 taxels,0.38,0.380952,0.130052
+5x5 taxels,0.385,0.380952,0.133082
+5x5 taxels,0.39,0.380952,0.136538
+5x5 taxels,0.395,0.380952,0.139921
+5x5 taxels,0.4,0.380952,0.142862
+5x5 taxels,0.405,0.380952,0.14532
+5x5 taxels,0.41,0.380952,0.147546
+5x5 taxels,0.415,0.380952,0.149892
+5x5 taxels,0.42,0.380952,0.152578
+5x5 taxels,0.425,0.380952,0.155586
+5x5 taxels,0.43,0.380952,0.158708
+5x5 taxels,0.435,0.380952,0.161701
+5x5 taxels,0.44,0.380952,0.164439
+5x5 taxels,0.445,0.380952,0.166968
+5x5 taxels,0.45,0.380952,0.169455
+5x5 taxels,0.455,0.380952,0.172061
+5x5 taxels,0.46,0.380952,0.174853
+5x5 taxels,0.465,0.380952,0.177773
+5x5 taxels,0.47,0.380952,0.180698
+5x5 taxels,0.475,0.380952,0.183519
+5x5 taxels,0.48,0.380952,0.186209
+5x5 taxels,0.485,0.380952,0.188824
+5x5 taxels,0.49,0.380952,0.191455
+5x5 taxels,0.495,0.380952,0.194169
+5x5 taxels,0.5,0.380952,0.196972
+5x5 taxels,0.505,0.380952,0.199817
+5x5 taxels,0.51,0.380952,0.202637
+5x5 taxels,0.515,0.380952,0.205394
+5x5 taxels,0.52,0.380952,0.208091
+5x5 taxels,0.525,0.380952,0.210768
+5x5 taxels,0.53,0.380952,0.213471
+5x5 taxels,0.535,0.380952,0.216221
+5x5 taxels,0.54,0.380952,0.21901
+5x5 taxels,0.545,0.380952,0.221805
+5x5 taxels,0.55,0.380952,0.224578
+5x5 taxels,0.555,0.380952,0.227316
+5x5 taxels,0.56,0.380952,0.23003
+5x5 taxels,0.565,0.380952,0.232744
+5x5 taxels,0.57,0.380952,0.235478
+5x5 taxels,0.575,0.380952,0.238236
+5x5 taxels,0.58,0.380952,0.241008
+5x5 taxels,0.585,0.380952,0.243777
+5x5 taxels,0.59,0.571429,0.246562
+5x5 taxels,0.595,0.571429,0.249701
+5x5 taxels,0.6,0.571429,0.253517
+5x5 taxels,0.605,0.571429,0.257991
+5x5 taxels,0.61,0.571429,0.262813
+5x5 taxels,0.615,0.571429,0.267571
+5x5 taxels,0.62,0.571429,0.271939
+5x5 taxels,0.625,0.571429,0.275789
+5x5 taxels,0.63,0.571429,0.279224
+5x5 taxels,0.635,0.571429,0.282522
+5x5 taxels,0.64,0.571429,0.285996
+5x5 taxels,0.645,0.571429,0.289846
+5x5 taxels,0.65,0.571429,0.294082
+5x5 taxels,0.655,0.571429,0.298538
+5x5 taxels,0.66,0.571429,0.302975
+5x5 taxels,0.665,0.571429,0.307196
+5x5 taxels,0.67,0.571429,0.311115
+5x5 taxels,0.675,0.571429,0.314784
+5x5 taxels,0.68,0.571429,0.318361
+5x5 taxels,0.685,0.571429,0.32203
+5x5 taxels,0.69,0.571429,0.325913
+5x5 taxels,0.695,0.571429,0.330024
+5x5 taxels,0.7,0.571429,0.334273
+5x5 taxels,0.705,0.571429,0.338521
+5x5 taxels,0.71,0.571429,0.342647
+5x5 taxels,0.715,0.571429,0.346596
+5x5 taxels,0.72,0.571429,0.350393
+5x5 taxels,0.725,0.571429,0.354132
+5x5 taxels,0.73,0.571429,0.357919
+5x5 taxels,0.735,0.571429,0.361829
+5x5 taxels,0.74,0.571429,0.365875
+5x5 taxels,0.745,0.571429,0.370007
+5x5 taxels,0.75,0.571429,0.374144
+5x5 taxels,0.755,0.571429,0.37821
+5x5 taxels,0.76,0.571429,0.38217
+5x5 taxels,0.765,0.571429,0.38604
+5x5 taxels,0.77,0.571429,0.389872
+5x5 taxels,0.775,0.571429,0.39373
+5x5 taxels,0.78,0.571429,0.397661
+5x5 taxels,0.785,0.571429,0.401672
+5x5 taxels,0.79,0.571429,0.405736
+5x5 taxels,0.795,0.571429,0.409805
+5x5 taxels,0.8,0.571429,0.413834
+5x5 taxels,0.805,0.571429,0.4178
+5x5 taxels,0.81,0.571429,0.421711
+5x5 taxels,0.815,0.571429,0.425599
+5x5 taxels,0.82,0.571429,0.429501
+5x5 taxels,0.825,0.571429,0.433444
+5x5 taxels,0.83,0.571429,0.437436
+5x5 taxels,0.835,0.571429,0.441461
+5x5 taxels,0.84,0.571429,0.445489
+5x5 taxels,0.845,0.571429,0.449494
+5x5 taxels,0.85,0.571429,0.453462
+5x5 taxels,0.855,0.571429,0.457398
+5x5 taxels,0.86,0.571429,0.461318
+5x5 taxels,0.865,0.571429,0.465247
+5x5 taxels,0.87,0.571429,0.469199
+5x5 taxels,0.875,0.571429,0.47318
+5x5 taxels,0.88,0.571429,0.477181
+5x5 taxels,0.885,0.571429,0.481185
+5x5 taxels,0.89,0.571429,0.485176
+5x5 taxels,0.895,0.761905,0.48915
+5x5 taxels,0.9,0.761905,0.493424
+5x5 taxels,0.905,0.761905,0.498671
+5x5 taxels,0.91,0.761905,0.505285
+5x5 taxels,0.915,0.761905,0.513293
+5x5 taxels,0.92,0.761905,0.52236
+5x5 taxels,0.925,0.761905,0.531927
+5x5 taxels,0.93,0.761905,0.541361
+5x5 taxels,0.935,0.761905,0.550102
+5x5 taxels,0.94,0.761905,0.557793
+5x5 taxels,0.945,0.761905,0.564343
+5x5 taxels,0.95,0.761905,0.569971
+5x5 taxels,0.955,0.761905,0.575131
+5x5 taxels,0.96,0.761905,0.580367
+5x5 taxels,0.965,0.761905,0.586162
+5x5 taxels,0.97,0.761905,0.592825
+5x5 taxels,0.975,0.761905,0.600421
+5x5 taxels,0.98,0.761905,0.608761
+5x5 taxels,0.985,0.952381,0.617576
+5x5 taxels,0.99,0.952381,0.627595
+5x5 taxels,0.995,0.952381,0.640096
+5x5 taxels,1.0,0.952381,0.656201
+5x5 taxels,1.005,0.952381,0.67689
+5x5 taxels,1.01,0.952381,0.702923
+5x5 taxels,1.015,1.0,0.734755
+5x5 taxels,1.02,1.0,0.772947
+5x5 taxels,1.025,1.0,0.819208
+5x5 taxels,1.03,1.0,0.875539
+5x5 taxels,1.035,1.0,0.943814
+5x5 taxels,1.04,1.0,1.02595
+5x5 taxels,1.045,1.0,1.12391
+5x5 taxels,1.05,0.619048,1.24667
+5x5 taxels,1.055,1.0,1.3883
+5x5 taxels,1.06,1.0,1.55087
+5x5 taxels,1.065,1.0,1.73533
+5x5 taxels,1.07,1.0,1.95201
+5x5 taxels,1.075,1.0,2.20247
+5x5 taxels,1.08,1.0,2.47593
+5x5 taxels,1.085,1.0,2.78769
+5x5 taxels,1.09,1.0,3.12832
+5x5 taxels,1.095,1.0,3.5093
+12x12 taxels,0.005,0.0,0.000376938
+12x12 taxels,0.01,0.0,0.00142126
+12x12 taxels,0.015,0.0,0.00231105
+12x12 taxels,0.02,0.0,0.00278225
+12x12 taxels,0.025,0.0,0.00333903
+12x12 taxels,0.03,0.0,0.00415626
+12x12 taxels,0.035,0.0,0.00492674
+12x12 taxels,0.04,0.0,0.00553541
+12x12 taxels,0.045,0.0,0.00616927
+12x12 taxels,0.05,0.0,0.00690367
+12x12 taxels,0.055,0.0,0.00762491
+12x12 taxels,0.06,0.153846,0.00828429
+12x12 taxels,0.065,0.153846,0.0089976
+12x12 taxels,0.07,0.153846,0.00986178
+12x12 taxels,0.075,0.153846,0.0107474
+12x12 taxels,0.08,0.153846,0.0115422
+12x12 taxels,0.085,0.153846,0.0123055
+12x12 taxels,0.09,0.153846,0.0131187
+12x12 taxels,0.095,0.153846,0.013961
+12x12 taxels,0.1,0.153846,0.0147785
+12x12 taxels,0.105,0.153846,0.0155734
+12x12 taxels,0.11,0.153846,0.0163791
+12x12 taxels,0.115,0.153846,0.0172008
+12x12 taxels,0.12,0.153846,0.0180191
+12x12 taxels,0.125,0.153846,0.018827
+12x12 taxels,0.13,0.153846,0.0196349
+12x12 taxels,0.135,0.153846,0.0204493
+12x12 taxels,0.14,0.153846,0.021265
+12x12 taxels,0.145,0.153846,0.022077
+12x12 taxels,0.15,0.153846,0.0228876
+12x12 taxels,0.155,0.153846,0.0237002
+12x12 taxels,0.16,0.153846,0.0245141
+12x12 taxels,0.165,0.153846,0.0253271
+12x12 taxels,0.17,0.153846,0.0261391
+12x12 taxels,0.175,0.153846,0.0269516
+12x12 taxels,0.18,0.153846,0.0277648
+12x12 taxels,0.185,0.153846,0.0285779
+12x12 taxels,0.19,0.153846,0.0293905
+12x12 taxels,0.195,0.153846,0.030202
+12x12 taxels,0.2,0.153846,0.0310131
+12x12 taxels,0.205,0.153846,0.0318246
+12x12 taxels,0.21,0.153846,0.0326365
+12x12 taxels,0.215,0.153846,0.0334482
+12x12 taxels,0.22,0.153846,0.0342596
+12x12 taxels,0.225,0.153846,0.0350711
+12x12 taxels,0.23,0.153846,0.0358828
+12x12 taxels,0.235,0.153846,0.0366944
+12x12 taxels,0.24,0.153846,0.037506
+12x12 taxels,0.245,0.153846,0.0383175
+12x12 taxels,0.25,0.153846,0.0391291
+12x12 taxels,0.255,0.153846,0.0399407
+12x12 taxels,0.26,0.153846,0.0407523
+12x12 taxels,0.265,0.153846,0.0415639
+12x12 taxels,0.27,0.153846,0.0423754
+12x12 taxels,0.275,0.153846,0.043187
+12x12 taxels,0.28,0.153846,0.0439986
+12x12 taxels,0.285,0.153846,0.0448102
+12x12 taxels,0.29,0.153846,0.0456218
+12x12 taxels,0.295,0.153846,0.0464333
+12x12 taxels,0.3,0.153846,0.0472449
+12x12 taxels,0.305,0.153846,0.0480565
+12x12 taxels,0.31,0.384615,0.0488681
+12x12 taxels,0.315,0.384615,0.0497569
+12x12 taxels,0.32,0.384615,0.0509094
+12x12 taxels,0.325,0.384615,0.0521952
+12x12 taxels,0.33,0.384615,0.0533765
+12x12 taxels,0.335,0.384615,0.0544169
+12x12 taxels,0.34,0.384615,0.0554506
+12x12 taxels,0.345,0.384615,0.0565715
+12x12 taxels,0.35,0.384615,0.0577432
+12x12 taxels,0.355,0.384615,0.0588855
+12x12 taxels,0.36,0.384615,0.0599794
+12x12 taxels,0.365,0.384615,0.0610664
+12x12 taxels,0.37,0.384615,0.0621812
+12x12 taxels,0.375,0.384615,0.063315
+12x12 taxels,0.38,0.384615,0.0644412
+12x12 taxels,0.385,0.384615,0.065551
+12x12 taxels,0.39,0.384615,0.0666569
+12x12 taxels,0.395,0.384615,0.0677714
+12x12 taxels,0.4,0.384615,0.068893
+12x12 taxels,0.405,0.384615,0.0700128
+12x12 taxels,0.41,0.384615,0.071127
+12x12 taxels,0.415,0.384615,0.0722395
+12x12 taxels,0.42,0.384615,0.0733546
+12x12 taxels,0.425,0.384615,0.0744722
+12x12 taxels,0.43,0.384615,0.0755895
+12x12 taxels,0.435,0.384615,0.076705
+12x12 taxels,0.44,0.384615,0.0778197
+12x12 taxels,0.445,0.384615,0.0789352
+12x12 taxels,0.45,0.384615,0.0800516
+12x12 taxels,0.455,0.384615,0.081168
+12x12 taxels,0.46,0.384615,0.0822838
+12x12 taxels,0.465,0.384615,0.0833993
+12x12 taxels,0.47,0.384615,0.084515
+12x12 taxels,0.475,0.384615,0.085631
+12x12 taxels,0.48,0.384615,0.086747
+12x12 taxels,0.485,0.384615,0.0878629
+12x12 taxels,0.49,0.384615,0.0889786
+12x12 taxels,0.495,0.384615,0.0900944
+12x12 taxels,0.5,0.384615,0.0912103
+12x12 taxels,0.505,0.384615,0.0923262
+12x12 taxels,0.51,0.384615,0.0934421
+12x12 taxels,0.515,0.384615,0.0945579
+12x12 taxels,0.52,0.384615,0.0956737
+12x12 taxels,0.525,0.384615,0.0967896
+12x12 taxels,0.53,0.384615,0.0979055
+12x12 taxels,0.535,0.384615,0.0990213
+12x12 taxels,0.54,0.384615,0.100137
+12x12 taxels,0.545,0.384615,0.101253
+12x12 taxels,0.55,0.384615,0.102369
+12x12 taxels,0.555,0.384615,0.103485
+12x12 taxels,0.56,0.384615,0.104601
+12x12 taxels,0.565,0.384615,0.105716
+12x12 taxels,0.57,0.384615,0.106832
+12x12 taxels,0.575,0.384615,0.107948
+12x12 taxels,0.58,0.384615,0.109064
+12x12 taxels,0.585,0.384615,0.11018
+12x12 taxels,0.59,0.384615,0.111296
+12x12 taxels,0.595,0.384615,0.112411
+12x12 taxels,0.6,0.384615,0.113527
+12x12 taxels,0.605,0.384615,0.114643
+12x12 taxels,0.61,0.384615,0.115759
+12x12 taxels,0.615,0.384615,0.116875
+12x12 taxels,0.62,0.384615,0.117991
+12x12 taxels,0.625,0.384615,0.119107
+12x12 taxels,0.63,0.384615,0.120222
+12x12 taxels,0.635,0.384615,0.121338
+12x12 taxels,0.64,0.384615,0.122454
+12x12 taxels,0.645,0.384615,0.12357
+12x12 taxels,0.65,0.384615,0.124686
+12x12 taxels,0.655,0.384615,0.125802
+12x12 taxels,0.66,0.384615,0.126917
+12x12 taxels,0.665,0.384615,0.128033
+12x12 taxels,0.67,0.384615,0.129149
+12x12 taxels,0.675,0.538462,0.130265
+12x12 taxels,0.68,0.538462,0.131423
+12x12 taxels,0.685,0.538462,0.132846
+12x12 taxels,0.69,0.538462,0.134521
+12x12 taxels,0.695,0.538462,0.136204
+12x12 taxels,0.7,0.538462,0.137709
+12x12 taxels,0.705,0.538462,0.139069
+12x12 taxels,0.71,0.538462,0.140442
+12x12 taxels,0.715,0.538462,0.141933
+12x12 taxels,0.72,0.538462,0.143506
+12x12 taxels,0.725,0.538462,0.14506
+12x12 taxels,0.73,0.538462,0.146538
+12x12 taxels,0.735,0.538462,0.14797
+12x12 taxels,0.74,0.538462,0.14942
+12x12 taxels,0.745,0.538462,0.150919
+12x12 taxels,0.75,0.538462,0.152444
+12x12 taxels,0.755,0.538462,0.153952
+12x12 taxels,0.76,0.538462,0.15543
+12x12 taxels,0.765,0.538462,0.156895
+12x12 taxels,0.77,0.538462,0.158372
+12x12 taxels,0.775,0.538462,0.159868
+12x12 taxels,0.78,0.538462,0.16137
+12x12 taxels,0.785,0.538462,0.162864
+12x12 taxels,0.79,0.538462,0.164345
+12x12 taxels,0.795,0.538462,0.165824
+12x12 taxels,0.8,0.538462,0.167309
+12x12 taxels,0.805,0.538462,0.168802
+12x12 taxels,0.81,0.538462,0.170295
+12x12 taxels,0.815,0.692308,0.171786
+12x12 taxels,0.82,0.692308,0.173459
+12x12 taxels,0.825,0.692308,0.175642
+12x12 taxels,0.83,0.692308,0.178259
+12x12 taxels,0.835,0.692308,0.180958
+12x12 taxels,0.84,0.692308,0.183406
+12x12 taxels,0.845,0.692308,0.185504
+12x12 taxels,0.85,0.692308,0.187405
+12x12 taxels,0.855,0.692308,0.189376
+12x12 taxels,0.86,0.692308,0.19159
+12x12 taxels,0.865,0.692308,0.194009
+12x12 taxels,0.87,0.692308,0.196464
+12x12 taxels,0.875,0.692308,0.198797
+12x12 taxels,0.88,0.692308,0.200963
+12x12 taxels,0.885,0.692308,0.203036
+12x12 taxels,0.89,0.692308,0.205145
+12x12 taxels,0.895,0.692308,0.207369
+12x12 taxels,0.9,0.692308,0.209689
+12x12 taxels,0.905,0.769231,0.212027
+12x12 taxels,0.91,0.769231,0.214351
+12x12 taxels,0.915,0.769231,0.216916
+12x12 taxels,0.92,0.769231,0.2199
+12x12 taxels,0.925,0.769231,0.223222
+12x12 taxels,0.93,0.769231,0.226646
+12x12 taxels,0.935,0.769231,0.229919
+12x12 taxels,0.94,0.769231,0.232905
+12x12 taxels,0.945,0.769231,0.235639
+12x12 taxels,0.95,0.769231,0.238288
+12x12 taxels,0.955,0.769231,0.241045
+12x12 taxels,0.96,0.769231,0.244013
+12x12 taxels,0.965,0.769231,0.247161
+12x12 taxels,0.97,0.769231,0.250368
+12x12 taxels,0.975,0.923077,0.253503
+12x12 taxels,0.98,0.923077,0.256675
+12x12 taxels,0.985,0.923077,0.260796
+12x12 taxels,0.99,0.923077,0.266691
+12x12 taxels,0.995,0.769231,0.275083
+12x12 taxels,1.0,0.923077,0.28569
+12x12 taxels,1.005,1.0,0.29824
+12x12 taxels,1.01,1.0,0.313144
+12x12 taxels,1.015,1.0,0.332188
+12x12 taxels,1.02,1.0,0.357407
+12x12 taxels,1.025,1.0,0.390696
+12x12 taxels,1.03,1.0,0.435099
+12x12 taxels,1.035,1.0,0.492563
+12x12 taxels,1.04,1.0,0.562858
+12x12 taxels,1.045,1.0,0.649755
+12x12 taxels,1.05,1.0,0.754481
+12x12 taxels,1.055,0.818182,0.885183
+12x12 taxels,1.06,1.0,1.03712
+12x12 taxels,1.065,1.0,1.21856
+12x12 taxels,1.07,1.0,1.4229
+12x12 taxels,1.075,1.0,1.66321
+12x12 taxels,1.08,0.909091,1.94519
+12x12 taxels,1.085,1.0,2.2462
+12x12 taxels,1.09,1.0,2.59683
+12x12 taxels,1.095,1.0,2.9741
+"flex slab, 1 MPa",0.005,0.0754717,0.0383615
+"flex slab, 1 MPa",0.01,0.0754717,0.0396561
+"flex slab, 1 MPa",0.015,0.0943396,0.0415682
+"flex slab, 1 MPa",0.02,0.0943396,0.0436337
+"flex slab, 1 MPa",0.025,0.0943396,0.0456526
+"flex slab, 1 MPa",0.03,0.0943396,0.0476595
+"flex slab, 1 MPa",0.035,0.0943396,0.0497462
+"flex slab, 1 MPa",0.04,0.0943396,0.0519564
+"flex slab, 1 MPa",0.045,0.0943396,0.0542821
+"flex slab, 1 MPa",0.05,0.0943396,0.0567005
+"flex slab, 1 MPa",0.055,0.0943396,0.0591982
+"flex slab, 1 MPa",0.06,0.0943396,0.0617737
+"flex slab, 1 MPa",0.065,0.0769231,0.0644305
+"flex slab, 1 MPa",0.07,0.0588235,0.067171
+"flex slab, 1 MPa",0.075,0.0588235,0.0699932
+"flex slab, 1 MPa",0.08,0.0588235,0.0728931
+"flex slab, 1 MPa",0.085,0.0588235,0.0758695
+"flex slab, 1 MPa",0.09,0.0588235,0.078923
+"flex slab, 1 MPa",0.095,0.0588235,0.0820536
+"flex slab, 1 MPa",0.1,0.0588235,0.0852611
+"flex slab, 1 MPa",0.105,0.0588235,0.088545
+"flex slab, 1 MPa",0.11,0.0588235,0.0919046
+"flex slab, 1 MPa",0.115,0.0588235,0.0953397
+"flex slab, 1 MPa",0.12,0.0588235,0.09885
+"flex slab, 1 MPa",0.125,0.0588235,0.102435
+"flex slab, 1 MPa",0.13,0.0588235,0.106096
+"flex slab, 1 MPa",0.135,0.0588235,0.10983
+"flex slab, 1 MPa",0.14,0.0588235,0.11364
+"flex slab, 1 MPa",0.145,0.0588235,0.117524
+"flex slab, 1 MPa",0.15,0.0588235,0.121482
+"flex slab, 1 MPa",0.155,0.0588235,0.125514
+"flex slab, 1 MPa",0.16,0.0588235,0.12962
+"flex slab, 1 MPa",0.165,0.0588235,0.1338
+"flex slab, 1 MPa",0.17,0.0588235,0.138054
+"flex slab, 1 MPa",0.175,0.0588235,0.142382
+"flex slab, 1 MPa",0.18,0.0588235,0.146784
+"flex slab, 1 MPa",0.185,0.0588235,0.151259
+"flex slab, 1 MPa",0.19,0.0588235,0.155809
+"flex slab, 1 MPa",0.195,0.0588235,0.160431
+"flex slab, 1 MPa",0.2,0.0588235,0.165127
+"flex slab, 1 MPa",0.205,0.0588235,0.169897
+"flex slab, 1 MPa",0.21,0.0588235,0.174739
+"flex slab, 1 MPa",0.215,0.0588235,0.179655
+"flex slab, 1 MPa",0.22,0.0588235,0.184645
+"flex slab, 1 MPa",0.225,0.0588235,0.189707
+"flex slab, 1 MPa",0.23,0.0588235,0.194844
+"flex slab, 1 MPa",0.235,0.0588235,0.200053
+"flex slab, 1 MPa",0.24,0.0588235,0.205336
+"flex slab, 1 MPa",0.245,0.0588235,0.210693
+"flex slab, 1 MPa",0.25,0.0588235,0.216123
+"flex slab, 1 MPa",0.255,0.0588235,0.221626
+"flex slab, 1 MPa",0.26,0.0588235,0.227202
+"flex slab, 1 MPa",0.265,0.0588235,0.232852
+"flex slab, 1 MPa",0.27,0.0588235,0.238576
+"flex slab, 1 MPa",0.275,0.0588235,0.244372
+"flex slab, 1 MPa",0.28,0.0588235,0.250242
+"flex slab, 1 MPa",0.285,0.0588235,0.256186
+"flex slab, 1 MPa",0.29,0.0588235,0.262203
+"flex slab, 1 MPa",0.295,0.0588235,0.268293
+"flex slab, 1 MPa",0.3,0.0588235,0.274457
+"flex slab, 1 MPa",0.305,0.0588235,0.280693
+"flex slab, 1 MPa",0.31,0.0588235,0.287004
+"flex slab, 1 MPa",0.315,0.0588235,0.293387
+"flex slab, 1 MPa",0.32,0.0588235,0.299843
+"flex slab, 1 MPa",0.325,0.0588235,0.306372
+"flex slab, 1 MPa",0.33,0.0588235,0.312973
+"flex slab, 1 MPa",0.335,0.0588235,0.319648
+"flex slab, 1 MPa",0.34,0.0588235,0.326397
+"flex slab, 1 MPa",0.345,0.0588235,0.333218
+"flex slab, 1 MPa",0.35,0.0588235,0.340113
+"flex slab, 1 MPa",0.355,0.0588235,0.347081
+"flex slab, 1 MPa",0.36,0.0588235,0.354123
+"flex slab, 1 MPa",0.365,0.0588235,0.361238
+"flex slab, 1 MPa",0.37,0.0588235,0.368426
+"flex slab, 1 MPa",0.375,0.0588235,0.375688
+"flex slab, 1 MPa",0.38,0.0588235,0.383022
+"flex slab, 1 MPa",0.385,0.0588235,0.390431
+"flex slab, 1 MPa",0.39,0.0588235,0.397912
+"flex slab, 1 MPa",0.395,0.0588235,0.405467
+"flex slab, 1 MPa",0.4,0.0588235,0.413096
+"flex slab, 1 MPa",0.405,0.0588235,0.420797
+"flex slab, 1 MPa",0.41,0.0588235,0.428572
+"flex slab, 1 MPa",0.415,0.0588235,0.436421
+"flex slab, 1 MPa",0.42,0.0588235,0.444343
+"flex slab, 1 MPa",0.425,0.0588235,0.452338
+"flex slab, 1 MPa",0.43,0.0588235,0.460407
+"flex slab, 1 MPa",0.435,0.0588235,0.468549
+"flex slab, 1 MPa",0.44,0.0576923,0.476785
+"flex slab, 1 MPa",0.445,0.0576923,0.484954
+"flex slab, 1 MPa",0.45,0.0576923,0.493142
+"flex slab, 1 MPa",0.455,0.0576923,0.501503
+"flex slab, 1 MPa",0.46,0.0576923,0.51
+"flex slab, 1 MPa",0.465,0.0576923,0.518557
+"flex slab, 1 MPa",0.47,0.0576923,0.52716
+"flex slab, 1 MPa",0.475,0.0925926,0.535818
+"flex slab, 1 MPa",0.48,0.127273,0.544522
+"flex slab, 1 MPa",0.485,0.145455,0.553287
+"flex slab, 1 MPa",0.49,0.145455,0.562137
+"flex slab, 1 MPa",0.495,0.145455,0.571079
+"flex slab, 1 MPa",0.5,0.145455,0.580101
+"flex slab, 1 MPa",0.505,0.145455,0.589195
+"flex slab, 1 MPa",0.51,0.163636,0.598357
+"flex slab, 1 MPa",0.515,0.163636,0.607591
+"flex slab, 1 MPa",0.52,0.181818,0.616905
+"flex slab, 1 MPa",0.525,0.181818,0.6263
+"flex slab, 1 MPa",0.53,0.181818,0.635776
+"flex slab, 1 MPa",0.535,0.181818,0.645332
+"flex slab, 1 MPa",0.54,0.181818,0.654966
+"flex slab, 1 MPa",0.545,0.181818,0.664676
+"flex slab, 1 MPa",0.55,0.181818,0.674462
+"flex slab, 1 MPa",0.555,0.181818,0.684326
+"flex slab, 1 MPa",0.56,0.181818,0.694267
+"flex slab, 1 MPa",0.565,0.181818,0.704285
+"flex slab, 1 MPa",0.57,0.181818,0.714379
+"flex slab, 1 MPa",0.575,0.181818,0.724551
+"flex slab, 1 MPa",0.58,0.181818,0.734799
+"flex slab, 1 MPa",0.585,0.181818,0.745123
+"flex slab, 1 MPa",0.59,0.218182,0.755525
+"flex slab, 1 MPa",0.595,0.254545,0.766009
+"flex slab, 1 MPa",0.6,0.254545,0.776592
+"flex slab, 1 MPa",0.605,0.254545,0.787275
+"flex slab, 1 MPa",0.61,0.254545,0.798051
+"flex slab, 1 MPa",0.615,0.254545,0.808909
+"flex slab, 1 MPa",0.62,0.254545,0.819847
+"flex slab, 1 MPa",0.625,0.254545,0.830867
+"flex slab, 1 MPa",0.63,0.254545,0.841971
+"flex slab, 1 MPa",0.635,0.254545,0.853159
+"flex slab, 1 MPa",0.64,0.254545,0.864432
+"flex slab, 1 MPa",0.645,0.254545,0.875788
+"flex slab, 1 MPa",0.65,0.254545,0.887227
+"flex slab, 1 MPa",0.655,0.254545,0.89875
+"flex slab, 1 MPa",0.66,0.254545,0.910356
+"flex slab, 1 MPa",0.665,0.254545,0.922045
+"flex slab, 1 MPa",0.67,0.254545,0.933818
+"flex slab, 1 MPa",0.675,0.254545,0.945673
+"flex slab, 1 MPa",0.68,0.254545,0.95761
+"flex slab, 1 MPa",0.685,0.267857,0.969625
+"flex slab, 1 MPa",0.69,0.303571,0.981703
+"flex slab, 1 MPa",0.695,0.303571,0.993858
+"flex slab, 1 MPa",0.7,0.357143,1.00612
+"flex slab, 1 MPa",0.705,0.357143,1.01848
+"flex slab, 1 MPa",0.71,0.357143,1.03096
+"flex slab, 1 MPa",0.715,0.368421,1.04355
+"flex slab, 1 MPa",0.72,0.368421,1.05621
+"flex slab, 1 MPa",0.725,0.385965,1.06896
+"flex slab, 1 MPa",0.73,0.396552,1.08184
+"flex slab, 1 MPa",0.735,0.413793,1.09521
+"flex slab, 1 MPa",0.74,0.413793,1.10851
+"flex slab, 1 MPa",0.745,0.396552,1.12178
+"flex slab, 1 MPa",0.75,0.413793,1.13509
+"flex slab, 1 MPa",0.755,0.413793,1.14844
+"flex slab, 1 MPa",0.76,0.413793,1.16184
+"flex slab, 1 MPa",0.765,0.413793,1.17532
+"flex slab, 1 MPa",0.77,0.413793,1.18892
+"flex slab, 1 MPa",0.775,0.413793,1.20262
+"flex slab, 1 MPa",0.78,0.413793,1.21641
+"flex slab, 1 MPa",0.785,0.413793,1.23028
+"flex slab, 1 MPa",0.79,0.413793,1.24424
+"flex slab, 1 MPa",0.795,0.413793,1.25829
+"flex slab, 1 MPa",0.8,0.431034,1.27243
+"flex slab, 1 MPa",0.805,0.448276,1.28667
+"flex slab, 1 MPa",0.81,0.448276,1.301
+"flex slab, 1 MPa",0.815,0.448276,1.31543
+"flex slab, 1 MPa",0.82,0.421053,1.33009
+"flex slab, 1 MPa",0.825,0.438596,1.34554
+"flex slab, 1 MPa",0.83,0.438596,1.36105
+"flex slab, 1 MPa",0.835,0.45614,1.3762
+"flex slab, 1 MPa",0.84,0.465517,1.39115
+"flex slab, 1 MPa",0.845,0.5,1.40639
+"flex slab, 1 MPa",0.85,0.448276,1.42272
+"flex slab, 1 MPa",0.855,0.448276,1.43891
+"flex slab, 1 MPa",0.86,0.389831,1.45446
+"flex slab, 1 MPa",0.865,0.440678,1.46916
+"flex slab, 1 MPa",0.87,0.474576,1.48356
+"flex slab, 1 MPa",0.875,0.474576,1.4984
+"flex slab, 1 MPa",0.88,0.491525,1.51384
+"flex slab, 1 MPa",0.885,0.508475,1.52969
+"flex slab, 1 MPa",0.89,0.542373,1.54569
+"flex slab, 1 MPa",0.895,0.542373,1.5617
+"flex slab, 1 MPa",0.9,0.542373,1.57773
+"flex slab, 1 MPa",0.905,0.542373,1.59383
+"flex slab, 1 MPa",0.91,0.559322,1.61007
+"flex slab, 1 MPa",0.915,0.559322,1.62645
+"flex slab, 1 MPa",0.92,0.559322,1.64298
+"flex slab, 1 MPa",0.925,0.559322,1.65963
+"flex slab, 1 MPa",0.93,0.59322,1.6764
+"flex slab, 1 MPa",0.935,0.610169,1.69328
+"flex slab, 1 MPa",0.94,0.583333,1.71019
+"flex slab, 1 MPa",0.945,0.633333,1.7267
+"flex slab, 1 MPa",0.95,0.633333,1.74325
+"flex slab, 1 MPa",0.955,0.666667,1.76025
+"flex slab, 1 MPa",0.96,0.666667,1.77775
+"flex slab, 1 MPa",0.965,0.666667,1.7956
+"flex slab, 1 MPa",0.97,0.683333,1.81365
+"flex slab, 1 MPa",0.975,0.733333,1.8318
+"flex slab, 1 MPa",0.98,0.766667,1.85007
+"flex slab, 1 MPa",0.985,0.79661,1.86855
+"flex slab, 1 MPa",0.99,0.862069,1.88736
+"flex slab, 1 MPa",0.995,0.862069,1.90654
+"flex slab, 1 MPa",1.0,0.862069,1.92613
+"flex slab, 1 MPa",1.005,0.87931,1.94612
+"flex slab, 1 MPa",1.01,0.912281,1.96655
+"flex slab, 1 MPa",1.015,1.0,1.98791
+"flex slab, 1 MPa",1.02,1.0,2.01014
+"flex slab, 1 MPa",1.025,1.0,2.03468
+"flex slab, 1 MPa",1.03,1.0,2.06402
+"flex slab, 1 MPa",1.035,1.0,2.10048
+"flex slab, 1 MPa",1.04,1.0,2.14611
+"flex slab, 1 MPa",1.045,1.0,2.20292
+"flex slab, 1 MPa",1.05,1.0,2.273
+"flex slab, 1 MPa",1.055,1.0,2.35782
+"flex slab, 1 MPa",1.06,1.0,2.45974
+"flex slab, 1 MPa",1.065,1.0,2.58124
+"flex slab, 1 MPa",1.07,1.0,2.72514
+"flex slab, 1 MPa",1.075,1.0,2.89348
+"flex slab, 1 MPa",1.08,1.0,3.08749
+"flex slab, 1 MPa",1.085,1.0,3.31085
+"flex slab, 1 MPa",1.09,1.0,3.56675
+"flex slab, 1 MPa",1.095,1.0,3.85871
+"flex slab, 0.2 MPa",0.005,0.0196078,0.150491
+"flex slab, 0.2 MPa",0.01,0.0196078,0.15305
+"flex slab, 0.2 MPa",0.015,0.0294118,0.15815
+"flex slab, 0.2 MPa",0.02,0.0294118,0.165848
+"flex slab, 0.2 MPa",0.025,0.0392157,0.175694
+"flex slab, 0.2 MPa",0.03,0.0490196,0.186969
+"flex slab, 0.2 MPa",0.035,0.0490196,0.198903
+"flex slab, 0.2 MPa",0.04,0.0490196,0.210845
+"flex slab, 0.2 MPa",0.045,0.0490196,0.222359
+"flex slab, 0.2 MPa",0.05,0.0490196,0.233245
+"flex slab, 0.2 MPa",0.055,0.0490196,0.243515
+"flex slab, 0.2 MPa",0.06,0.0490196,0.253326
+"flex slab, 0.2 MPa",0.065,0.0490196,0.262907
+"flex slab, 0.2 MPa",0.07,0.0490196,0.272494
+"flex slab, 0.2 MPa",0.075,0.0490196,0.282278
+"flex slab, 0.2 MPa",0.08,0.0490196,0.292382
+"flex slab, 0.2 MPa",0.085,0.0490196,0.302853
+"flex slab, 0.2 MPa",0.09,0.0490196,0.313676
+"flex slab, 0.2 MPa",0.095,0.0490196,0.324792
+"flex slab, 0.2 MPa",0.1,0.0490196,0.336124
+"flex slab, 0.2 MPa",0.105,0.0490196,0.347594
+"flex slab, 0.2 MPa",0.11,0.0588235,0.359142
+"flex slab, 0.2 MPa",0.115,0.0588235,0.370731
+"flex slab, 0.2 MPa",0.12,0.0686275,0.38235
+"flex slab, 0.2 MPa",0.125,0.0686275,0.394003
+"flex slab, 0.2 MPa",0.13,0.0686275,0.40571
+"flex slab, 0.2 MPa",0.135,0.0686275,0.417495
+"flex slab, 0.2 MPa",0.14,0.0686275,0.429377
+"flex slab, 0.2 MPa",0.145,0.0686275,0.441373
+"flex slab, 0.2 MPa",0.15,0.0686275,0.453491
+"flex slab, 0.2 MPa",0.155,0.0784314,0.46573
+"flex slab, 0.2 MPa",0.16,0.0784314,0.478088
+"flex slab, 0.2 MPa",0.165,0.0784314,0.490556
+"flex slab, 0.2 MPa",0.17,0.0784314,0.503125
+"flex slab, 0.2 MPa",0.175,0.0784314,0.515788
+"flex slab, 0.2 MPa",0.18,0.0784314,0.528537
+"flex slab, 0.2 MPa",0.185,0.0784314,0.54137
+"flex slab, 0.2 MPa",0.19,0.0784314,0.554284
+"flex slab, 0.2 MPa",0.195,0.0980392,0.567281
+"flex slab, 0.2 MPa",0.2,0.0980392,0.580362
+"flex slab, 0.2 MPa",0.205,0.0980392,0.593533
+"flex slab, 0.2 MPa",0.21,0.107843,0.606799
+"flex slab, 0.2 MPa",0.215,0.117647,0.620163
+"flex slab, 0.2 MPa",0.22,0.117647,0.633629
+"flex slab, 0.2 MPa",0.225,0.117647,0.647199
+"flex slab, 0.2 MPa",0.23,0.117647,0.660874
+"flex slab, 0.2 MPa",0.235,0.116505,0.674663
+"flex slab, 0.2 MPa",0.24,0.115385,0.688738
+"flex slab, 0.2 MPa",0.245,0.115385,0.703029
+"flex slab, 0.2 MPa",0.25,0.115385,0.717276
+"flex slab, 0.2 MPa",0.255,0.125,0.731462
+"flex slab, 0.2 MPa",0.26,0.125,0.745654
+"flex slab, 0.2 MPa",0.265,0.144231,0.759903
+"flex slab, 0.2 MPa",0.27,0.144231,0.774231
+"flex slab, 0.2 MPa",0.275,0.153846,0.788645
+"flex slab, 0.2 MPa",0.28,0.153846,0.803148
+"flex slab, 0.2 MPa",0.285,0.153846,0.817744
+"flex slab, 0.2 MPa",0.29,0.153846,0.832439
+"flex slab, 0.2 MPa",0.295,0.163462,0.847237
+"flex slab, 0.2 MPa",0.3,0.173077,0.86214
+"flex slab, 0.2 MPa",0.305,0.173077,0.877148
+"flex slab, 0.2 MPa",0.31,0.173077,0.892262
+"flex slab, 0.2 MPa",0.315,0.173077,0.907481
+"flex slab, 0.2 MPa",0.32,0.173077,0.922807
+"flex slab, 0.2 MPa",0.325,0.182692,0.938237
+"flex slab, 0.2 MPa",0.33,0.182692,0.953772
+"flex slab, 0.2 MPa",0.335,0.192308,0.96941
+"flex slab, 0.2 MPa",0.34,0.192308,0.985151
+"flex slab, 0.2 MPa",0.345,0.192308,1.00099
+"flex slab, 0.2 MPa",0.35,0.192308,1.01694
+"flex slab, 0.2 MPa",0.355,0.192308,1.033
+"flex slab, 0.2 MPa",0.36,0.192308,1.04917
+"flex slab, 0.2 MPa",0.365,0.190476,1.06545
+"flex slab, 0.2 MPa",0.37,0.198113,1.08193
+"flex slab, 0.2 MPa",0.375,0.198113,1.09841
+"flex slab, 0.2 MPa",0.38,0.198113,1.11482
+"flex slab, 0.2 MPa",0.385,0.198113,1.13121
+"flex slab, 0.2 MPa",0.39,0.198113,1.14764
+"flex slab, 0.2 MPa",0.395,0.198113,1.16418
+"flex slab, 0.2 MPa",0.4,0.198113,1.18087
+"flex slab, 0.2 MPa",0.405,0.198113,1.19773
+"flex slab, 0.2 MPa",0.41,0.198113,1.21476
+"flex slab, 0.2 MPa",0.415,0.198113,1.23197
+"flex slab, 0.2 MPa",0.42,0.198113,1.24935
+"flex slab, 0.2 MPa",0.425,0.198113,1.26691
+"flex slab, 0.2 MPa",0.43,0.196262,1.28467
+"flex slab, 0.2 MPa",0.435,0.196262,1.30263
+"flex slab, 0.2 MPa",0.44,0.196262,1.32062
+"flex slab, 0.2 MPa",0.445,0.196262,1.33864
+"flex slab, 0.2 MPa",0.45,0.194444,1.35677
+"flex slab, 0.2 MPa",0.455,0.183486,1.37507
+"flex slab, 0.2 MPa",0.46,0.209091,1.39353
+"flex slab, 0.2 MPa",0.465,0.216216,1.41197
+"flex slab, 0.2 MPa",0.47,0.221239,1.43038
+"flex slab, 0.2 MPa",0.475,0.212389,1.44885
+"flex slab, 0.2 MPa",0.48,0.20354,1.46734
+"flex slab, 0.2 MPa",0.485,0.212389,1.48594
+"flex slab, 0.2 MPa",0.49,0.20354,1.50478
+"flex slab, 0.2 MPa",0.495,0.169643,1.52386
+"flex slab, 0.2 MPa",0.5,0.176991,1.54314
+"flex slab, 0.2 MPa",0.505,0.176991,1.56283
+"flex slab, 0.2 MPa",0.51,0.176991,1.58292
+"flex slab, 0.2 MPa",0.515,0.185841,1.60342
+"flex slab, 0.2 MPa",0.52,0.217391,1.62439
+"flex slab, 0.2 MPa",0.525,0.198276,1.64584
+"flex slab, 0.2 MPa",0.53,0.191304,1.66751
+"flex slab, 0.2 MPa",0.535,0.191304,1.68945
+"flex slab, 0.2 MPa",0.54,0.173913,1.71197
+"flex slab, 0.2 MPa",0.545,0.153846,1.73508
+"flex slab, 0.2 MPa",0.55,0.188034,1.75894
+"flex slab, 0.2 MPa",0.555,0.210084,1.78352
+"flex slab, 0.2 MPa",0.56,0.204918,1.80892
+"flex slab, 0.2 MPa",0.565,0.219512,1.83537
+"flex slab, 0.2 MPa",0.57,0.224,1.86296
+"flex slab, 0.2 MPa",0.575,0.304,1.89162
+"flex slab, 0.2 MPa",0.58,0.349206,1.92185
+"flex slab, 0.2 MPa",0.585,0.436508,1.95439
+"flex slab, 0.2 MPa",0.59,0.465116,1.99037
+"flex slab, 0.2 MPa",0.595,0.507463,2.03176
+"flex slab, 0.2 MPa",0.6,0.595588,2.08123
+"flex slab, 0.2 MPa",0.605,0.666667,2.14303
+"flex slab, 0.2 MPa",0.61,0.756944,2.22115
+"flex slab, 0.2 MPa",0.615,0.829787,2.31862
+"flex slab, 0.2 MPa",0.62,0.815385,2.43905
+"flex slab, 0.2 MPa",0.625,0.80916,2.57966
+"flex slab, 0.2 MPa",0.63,0.876033,2.73307
+"flex slab, 0.2 MPa",0.635,0.89916,2.88697
+"flex slab, 0.2 MPa",0.64,0.890909,3.02654
+"flex slab, 0.2 MPa",0.645,0.825243,3.13371
+"flex slab, 0.2 MPa",0.65,0.772277,3.21144
+"flex slab, 0.2 MPa",0.655,0.778846,3.27443
+"flex slab, 0.2 MPa",0.66,0.76699,3.32446
+"flex slab, 0.2 MPa",0.665,0.762376,3.36072
+"flex slab, 0.2 MPa",0.67,0.762887,3.38527
+"flex slab, 0.2 MPa",0.675,0.706522,3.40593
+"flex slab, 0.2 MPa",0.68,0.689655,3.4282
+"flex slab, 0.2 MPa",0.685,0.658824,3.45438
+"flex slab, 0.2 MPa",0.69,0.670588,3.48506
+"flex slab, 0.2 MPa",0.695,0.705882,3.51868
+"flex slab, 0.2 MPa",0.7,0.678571,3.55431
+"flex slab, 0.2 MPa",0.705,0.678571,3.59122
+"flex slab, 0.2 MPa",0.71,0.741176,3.62919
+"flex slab, 0.2 MPa",0.715,0.72619,3.66737
+"flex slab, 0.2 MPa",0.72,0.741176,3.70529
+"flex slab, 0.2 MPa",0.725,0.752941,3.74365
+"flex slab, 0.2 MPa",0.73,0.764706,3.7837
+"flex slab, 0.2 MPa",0.735,0.759036,3.8267
+"flex slab, 0.2 MPa",0.74,0.759036,3.87424
+"flex slab, 0.2 MPa",0.745,0.804878,3.92751
+"flex slab, 0.2 MPa",0.75,0.839506,3.98999
+"flex slab, 0.2 MPa",0.755,0.8875,4.06716
+"flex slab, 0.2 MPa",0.76,0.938272,4.16827
+"flex slab, 0.2 MPa",0.765,0.95,4.30994
+"flex slab, 0.2 MPa",0.77,1.0,4.38179
+"flex slab, 0.2 MPa",0.775,1.0,4.38984
+"flex slab, 0.2 MPa",0.78,0.813559,4.39341
+"flex slab, 0.2 MPa",0.785,0.824561,4.39727
+"flex slab, 0.2 MPa",0.79,0.965517,4.41676
+"flex slab, 0.2 MPa",0.795,1.0,4.42898
+"flex slab, 0.2 MPa",0.8,1.0,4.4571
+"flex slab, 0.2 MPa",0.805,1.0,4.47527
+"flex slab, 0.2 MPa",0.81,1.0,4.51054
+"flex slab, 0.2 MPa",0.815,1.0,4.53095
+"flex slab, 0.2 MPa",0.82,1.0,4.56566
+"flex slab, 0.2 MPa",0.825,1.0,4.57987
+"flex slab, 0.2 MPa",0.83,0.939394,4.60764
+"flex slab, 0.2 MPa",0.835,0.862069,4.61051
+"flex slab, 0.2 MPa",0.84,0.75,4.61122
+"flex slab, 0.2 MPa",0.845,0.703704,4.61136
+"flex slab, 0.2 MPa",0.85,0.703704,4.61181
+"flex slab, 0.2 MPa",0.855,0.652174,4.61268
+"flex slab, 0.2 MPa",0.86,0.666667,4.61332
+"flex slab, 0.2 MPa",0.865,0.68,4.6137
+"flex slab, 0.2 MPa",0.87,0.76,4.61422
+"flex slab, 0.2 MPa",0.875,0.772727,4.61529
+"flex slab, 0.2 MPa",0.88,0.809524,4.61786
+"flex slab, 0.2 MPa",0.885,0.842105,4.62215
+"flex slab, 0.2 MPa",0.89,0.833333,4.62674
+"flex slab, 0.2 MPa",0.895,0.8125,4.63189
+"flex slab, 0.2 MPa",0.9,0.8125,4.63903
+"flex slab, 0.2 MPa",0.905,0.809524,4.66897
+"flex slab, 0.2 MPa",0.91,0.85,4.68015
+"flex slab, 0.2 MPa",0.915,0.85,4.68946
+"flex slab, 0.2 MPa",0.92,0.95,4.72325
+"flex slab, 0.2 MPa",0.925,1.0,4.73289
+"flex slab, 0.2 MPa",0.93,1.0,4.74435
+"flex slab, 0.2 MPa",0.935,1.0,4.7811
+"flex slab, 0.2 MPa",0.94,1.0,4.79668
+"flex slab, 0.2 MPa",0.945,1.0,4.84257
+"flex slab, 0.2 MPa",0.95,1.0,4.87052
+"flex slab, 0.2 MPa",0.955,1.0,4.93155
+"flex slab, 0.2 MPa",0.96,1.0,4.99921
+"flex slab, 0.2 MPa",0.965,1.0,5.06226
+"flex slab, 0.2 MPa",0.97,1.0,5.15989
+"flex slab, 0.2 MPa",0.975,1.0,5.27268
+"flex slab, 0.2 MPa",0.98,1.0,5.40238
+"flex slab, 0.2 MPa",0.985,1.0,5.56559
+"flex slab, 0.2 MPa",0.99,1.0,5.73948
+"flex slab, 0.2 MPa",0.995,1.0,5.92746
+"flex slab, 0.2 MPa",1.0,1.0,6.14881
+"flex slab, 0.2 MPa",1.005,1.0,6.38127
+"flex slab, 0.2 MPa",1.01,1.0,6.64654
+"flex slab, 0.2 MPa",1.015,1.0,6.91982
+"flex slab, 0.2 MPa",1.02,1.0,7.19349
+"flex slab, 0.2 MPa",1.025,1.0,7.49621
+"flex slab, 0.2 MPa",1.03,1.0,7.81187
+"flex slab, 0.2 MPa",1.035,1.0,8.15809
+"flex slab, 0.2 MPa",1.04,1.0,8.51486
+"flex slab, 0.2 MPa",1.045,1.0,8.90625
+"flex slab, 0.2 MPa",1.05,0.0,9.2814
+"flex slab, 0.2 MPa",1.055,1.0,9.70108
+"flex slab, 0.2 MPa",1.06,1.0,10.1204
+"flex slab, 0.2 MPa",1.065,1.0,10.5656
+"flex slab, 0.2 MPa",1.07,1.0,11.0505
+"flex slab, 0.2 MPa",1.075,0.0,11.6202
+"flex slab, 0.2 MPa",1.08,0.0,12.2735
+"flex slab, 0.2 MPa",1.085,0.0,13.0292
+"flex slab, 0.2 MPa",1.09,0.0,13.9012
+"flex slab, 0.2 MPa",1.095,0.0,14.91

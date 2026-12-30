@@ -77,7 +77,7 @@ def benchmark(comparison: Rows, path: Path) -> None:
     axes.set_yticks(range(len(labels)), labels=labels)
     axes.set_xlim(right=101)
     style(axes, "Objects kept in place (95 % intervals)", "scenarios (%)", "")
-    legend(axes, loc="lower left")
+    legend(axes, loc="center left")
     save(figure, path)
 
 
@@ -94,7 +94,7 @@ def success_by_force(rows: Rows, path: Path) -> None:
             x, share, color=colour, linewidth=2, marker=marker, markersize=7,
             markeredgecolor="white", label=name.upper(),
         )  # fmt: skip
-    axes.set_ylim(0, 102)
+    axes.set_ylim(0, 104)
     style(
         axes, "Combined scenarios kept in place, by grip target", "target (N per finger)",
         "scenarios (%)",
@@ -108,7 +108,9 @@ def slip_models(rows: Rows, path: Path) -> None:
     figure, (share, motion) = plt.subplots(1, 2, figsize=(8.2, 3.4))
     load = np.linspace(0, 1, 200)
     theory = [winkler_slip_fraction(q) for q in load]
-    share.plot(load, theory, color=MUTED, linewidth=1.2, linestyle=(0, (4, 3)), label="theory (springs)")
+    share.plot(
+        load, theory, color=MUTED, linewidth=1.2, linestyle=(0, (4, 3)), label="theory (springs)"
+    )
     for model, label, colour in (
         ("64 rigid elements, curved", "64 rigid elements", ORANGE),
         ("8x8 taxels", "8x8 taxels on springs", BLUE),
