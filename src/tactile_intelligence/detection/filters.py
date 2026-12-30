@@ -179,6 +179,16 @@ def smooth_over_neighbours(maps: FloatArray, side: int) -> FloatArray:
     return grid.reshape(maps.shape)
 
 
+class OverNeighbours:
+    """``smooth_over_neighbours`` followed by another filter."""
+
+    def __init__(self, side: int, then: Filter) -> None:
+        self._side, self._then = side, then
+
+    def update(self, sample: FloatArray) -> FloatArray:
+        return self._then.update(smooth_over_neighbours(sample, self._side))
+
+
 # Settings are in samples of 2 ms. Every family appears with about 10 and 30 ms of memory.
 FILTERS: dict[str, Callable[[], Filter]] = {
     "none": Unfiltered,
@@ -192,4 +202,10 @@ FILTERS: dict[str, Callable[[], Filter]] = {
     "low-pass 15 Hz": lambda: LowPass(0.03),
     "Savitzky-Golay 30 ms": lambda: SavitzkyGolay(15, 1),
     "Savitzky-Golay 60 ms": lambda: SavitzkyGolay(30, 2),
+}
+
+# Studied, but not offered to the detectors: smoothing over taxels blurs what they look at.
+SPATIAL_FILTERS: dict[str, Callable[[], Filter]] = {
+    "3 x 3 taxels": lambda: OverNeighbours(8, Unfiltered()),
+    "3 x 3 taxels, exponential 5 ms": lambda: OverNeighbours(8, Exponential(2.5)),
 }

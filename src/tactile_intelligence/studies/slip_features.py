@@ -12,7 +12,7 @@ from numpy.typing import NDArray
 from tactile_intelligence.config import FingertipConfig, GripperConfig, SensorErrorConfig
 from tactile_intelligence.detection.evaluation import Truth
 from tactile_intelligence.detection.features import FeatureExtractor
-from tactile_intelligence.detection.filters import FILTERS
+from tactile_intelligence.detection.filters import FILTERS, SPATIAL_FILTERS
 from tactile_intelligence.experiments.batch import parallel_map
 from tactile_intelligence.experiments.slip_dataset import (
     NEAR_LIMIT,
@@ -133,7 +133,9 @@ def extract(
         values[:, start:, ..., 0] *= np.clip(scale[:, start:], 0.5, 2.0)[..., None]
     result = {}
     for name in filters:
-        extractor = FeatureExtractor(sensor_positions(), FILTERS[name], SAMPLE_S)
+        extractor = FeatureExtractor(
+            sensor_positions(), (FILTERS | SPATIAL_FILTERS)[name], SAMPLE_S
+        )
         for step in range(start):
             extractor.observe(values[:, step], valid[:, step], unloaded=step < grasp)
         extractor.start()

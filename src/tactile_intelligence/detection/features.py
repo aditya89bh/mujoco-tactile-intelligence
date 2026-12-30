@@ -155,7 +155,9 @@ class FeatureExtractor:
         }
         self._slow = {name: Exponential(SHAKE_SAMPLES) for name in ("ratio", "normal")}
         self._shake = {name: RollingDeviation(SHAKE_SAMPLES) for name in ("ratio", "normal")}
-        self._peak = np.array(LOWEST_FRICTION)
+        self._peak: FloatArray = np.full((1, 1), LOWEST_FRICTION)
+        # Share of the estimated limit that every taxel uses: where the skin slides, about 1.
+        self.local_limit_use: FloatArray | None = None
         self._increment = SavitzkyGolay(2 * RATE_SAMPLES, 1, 1)
 
     def observe(self, values: FloatArray, valid: BoolArray, *, unloaded: bool = False) -> None:
@@ -224,6 +226,7 @@ class FeatureExtractor:
         highest = np.where(enough, _quantile(level, well, 0.9), 0.0)
         self._peak = np.maximum(self._peak, highest)
         limit_use = np.where(enough, pulling / pressing / self._peak, 0.0)
+        self.local_limit_use = np.where(enough[..., None], level / self._peak[..., None], 0.0)
         mean = pulling / pressing
         scatter = np.sqrt((normal * (local - mean[..., None]) ** 2).sum(axis=-1) / pressing)
 
