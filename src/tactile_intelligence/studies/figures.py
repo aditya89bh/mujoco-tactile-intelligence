@@ -25,7 +25,7 @@ MARKERS = ("o", "s", "^")
 Rows = list[dict[str, str]]
 
 
-def _read(path: Path) -> Rows:
+def read(path: Path) -> Rows:
     with path.open(newline="") as stream:
         return list(csv.DictReader(stream))
 
@@ -43,11 +43,11 @@ def style(axes: Axes, title: str, x: str, y: str) -> None:
         axes.spines[side].set_color(AXIS)
 
 
-def _legend(axes: Axes, **options: Any) -> None:
+def legend(axes: Axes, **options: Any) -> None:
     axes.legend(frameon=False, fontsize=8, labelcolor=INK, **options)
 
 
-def _save(figure: Figure, path: Path) -> None:
+def save(figure: Figure, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     figure.tight_layout()
     # A fixed Software tag keeps the file independent of the matplotlib version string.
@@ -83,8 +83,8 @@ def friction_limit(rows: Rows, path: Path) -> None:
         "analytical requirement at peak lift acceleration (N per finger)",
         "measured / analytical",
     )
-    _legend(axes, loc="lower right")
-    _save(figure, path)
+    legend(axes, loc="lower right")
+    save(figure, path)
 
 
 def sliding_ripple(rows: Rows, path: Path) -> None:
@@ -104,8 +104,8 @@ def sliding_ripple(rows: Rows, path: Path) -> None:
         axes.minorticks_off()
         style(axes, shape, "sliding speed (mm/s)", "normal-force ripple (% of command)")
         axes.label_outer()
-    _legend(panels[0], loc="upper left")
-    _save(figure, path)
+    legend(panels[0], loc="upper left")
+    save(figure, path)
 
 
 def baseline(rows: Rows, path: Path) -> None:
@@ -139,9 +139,9 @@ def baseline(rows: Rows, path: Path) -> None:
         "held (%)",
     )
     style(error, "Hold-force error (RMS)", "target force (N per finger)", "error (N)")
-    _legend(success, loc="lower right")
-    _legend(error, loc="upper left")
-    _save(figure, path)
+    legend(success, loc="lower right")
+    legend(error, loc="upper left")
+    save(figure, path)
 
 
 def grasp_response(path: Path) -> None:
@@ -172,12 +172,12 @@ def grasp_response(path: Path) -> None:
         axes.text(start + 0.02, 13.9, name, color=MUTED, fontsize=8, va="top")
         start += duration
     style(axes, "Grip force with a drive gain of 1.15", "time (s)", "normal force per finger (N)")
-    _legend(axes, loc="lower center")
-    _save(figure, path)
+    legend(axes, loc="lower center")
+    save(figure, path)
 
 
 def run(results: Path, output: Path) -> None:
-    friction_limit(_read(results / "friction_limit.csv"), output / "friction_limit.png")
-    sliding_ripple(_read(results / "sliding_ripple.csv"), output / "sliding_ripple.png")
-    baseline(_read(results / "baseline_comparison.csv"), output / "baseline.png")
+    friction_limit(read(results / "friction_limit.csv"), output / "friction_limit.png")
+    sliding_ripple(read(results / "sliding_ripple.csv"), output / "sliding_ripple.png")
+    baseline(read(results / "baseline_comparison.csv"), output / "baseline.png")
     grasp_response(output / "grasp_response.png")

@@ -25,7 +25,7 @@ that balance.
 | --- | --- |
 | Rigid objects, flat pads | No object deformation. The compliant objects of Phase 07 need a new model |
 | One Coulomb coefficient | Static and sliding friction are equal, so there is no stick-slip and no force drop at breakaway |
-| Point contacts | No partial slip inside a patch: incipient slip does not exist in this model |
+| Point contacts | No partial slip inside a patch: incipient slip does not exist in this model ([alternatives](incipient_slip_feasibility.md)) |
 | No tangential compliance | A held object does not shift under load, unlike one held by elastomer pads |
 | Torsional friction 5 mm | A fixed effective patch radius. A real patch grows with force |
 | Compliance in the contact, not the pad body | Compression is penetration between rigid shapes |
@@ -70,8 +70,21 @@ Two artefacts remain:
   contact points and the object's inertia, because MuJoCo defines contact dynamics in
   terms of acceleration. Pressures cannot be read from penetration.
 
-## Consequence for Phase 02
+## On the arm
 
-Menagerie's Panda uses `implicitfast` and damped joints. Expect the integration
-artefact above, and measure in-hand motion of a firmly held object before trusting any
-displacement on the arm.
+- MuJoCo's contacts ignore the velocity-product term `J̇ q̇`. On rotating joints a firmly
+  held object then drifts by millimetres. `simulation/contact_bias.py` restores the term.
+  No parameter on this page was changed.
+- The friction limits, the timestep independence and the rise of the normal force during
+  slip are the same as on the bench.
+- Joint damping is integrated explicitly (`euler_explicit`).
+
+Evidence: [dynamic physics validation](dynamic_physics_validation.md).
+
+## A condition of the noslip solver
+
+MuJoCo's noslip pass had no effect on an object that could slide in only one tangential
+direction against a fixed pad: it crept at 1.3 mm/s with 0 or 1000 iterations. Freeing
+the second direction, without loading it, stopped the creep. The likely reason is the
+singular friction block of such a contact; MuJoCo's source was not consulted. A free
+object always satisfies the condition. Test fixtures with few degrees of freedom may not.

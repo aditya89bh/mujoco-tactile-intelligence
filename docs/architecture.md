@@ -10,6 +10,16 @@ configs/*.toml ─► ExperimentConfig ─► GripperBench (GraspEnvironment)
                                   └──► step() ────────┘
 ```
 
+On the arm, `ManipulationConfig` describes the task and `run_manipulation` takes the place
+of the bench's fixed sequence:
+
+```
+configs/laboratory/*.toml ─► ManipulationConfig ─► plan_task ─► monitored execution ─► trace
+                                                    (limits checked      │
+                                                     before moving)      ├─ GripController (unchanged)
+                                                                         └─ ComputedTorque (arm)
+```
+
 | Package | Responsibility | May import MuJoCo |
 | --- | --- | --- |
 | `config` | Validated, immutable configuration and its digest | no |
@@ -17,13 +27,15 @@ configs/*.toml ─► ExperimentConfig ─► GripperBench (GraspEnvironment)
 | `simulation` | Model building, contact extraction, disturbances | yes |
 | `sensors` | Simulator signals to observations | yes |
 | `controllers` | C0 and C1 | **no** (tested) |
-| `environments` | `GraspEnvironment` and the bench | yes |
-| `experiments` | Sequence, episode, trace, metrics, splits, statistics | no |
-| `analysis` | Analytical friction model | no |
-| `studies` | Phase 01 studies and figures | no |
+| `robot` | Panda model, kinematics, trajectories, joint control | yes |
+| `environments` | `GraspEnvironment`: the bench and the Panda cell | yes |
+| `experiments` | Sequence, episode, manipulation tasks, trace, metrics, splits, statistics | no |
+| `analysis` | Friction limits, limit analysis, partial slip | no |
+| `studies` | Studies and figures | only `incipient_slip` |
+| `assets` | Vendored third-party models | no |
 
 `experiments/provenance.py` imports MuJoCo only to record its version, and
-`visualisation.py` uses its viewer and renderer.
+`visualisation.py` and `laboratory_media.py` use its viewer and renderer.
 
 ## Boundary between observation and truth
 
@@ -45,11 +57,9 @@ are one physics step old.
 
 ## Shared environment interface
 
-Phases 02, 06 and 07 add environments that implement `GraspEnvironment`.
-`EnvironmentCommand` carries grip effort and a lift height, which is all the bench
-needs. Arm-based stations will need a Cartesian target; Phase 02 should extend the
-command when the first such caller exists. Controllers, metrics and recording depend
-only on the interface and do not change.
+`EnvironmentCommand` carries the grip effort plus whatever moves the gripper: a lift
+height on the bench, joint references on the arm. Controllers, load cells, metrics and
+recording are the same code for both. `GraspProbe` holds what they share.
 
 ## Decisions
 
@@ -64,4 +74,8 @@ only on the interface and do not change.
 | Explicit centre of mass on every body | An unset `MjSpec` inertial position is filled with the body position, which put the object's mass 45 mm above its geometry. The Newton-Euler test caught it |
 | TOML and dataclasses | The standard library is enough; no configuration framework |
 | Code written afresh | The earlier repositories are tied to one gripper or one workcell. Their practices were reused: provenance, splits, frozen rules, controller isolation |
-| No C++ yet | Nothing in Phase 01 needs it. It arrives with the `ros2_control` plugins |
+| Torque control of the arm, not Menagerie's servos | The servos lag by a tenth of the speed; torque is also the Panda's own interface |
+| Contact correction instead of stiffer contacts | Drift in the hand came from a missing term. A stiffer pad would have hidden it and brought back the chatter |
+| Plan completely, then move | An impossible task fails before anything moves |
+| Decoration lives in one module | Physics studies compile without it, and a test proves it has no effect |
+| No C++ yet | Nothing so far needs it. It arrives with the `ros2_control` plugins |

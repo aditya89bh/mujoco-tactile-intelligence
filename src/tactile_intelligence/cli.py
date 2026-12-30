@@ -56,7 +56,7 @@ def _parser() -> argparse.ArgumentParser:
     study.add_argument("--workers", type=int, default=None)
 
     figures = commands.add_parser("figures", help="draw the report figures (needs matplotlib)")
-    figures.add_argument("--results", type=Path, default=Path("results/phase_01"))
+    figures.add_argument("--results", type=Path, default=Path("results"))
     figures.add_argument("--output", type=Path, default=Path("docs/figures"))
     return parser
 
@@ -111,7 +111,8 @@ def main(arguments: Sequence[str] | None = None) -> int:
         study = importlib.import_module(f"tactile_intelligence.studies.{module}")
         study.run(options.output or Path("results") / phase, options.workers)
     else:
-        from tactile_intelligence.studies import figures
+        from tactile_intelligence.studies import figures, laboratory_figures
 
-        figures.run(options.results, options.output)
+        figures.run(options.results / "phase_01", options.output)
+        laboratory_figures.run(options.results / "phase_02", options.output)
     return 0

@@ -1,6 +1,7 @@
 # Environment design
 
-Proposals for Phases 02, 06 and 07. **Nothing on this page is implemented.**
+Station 01 is built (Phase 02). Stations 02 and 03 are proposals; **nothing of them is
+implemented**.
 
 ## Shared design
 
@@ -36,20 +37,55 @@ trademarks.
 The 2F-85 is an underactuated linkage, so its jaw force depends on opening. The bench
 does not represent this; the warehouse phase needs its own force calibration.
 
-## Station 01: industrial tactile laboratory (Phase 02)
+## Station 01: industrial tactile laboratory (built)
 
-```
-        camera mast
-   ┌─────────────────────────────┐   1.8 x 0.9 m bench, extrusion frame
-   │ [trays]   [calibration]     │
-   │              (Panda base)   │
-   │ [disturbance rig]  [scale]  │
-   └─────────────────────────────┘
-```
+![Laboratory](media/laboratory_overview.png)
 
-Panda with an instrumented parallel jaw, interchangeable objects, a calibration
-fixture with a known reference load, and a linear actuator that pushes or pulls the
-held object. The actuator replaces the bench's ideal external wrench with a contact.
+`simulation/laboratory.py` holds everything with contacts, `simulation/decoration.py`
+everything else. A test compares both versions of the scene: with decoration the
+simulated trace is bitwise the same.
+
+| Element | Dimensions | Collision |
+| --- | --- | --- |
+| Workbench, extrusion frame | 1.10 x 1.80 m, 0.80 m high | Top: box |
+| Franka Panda with instrumented jaw | base at the world origin | Menagerie's hulls, box pads |
+| Presentation and output trays | 260 x 260 x 50 mm at (0.50, ∓0.22) m | Box; the rims are visual |
+| Disturbance rig | 240 mm stroke, up to 40 N, axis at z = 0.30 m | Rounded tip |
+| Calibration fixture with reference cell and weights | | **Visual only** |
+| Two machine-vision cameras on a gantry | | **Visual only** |
+| Guarding on three sides, light curtain, signal tower, emergency stop | 2.3 x 2.7 m | **Visual only** |
+
+The rig pushes a held object at x = 0.55 m on its axis with a controlled force. It
+replaces the bench's ideal wrench by a contact.
+
+**What is not functional.** The calibration fixture cannot be touched, the cameras of the
+gantry produce no images for the robot, and the safety devices have no logic. They show
+where such equipment stands. The arm's distance to the gantry was checked for the example
+task only.
+
+Viewpoints: `overview`, `operator`, `task`, `rig`, `robot_side`, `top` and `gripper`,
+which moves with the hand.
+
+### Objects
+
+| Object | Size (mm) | Mass (kg) | Friction |
+| --- | --- | --- | --- |
+| Cuboid, cylinder, sphere | 50 wide | 0.30 | 0.50 |
+| Machined part | 50 x 70 x 70 | 0.53 | 0.35 |
+| Carton | 60 x 90 x 80 | 0.18 | 0.45 |
+| Plastic container | 70 x 84 x 80 | 0.25 | 0.30 |
+| Bottle | 62 x 130 | 0.50 | 0.45 |
+| Cast bracket, asymmetric | 50 x 80 x 70 | 0.55 | 0.40 |
+| Housing with an 18 mm offset centre of mass | 50 x 90 x 80 | 0.40 | 0.50 |
+
+All are rigid. Mass and friction are plausible round numbers, not measurements, and can
+be changed in the configuration, as can inertia and geometry. There is no damage model.
+
+### Rendering
+
+Images come from MuJoCo's own renderer. Headless Linux needs `MUJOCO_GL=egl` and Mesa
+(`libegl1`, `libgl1-mesa-dri`). Without a GPU one annotated video frame takes about half
+a second to a second. CI does not render.
 
 ## Station 02: warehouse sorting (Phase 06)
 
