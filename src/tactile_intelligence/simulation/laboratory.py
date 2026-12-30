@@ -14,6 +14,7 @@ import numpy as np
 from tactile_intelligence.config import ManipulationConfig, Vector3
 from tactile_intelligence.interfaces import FloatArray
 from tactile_intelligence.robot.panda import COLLISION_GROUP, add_panda, downward_grasp
+from tactile_intelligence.simulation.decoration import decorate
 from tactile_intelligence.simulation.model import (
     add_object,
     add_support,
@@ -64,6 +65,8 @@ def build_cell_spec(config: ManipulationConfig, *, visuals: bool = False) -> muj
     # Supports and rig also stop the fingertips (contype 2).
     for name in ("bench_top", "pick_tray", "place_tray"):
         spec.geom(name).conaffinity = 3
+    if visuals:
+        decorate(spec, config)
     return spec
 
 
