@@ -50,7 +50,9 @@ def test_c1_ramps_the_setpoint_at_the_configured_rate() -> None:
 
 
 def test_c1_setpoint_tapers_into_the_target() -> None:
-    config = ControllerConfig(kind="c1_force", kp=0.0, ki_per_s=0.0, setpoint_taper_s=0.05)
+    config = ControllerConfig(
+        kind="c1_force", kp=0.0, ki_per_s=0.0, force_rate_n_s=100.0, setpoint_taper_s=0.05
+    )
     controller = ForceController(config, 60.0)
     efforts = [controller.update(seen(2.0), GRIP) for _ in range(300)]
     steps = [b - a for a, b in itertools.pairwise(efforts)]
