@@ -11,12 +11,13 @@ during step ``i``, from that same start-of-step state.
 from __future__ import annotations
 
 import hashlib
+from collections.abc import Mapping
+from enum import IntEnum
 from pathlib import Path
 
 import numpy as np
 
 from tactile_intelligence.environments.base import EnvironmentCommand, GroundTruth
-from tactile_intelligence.experiments.sequence import Phase
 from tactile_intelligence.interfaces import FloatArray, Observation
 from tactile_intelligence.simulation.contacts import ContactSample
 
@@ -54,20 +55,21 @@ CHANNELS: dict[str, int] = {
 class TraceRecorder:
     """Fills preallocated arrays, one row per physics step."""
 
-    def __init__(self, steps: int) -> None:
+    def __init__(self, steps: int, extra_channels: Mapping[str, int] | None = None) -> None:
         self._arrays = {
             name: np.full((steps, width) if width > 1 else (steps,), np.nan)
-            for name, width in CHANNELS.items()
+            for name, width in {**CHANNELS, **(extra_channels or {})}.items()
         }
         self._row = 0
 
     def append(
         self,
         time_s: float,
-        phase: Phase,
+        phase: IntEnum,
         command: EnvironmentCommand,
         observation: Observation,
         truth: GroundTruth,
+        extra: Mapping[str, object] | None = None,
     ) -> None:
         left, right = observation.left, observation.right
         pads = [_summarise(contacts) for contacts in truth.pad_contacts]
@@ -98,6 +100,7 @@ class TraceRecorder:
             "truth/grip_actuator_n": truth.grip_actuator_force_n,
             "truth/lift_actuator_n": truth.lift_actuator_force_n,
         }
+        row |= extra or {}
         for name, value in row.items():
             self._arrays[name][self._row] = value
         self._row += 1

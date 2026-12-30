@@ -19,6 +19,7 @@ from tactile_intelligence.interfaces import Finger, FloatArray
 from tactile_intelligence.simulation.objects import mass_properties, principal_inertia
 
 Quaternion = tuple[float, float, float, float]
+Colour = tuple[float, float, float, float]
 
 OBJECT = "object"
 SUPPORT = "support"
@@ -113,12 +114,19 @@ def _add_scene(spec: mujoco.MjSpec) -> None:
         xyaxes=[0.915, 0.403, 0, -0.10, 0.226, 0.969],
         fovy=36,
     )
-    world.add_geom(
-        name=SUPPORT,
+    add_support(world, SUPPORT, (0.15, 0.15, 0.02), (0.0, 0.0, -0.02), _SUPPORT)
+
+
+def add_support(
+    body: mujoco.MjsBody, name: str, half_size: Vector3, position: Vector3, rgba: Colour
+) -> mujoco.MjsGeom:
+    """Add a rigid surface that objects can stand on."""
+    return body.add_geom(
+        name=name,
         type=mujoco.mjtGeom.mjGEOM_BOX,
-        size=[0.15, 0.15, 0.02],
-        pos=[0, 0, -0.02],
-        rgba=_SUPPORT,
+        size=half_size,
+        pos=position,
+        rgba=rgba,
         contype=0,
         conaffinity=1,
         # The support outranks the object: pad compliance must not apply to it.
@@ -286,6 +294,8 @@ def add_finger(
         range=[0, travel],
         damping=[grip.finger_damping_n_s_m, 0, 0],
         frictionloss=grip.friction_loss_n,
+        # Explicit, because the Panda's default class would add its joint armature.
+        armature=0.0,
     )
 
     # Pad axes: x inward (towards the object), z up.

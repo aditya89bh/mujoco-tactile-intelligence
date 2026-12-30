@@ -21,6 +21,9 @@ ObjectShape = Literal["cuboid", "cylinder", "sphere", "compound"]
 PartShape = Literal["cuboid", "cylinder", "sphere"]
 DisturbanceShape = Literal["step", "half_sine"]
 ControllerKind = Literal["c0_fixed", "c1_force"]
+MotionStage = Literal["lift", "hold", "transport", "rotate", "place"]
+SpeedProfile = Literal["minimum_jerk", "trapezoidal"]
+IntegratorScheme = Literal["euler_explicit", "euler", "implicitfast"]
 FrictionCone = Literal["elliptic", "pyramidal"]
 
 Vector3 = tuple[float, float, float]
@@ -329,6 +332,110 @@ class ExperimentConfig:
         return hashlib.sha256(canonical.encode()).hexdigest()
 
 
+@dataclass(frozen=True)
+class MotionConfig:
+    """One straight-line motion of the gripper while it holds the object.
+
+    ``translation_m`` and ``rotation_rad`` (axis times angle) are in world axes and
+    relative to where the previous motion ended. A hold has neither.
+    """
+
+    stage: MotionStage
+    duration_s: float
+    translation_m: Vector3 = (0.0, 0.0, 0.0)
+    rotation_rad: Vector3 = (0.0, 0.0, 0.0)
+    speed: SpeedProfile = "minimum_jerk"
+
+    def __post_init__(self) -> None:
+        _require_positive(self, "duration_s")
+        moves = any((*self.translation_m, *self.rotation_rad))
+        _require(moves != (self.stage == "hold"), "only a hold, and every hold, stands still")
+
+
+@dataclass(frozen=True)
+class RigConfig:
+    """Push by the disturbance rig, timed from the start of the first hold.
+
+    The rod first has to cross the gap to the object, which takes about 0.3 s.
+    """
+
+    force_n: float
+    start_s: float = 0.2
+    duration_s: float = 0.8
+
+    def __post_init__(self) -> None:
+        _require_positive(self, "force_n", "duration_s")
+        _require_non_negative(self, "start_s")
+        _require(self.force_n <= 40, "the rig delivers at most 40 N")
+
+
+@dataclass(frozen=True)
+class TaskConfig:
+    """What the arm does with the object.
+
+    ``pick_xy_m`` and ``pick_yaw_rad`` place the object on the presentation tray; the
+    gripper takes the same yaw. ``grasp_offset_m`` moves the pads away from the object's
+    origin along the gripper's y and z axes. With ``start_at_grasp`` the arm begins with
+    open fingers around the object, which leaves out the approach. ``release`` ends the
+    task by opening the gripper and returning home.
+    """
+
+    pick_xy_m: tuple[float, float] = (0.5, -0.22)
+    pick_yaw_rad: float = 0.0
+    grasp_offset_m: tuple[float, float] = (0.0, 0.0)
+    motions: tuple[MotionConfig, ...] = (MotionConfig("lift", 0.6, (0.0, 0.0, 0.10)),)
+    grasp_s: float = 0.7
+    approach_height_m: float = 0.12
+    approach_s: float = 0.8
+    start_at_grasp: bool = False
+    release: bool = True
+    max_attempts: int = 2
+    rig: RigConfig | None = None
+
+    def __post_init__(self) -> None:
+        _require_positive(self, "grasp_s", "approach_height_m", "approach_s", "max_attempts")
+        _require(
+            bool(self.motions) and self.motions[0].stage == "lift", "a task begins with a lift"
+        )
+        _require(
+            self.rig is None or any(m.stage == "hold" for m in self.motions),
+            "the rig pushes during a hold",
+        )
+
+
+@dataclass(frozen=True)
+class ManipulationConfig:
+    """Everything that determines one episode in the Panda cell.
+
+    ``episode.sequence`` belongs to the bench and is not used here.
+    """
+
+    episode: ExperimentConfig = field(
+        default_factory=lambda: ExperimentConfig(gripper=GripperConfig(max_opening_m=0.08))
+    )
+    task: TaskConfig = field(default_factory=TaskConfig)
+    integrator: IntegratorScheme = "euler_explicit"
+    # See simulation/contact_bias.py. Off only to measure the artefact it removes.
+    correct_contact_bias: bool = True
+
+    def __post_init__(self) -> None:
+        _require(
+            self.episode.gripper.max_opening_m <= 0.08 + 1e-12, "the Franka hand opens to 80 mm"
+        )
+
+    @property
+    def digest(self) -> str:
+        """SHA-256 of everything that affects the result."""
+        content = {
+            "episode": self.episode.digest,
+            "task": dataclasses.asdict(self.task),
+            "integrator": self.integrator,
+            "correct_contact_bias": self.correct_contact_bias,
+        }
+        canonical = json.dumps(content, sort_keys=True, separators=(",", ":"))
+        return hashlib.sha256(canonical.encode()).hexdigest()
+
+
 def _convert(annotation: Any, value: Any, path: str) -> Any:
     if dataclasses.is_dataclass(annotation):
         if not isinstance(value, dict):
@@ -378,3 +485,9 @@ def load_config(path: Path) -> ExperimentConfig:
     """Load a TOML experiment configuration."""
     with path.open("rb") as stream:
         return config_from_dict(tomllib.load(stream))
+
+
+def load_manipulation(path: Path) -> ManipulationConfig:
+    """Load a TOML configuration for the Panda cell."""
+    with path.open("rb") as stream:
+        return _build(ManipulationConfig, tomllib.load(stream), "config")

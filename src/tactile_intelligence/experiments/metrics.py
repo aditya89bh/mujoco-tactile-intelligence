@@ -49,9 +49,28 @@ class EpisodeMetrics:
 
 
 def evaluate(trace: Trace, config: ExperimentConfig) -> EpisodeMetrics:
-    dt = config.solver.timestep_s
+    """Metrics of a bench episode."""
     phase = trace["phase"]
-    carry = np.flatnonzero((phase == Phase.LIFT) | (phase == Phase.HOLD))
+    hold = np.flatnonzero(phase == Phase.HOLD)
+    return evaluate_windows(
+        trace,
+        config,
+        grasp=phase == Phase.GRASP,
+        carry=np.flatnonzero((phase == Phase.LIFT) | (phase == Phase.HOLD)),
+        settled=hold[hold.size // 2 :],
+    )
+
+
+def evaluate_windows(
+    trace: Trace,
+    config: ExperimentConfig,
+    *,
+    grasp: NDArray[np.bool_],
+    carry: NDArray[np.intp],
+    settled: NDArray[np.intp],
+) -> EpisodeMetrics:
+    """Metrics for any sequence, given its grasp mask, carry steps and settled hold steps."""
+    dt = config.solver.timestep_s
     reference = int(carry[0])
     normals = trace["truth/pad_normal_n"]
     force = normals.mean(axis=1)
@@ -73,14 +92,12 @@ def evaluate(trace: Trace, config: ExperimentConfig) -> EpisodeMetrics:
     elif slipped.size:
         outcome = Outcome.SLIPPED
 
-    hold = np.flatnonzero(phase == Phase.HOLD)
-    settled = hold[hold.size // 2 :]
     error = None
-    if drop is None:
+    if drop is None and settled.size:
         deviation = force[settled] - config.controller.target_force_n
         error = float(np.sqrt(np.mean(deviation**2)))
     time = trace["time_s"]
-    gripping = np.flatnonzero((phase == Phase.GRASP) | np.isin(np.arange(phase.size), window))
+    gripping = np.flatnonzero(grasp | np.isin(np.arange(grasp.size), window))
     return EpisodeMetrics(
         outcome=outcome,
         slip_time_s=float(time[window[slipped[0]]]) if slipped.size else None,

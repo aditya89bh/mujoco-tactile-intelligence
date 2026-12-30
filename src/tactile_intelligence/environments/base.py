@@ -14,15 +14,26 @@ from tactile_intelligence.simulation.contacts import ContactSample
 
 
 @dataclass(frozen=True)
+class ArmReference:
+    """Joint-space reference for one physics step."""
+
+    position: FloatArray
+    velocity: FloatArray
+    acceleration: FloatArray
+
+
+@dataclass(frozen=True)
 class EnvironmentCommand:
     """Actuator-level command, held until the next one.
 
-    ``lift_m`` is the gripper's height above its grasp pose. An arm-based
-    environment tracks it with the arm.
+    The bench uses ``lift_m``, the gripper's height above its grasp pose. An arm-based
+    environment uses ``arm`` instead and may offer a disturbance rig.
     """
 
     grip_effort_n: float
-    lift_m: float
+    lift_m: float = float("nan")
+    arm: ArmReference | None = None
+    rig_force_n: float = 0.0
 
 
 @dataclass(frozen=True)
