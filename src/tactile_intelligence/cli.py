@@ -9,8 +9,9 @@ import json
 from collections.abc import Sequence
 from pathlib import Path
 
-from tactile_intelligence.config import load_config
+from tactile_intelligence.config import load_config, load_manipulation
 from tactile_intelligence.experiments.episode import run_episode
+from tactile_intelligence.experiments.manipulation import run_manipulation
 from tactile_intelligence.experiments.provenance import save_run
 
 STUDIES = {
@@ -40,6 +41,15 @@ def _parser() -> argparse.ArgumentParser:
     render.add_argument("--time", type=float, default=1.8, help="simulated time in seconds")
     render.add_argument("--output", type=Path, default=Path("bench.png"))
 
+    lab = commands.add_parser("lab", help="run one task in the Panda laboratory")
+    lab.add_argument("config", type=Path)
+    lab.add_argument("--video", type=Path, help="save an annotated mp4 (needs ffmpeg)")
+    lab.add_argument("--still", type=Path, help="save a png")
+    lab.add_argument("--camera", default=None, help="named camera, such as overview or top")
+    lab.add_argument("--time", type=float, default=0.0, help="simulated time of the still")
+    lab.add_argument("--forces", action="store_true", help="draw contact forces in the still")
+    lab.add_argument("--view", action="store_true", help="play it in the interactive viewer")
+
     study = commands.add_parser("study", help="run a study and overwrite its results")
     study.add_argument("name", choices=tuple(STUDIES))
     study.add_argument("--output", type=Path, default=None)
@@ -49,6 +59,34 @@ def _parser() -> argparse.ArgumentParser:
     figures.add_argument("--results", type=Path, default=Path("results/phase_01"))
     figures.add_argument("--output", type=Path, default=Path("docs/figures"))
     return parser
+
+
+def _laboratory(options: argparse.Namespace) -> None:
+    from tactile_intelligence import laboratory_media, visualisation
+
+    config = load_manipulation(options.config)
+    if options.still:
+        laboratory_media.render_still(
+            config,
+            options.still,
+            options.camera or "overview",
+            options.time,
+            forces=options.forces,
+        )
+        return
+    if options.video:
+        result = laboratory_media.render_video(config, options.video, options.camera or "task")
+    elif options.view:
+        shown = visualisation.view_task(config)
+        if shown is None:
+            print("stopped early")
+            return
+        result = shown
+    else:
+        result = run_manipulation(config)
+    print(f"status: {result.status} {result.detail}".rstrip())
+    if result.metrics is not None:
+        print(json.dumps(dataclasses.asdict(result.metrics), indent=2))
 
 
 def main(arguments: Sequence[str] | None = None) -> int:
@@ -66,6 +104,8 @@ def main(arguments: Sequence[str] | None = None) -> int:
         from tactile_intelligence.visualisation import render_episode
 
         render_episode(load_config(options.config), options.output, options.time)
+    elif options.command == "lab":
+        _laboratory(options)
     elif options.command == "study":
         phase, module = STUDIES[options.name]
         study = importlib.import_module(f"tactile_intelligence.studies.{module}")

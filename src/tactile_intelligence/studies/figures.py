@@ -30,7 +30,7 @@ def _read(path: Path) -> Rows:
         return list(csv.DictReader(stream))
 
 
-def _style(axes: Axes, title: str, x: str, y: str) -> None:
+def style(axes: Axes, title: str, x: str, y: str) -> None:
     axes.set_title(title, loc="left", fontsize=10, color=INK)
     axes.set_xlabel(x, color=MUTED, fontsize=9)
     axes.set_ylabel(y, color=MUTED, fontsize=9)
@@ -77,7 +77,7 @@ def friction_limit(rows: Rows, path: Path) -> None:
     axes.set_xticks([1, 2, 5, 10, 15], labels=["1", "2", "5", "10", "15"])
     axes.minorticks_off()
     axes.set_ylim(0.9, 1.05)
-    _style(
+    style(
         axes,
         "Measured minimum grip force follows the Coulomb model",
         "analytical requirement at peak lift acceleration (N per finger)",
@@ -102,7 +102,7 @@ def sliding_ripple(rows: Rows, path: Path) -> None:
         axes.set_xscale("log")
         axes.set_xticks([5, 10, 20, 50, 100], labels=["5", "10", "20", "50", "100"])
         axes.minorticks_off()
-        _style(axes, shape, "sliding speed (mm/s)", "normal-force ripple (% of command)")
+        style(axes, shape, "sliding speed (mm/s)", "normal-force ripple (% of command)")
         axes.label_outer()
     _legend(panels[0], loc="upper left")
     _save(figure, path)
@@ -132,13 +132,13 @@ def baseline(rows: Rows, path: Path) -> None:
     success.set_ylim(0, 105)
     for axes in (success, error):
         axes.set_xticks(target)
-    _style(
+    style(
         success,
         f"Objects held (n = {pairs} pairs, 95 % CI)",
         "target force (N per finger)",
         "held (%)",
     )
-    _style(error, "Hold-force error (RMS)", "target force (N per finger)", "error (N)")
+    style(error, "Hold-force error (RMS)", "target force (N per finger)", "error (N)")
     _legend(success, loc="lower right")
     _legend(error, loc="upper left")
     _save(figure, path)
@@ -171,7 +171,7 @@ def grasp_response(path: Path) -> None:
         axes.axvline(start, color=AXIS, linewidth=0.8)
         axes.text(start + 0.02, 13.9, name, color=MUTED, fontsize=8, va="top")
         start += duration
-    _style(axes, "Grip force with a drive gain of 1.15", "time (s)", "normal force per finger (N)")
+    style(axes, "Grip force with a drive gain of 1.15", "time (s)", "normal force per finger (N)")
     _legend(axes, loc="lower center")
     _save(figure, path)
 

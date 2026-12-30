@@ -1,4 +1,4 @@
-"""Interactive viewing and still images of the bench."""
+"""Interactive viewing, and still images of the bench."""
 
 from __future__ import annotations
 
@@ -6,28 +6,43 @@ import contextlib
 import struct
 import time
 import zlib
+from collections.abc import Callable
 from pathlib import Path
 
 import mujoco
 import numpy as np
 
-from tactile_intelligence.config import ExperimentConfig
+from tactile_intelligence.config import ExperimentConfig, ManipulationConfig
 from tactile_intelligence.environments.bench import GripperBench
+from tactile_intelligence.environments.panda_cell import PandaCell
 from tactile_intelligence.experiments.episode import (
     EpisodeInterruptedError,
     EpisodeResult,
     run_episode,
 )
+from tactile_intelligence.experiments.manipulation import ManipulationResult, run_manipulation
 
 
 def view_episode(config: ExperimentConfig, speed: float = 1.0) -> EpisodeResult | None:
-    """Play one episode in the MuJoCo viewer; None if the window was closed early."""
+    """Play one bench episode in the MuJoCo viewer; None if the window was closed early."""
+    bench = GripperBench(config)
+    return _play(bench, speed, lambda on_step: run_episode(config, bench, on_step))
+
+
+def view_task(config: ManipulationConfig, speed: float = 1.0) -> ManipulationResult | None:
+    """Play one task in the laboratory; None if the window was closed early."""
+    cell = PandaCell(config, visuals=True)
+    return _play(cell, speed, lambda on_step: run_manipulation(config, cell, on_step))
+
+
+def _play[R](
+    scene: GripperBench | PandaCell, speed: float, run: Callable[[Callable[[], bool]], R]
+) -> R | None:
     from mujoco import viewer
 
-    bench = GripperBench(config)
-    with viewer.launch_passive(bench.model, bench.data) as window:
+    with viewer.launch_passive(scene.model, scene.data) as window:
         show_contacts(window.opt)
-        frame_every = max(1, round(1 / 60 / bench.timestep_s * speed))
+        frame_every = max(1, round(1 / 60 / scene.timestep_s * speed))
         start, step = time.perf_counter(), 0
 
         def on_step() -> bool:
@@ -35,11 +50,11 @@ def view_episode(config: ExperimentConfig, speed: float = 1.0) -> EpisodeResult 
             step += 1
             if step % frame_every == 0:
                 window.sync()
-                time.sleep(max(0.0, bench.time_s / speed - (time.perf_counter() - start)))
+                time.sleep(max(0.0, scene.time_s / speed - (time.perf_counter() - start)))
             return bool(window.is_running())
 
         try:
-            return run_episode(config, bench, on_step)
+            return run(on_step)
         except EpisodeInterruptedError:
             return None
 
