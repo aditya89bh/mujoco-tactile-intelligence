@@ -19,7 +19,7 @@ from typing import Any, Literal
 
 ObjectShape = Literal["cuboid", "cylinder", "sphere", "compound"]
 PartShape = Literal["cuboid", "cylinder", "sphere"]
-DisturbanceShape = Literal["step", "half_sine"]
+DisturbanceShape = Literal["step", "half_sine", "ramp"]
 ControllerKind = Literal["c0_fixed", "c1_force"]
 MotionStage = Literal["lift", "hold", "transport", "rotate", "place"]
 SpeedProfile = Literal["minimum_jerk", "trapezoidal"]
@@ -91,6 +91,101 @@ class ContactConfig:
             0 < self.impedance_min <= self.impedance_max < 1,
             "impedances must satisfy 0 < impedance_min <= impedance_max < 1",
         )
+
+
+@dataclass(frozen=True)
+class FingertipConfig:
+    """Compliant fingertip: a square array of taxels, each on three springs.
+
+    Stiffness and inertia are given per area or per fingertip, so that changing
+    ``taxels`` samples the same skin more finely. The taxels' tips lie on a sphere of
+    ``curvature_radius_m``. ``added_*_inertia_kg`` resists only motion relative to the
+    pad: it has no weight and exists for numerical stability.
+    ``coupling`` joins neighbouring taxels with springs of this share of their own
+    stiffness; zero leaves them independent. The values are assumptions, see
+    docs/taxel_array_design.md.
+    """
+
+    taxels: int = 8
+    curvature_radius_m: float = 0.04
+    normal_stiffness_n_m3: float = 1.6e8
+    shear_stiffness_n_m3: float = 1.6e8
+    skin_mass_kg: float = 0.002
+    added_normal_inertia_kg: float = 0.32
+    added_shear_inertia_kg: float = 0.32
+    damping_ratio: float = 0.7
+    coupling: float = 0.0
+    tip_radius_m: float = 0.0012
+    # Part of the skin's normal compliance that lies in the contact. The springs supply the
+    # rest, so that both in series have ``normal_stiffness_n_m3``.
+    contact_share: float = 0.7
+    contact_time_constant_s: float = 0.003
+    # Regularisation of friction. Long: a sliding contact then hardly pushes the pads apart.
+    friction_time_constant_s: float = 0.06
+
+    def __post_init__(self) -> None:
+        _require_positive(
+            self,
+            "taxels",
+            "curvature_radius_m",
+            "normal_stiffness_n_m3",
+            "shear_stiffness_n_m3",
+            "skin_mass_kg",
+            "damping_ratio",
+            "tip_radius_m",
+            "contact_time_constant_s",
+            "contact_share",
+            "friction_time_constant_s",
+        )
+        _require_non_negative(
+            self, "added_normal_inertia_kg", "added_shear_inertia_kg", "coupling"
+        )
+        _require(self.taxels >= 2, "a fingertip needs at least 2 x 2 taxels")
+        _require(self.contact_share < 1, "contact_share must lie within (0, 1)")
+
+
+@dataclass(frozen=True)
+class SensorErrorConfig:
+    """Imperfections of a tactile sensor. The defaults are ideal.
+
+    Forces are per element and axis. Standard deviations describe how elements differ;
+    see docs/sensor_noise_model.md.
+    """
+
+    seed: int = 0
+    period_s: float = 0.0  # 0 samples every physics step
+    delay_s: float = 0.0
+    gain_error: float = 0.0  # standard deviation of the relative gain
+    crosstalk: float = 0.0  # share of the normal force that appears in each shear axis
+    hysteresis_n: float = 0.0  # half width of the loop at large amplitude
+    bias_n: float = 0.0  # standard deviation
+    drift_n_s: float = 0.0  # standard deviation of the rate
+    noise_n: float = 0.0  # standard deviation per sample
+    saturation_normal_n: float = 1e6
+    saturation_shear_n: float = 1e6
+    resolution_n: float = 0.0
+    dropout: float = 0.0  # probability per element and sample
+
+    def __post_init__(self) -> None:
+        _require_non_negative(
+            self, "seed", "period_s", "delay_s", "gain_error", "crosstalk", "hysteresis_n"
+        )
+        _require_non_negative(self, "bias_n", "drift_n_s", "noise_n", "resolution_n", "dropout")
+        _require_positive(self, "saturation_normal_n", "saturation_shear_n")
+        _require(self.dropout < 1, "dropout must be below 1")
+
+
+@dataclass(frozen=True)
+class TactileConfig:
+    """What the controller's tactile frames come from."""
+
+    source: Literal["load_cell", "brush_model", "taxel_array"] = "taxel_array"
+    errors: SensorErrorConfig = field(default_factory=SensorErrorConfig)
+    # Brush model only: a guess, because no sensor here measures friction.
+    assumed_friction: float = 0.5
+
+    def __post_init__(self) -> None:
+        _require_positive(self, "assumed_friction")
 
 
 @dataclass(frozen=True)
@@ -286,9 +381,27 @@ class ExperimentConfig:
     sequence: SequenceConfig = field(default_factory=SequenceConfig)
     controller: ControllerConfig = field(default_factory=ControllerConfig)
     disturbances: tuple[DisturbanceConfig, ...] = ()
+    # None keeps the validated rigid pads.
+    fingertip: FingertipConfig | None = None
+    # None gives ideal taxel readings with a compliant fingertip and none without.
+    tactile: TactileConfig | None = None
 
     def __post_init__(self) -> None:
         dt = self.solver.timestep_s
+        _require(
+            self.tactile is None
+            or self.tactile.source != "taxel_array"
+            or self.fingertip is not None,
+            "a taxel array needs a compliant fingertip",
+        )
+        _require(
+            self.fingertip is None or self.fingertip.contact_time_constant_s >= 2 * dt - 1e-12,
+            "fingertip contact_time_constant_s must be at least twice the timestep",
+        )
+        _require(
+            self.fingertip is None or self.solver.cone == "elliptic",
+            "a compliant fingertip needs the elliptic cone",
+        )
         _require(
             self.contact.time_constant_s >= 2 * dt - 1e-12,
             "contact time_constant_s must be at least twice the timestep",
@@ -328,6 +441,9 @@ class ExperimentConfig:
             del content["object"]["parts"]
         if self.object.centre_of_mass_shift_m == (0.0, 0.0, 0.0):
             del content["object"]["centre_of_mass_shift_m"]
+        for unused in ("fingertip", "tactile"):
+            if content[unused] is None:
+                del content[unused]
         canonical = json.dumps(content, sort_keys=True, separators=(",", ":"))
         return hashlib.sha256(canonical.encode()).hexdigest()
 

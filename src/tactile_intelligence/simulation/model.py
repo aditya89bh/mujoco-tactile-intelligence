@@ -14,9 +14,15 @@ from __future__ import annotations
 
 import mujoco
 
-from tactile_intelligence.config import ExperimentConfig, PartShape, Vector3
+from tactile_intelligence.config import ExperimentConfig, FingertipConfig, PartShape, Vector3
 from tactile_intelligence.interfaces import Finger, FloatArray
 from tactile_intelligence.simulation.objects import mass_properties, principal_inertia
+from tactile_intelligence.simulation.taxels import (
+    add_contacts,
+    add_coupling,
+    add_taxels,
+    set_fingertip_options,
+)
 
 Quaternion = tuple[float, float, float, float]
 Colour = tuple[float, float, float, float]
@@ -233,6 +239,21 @@ def _add_gripper(spec: mujoco.MjSpec, config: ExperimentConfig) -> None:
     lift.biasprm[:3] = [0, -stiffness, -damping]
 
 
+def _connect_fingertips(
+    spec: mujoco.MjSpec, config: ExperimentConfig, fingertip: FingertipConfig
+) -> None:
+    set_fingertip_options(spec)
+    half = config.gripper.pad_half_size_m[1:]
+    geoms = [object_geom_name(i) for i in range(max(1, len(config.object.parts)))]
+    for finger in Finger:
+        name = pad_name(finger)
+        if fingertip.coupling > 0:
+            add_coupling(spec, name, fingertip, half)
+        add_contacts(
+            spec, name, fingertip, half, geoms, config.object.friction, config.object.mass_kg
+        )
+
+
 def add_grip_drive(spec: mujoco.MjSpec, config: ExperimentConfig) -> None:
     """Couple the fingers, drive them with one effort and add the load cells."""
     grip = config.gripper
@@ -247,6 +268,9 @@ def add_grip_drive(spec: mujoco.MjSpec, config: ExperimentConfig) -> None:
             objtype=mujoco.mjtObj.mjOBJ_SITE,
             objname=load_cell_name(finger),
         )
+
+    if config.fingertip is not None:
+        _connect_fingertips(spec, config, config.fingertip)
 
     timestep = config.solver.timestep_s
     spec.add_equality(
@@ -302,7 +326,7 @@ def add_finger(
     quaternion = [1, 0, 0, 0] if inward == 1 else [0, 0, 0, 1]
     pad = body.add_body(name=pad_name(finger), quat=quaternion)
     _set_inertial(pad, grip.pad_mass_kg, (1e-6, 1e-6, 1e-6), (-half_x, 0.0, 0.0))
-    pad.add_geom(
+    pad_geom = pad.add_geom(
         name=pad_name(finger),
         type=mujoco.mjtGeom.mjGEOM_BOX,
         size=[half_x, half_y, half_z],
@@ -311,6 +335,13 @@ def add_finger(
         contype=0,
         conaffinity=1,
     )
+    if config.fingertip is not None:
+        # The rigid pad becomes the backing plate behind the taxels.
+        backing = 0.5 * half_x
+        pad_geom.size = [backing, half_y, half_z]
+        pad_geom.pos = [backing - 2 * half_x, 0, 0]
+        pad_geom.conaffinity = 0
+        add_taxels(pad, pad_name(finger), config.fingertip, (half_y, half_z))
     pad.add_site(name=load_cell_name(finger), pos=[-2 * half_x, 0, 0], size=[0.002, 0, 0])
     return body
 

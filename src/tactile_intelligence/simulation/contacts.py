@@ -51,9 +51,14 @@ class ContactSample:
 
 
 def object_contacts(
-    model: mujoco.MjModel, data: mujoco.MjData, object_geoms: Collection[int]
+    model: mujoco.MjModel,
+    data: mujoco.MjData,
+    object_geoms: Collection[int],
+    ignored_geoms: Collection[int] = (),
 ) -> list[ContactSample]:
     """Return every active contact on the object, which may have several geoms.
+
+    Contacts with ``ignored_geoms`` are left out.
 
     Values belong to the last force computation. After ``mj_step`` that is the
     state before integration, one timestep behind ``data.time``.
@@ -64,6 +69,8 @@ def object_contacts(
     pairs = data.contact.geom[: data.ncon].tolist()
     for index, (first, second) in enumerate(pairs):
         if first not in object_geoms and second not in object_geoms:
+            continue
+        if first in ignored_geoms or second in ignored_geoms:
             continue
         contact = data.contact[index]
         if contact.efc_address < 0:

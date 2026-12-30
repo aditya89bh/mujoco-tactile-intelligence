@@ -9,11 +9,12 @@ from __future__ import annotations
 import mujoco
 import numpy as np
 
-from tactile_intelligence.config import ExperimentConfig
+from tactile_intelligence.config import ExperimentConfig, TactileConfig
 from tactile_intelligence.environments.base import GroundTruth
-from tactile_intelligence.interfaces import Finger, FloatArray, Observation
+from tactile_intelligence.interfaces import Finger, FloatArray, Observation, TactileFrame
 from tactile_intelligence.sensors.load_cell import FingertipLoadCell
-from tactile_intelligence.simulation.contacts import object_contacts
+from tactile_intelligence.sensors.tactile import TactileFingertip
+from tactile_intelligence.simulation.contacts import ContactSample, object_contacts
 from tactile_intelligence.simulation.model import (
     CARRIAGE,
     GRIP_ACTUATOR,
@@ -21,6 +22,11 @@ from tactile_intelligence.simulation.model import (
     finger_name,
     object_geom_name,
     pad_name,
+)
+from tactile_intelligence.simulation.taxels import (
+    PatchTruth,
+    TaxelTruth,
+    taxel_name,
 )
 
 
@@ -37,19 +43,55 @@ class GraspProbe:
         )
         self.pads = tuple(int(model.geom(pad_name(f)).id) for f in Finger)
         self.grip_actuator = int(model.actuator(GRIP_ACTUATOR).id)
+        fingertip = config.fingertip
+        self._taxel_geoms: frozenset[int] = frozenset()
+        self._patches: tuple[TaxelTruth, TaxelTruth] | None = None
+        if fingertip is not None:
+            left, right = (pad_name(f) for f in Finger)
+            self._taxel_geoms = frozenset(
+                int(model.geom(taxel_name(pad, i)).id)
+                for pad in (left, right)
+                for i in range(fingertip.taxels**2)
+            )
+            self._patches = (
+                TaxelTruth(model, left, fingertip.taxels, self.object_geoms),
+                TaxelTruth(model, right, fingertip.taxels, self.object_geoms),
+            )
+        # Every geom that belongs to a pad's contact surface.
+        self.pad_geoms = frozenset(self.pads) | self._taxel_geoms
         self._gripper = int(model.body(CARRIAGE).id)
         self._finger_qpos = [int(model.joint(finger_name(f)).qposadr[0]) for f in Finger]
         self._finger_dofs = [int(model.joint(finger_name(f)).dofadr[0]) for f in Finger]
         self._object_dof = int(model.body(OBJECT).dofadr[0])
         self._cells = tuple(FingertipLoadCell(model, f) for f in Finger)
+        tactile = config.tactile
+        if tactile is None and fingertip is not None:
+            tactile = TactileConfig()
+        self._tactile: tuple[TactileFingertip, ...] = ()
+        if tactile is not None:
+            self._tactile = tuple(
+                TactileFingertip(model, config, tactile, f, cell)
+                for f, cell in zip(Finger, self._cells, strict=True)
+            )
 
     def reset(self) -> None:
         for cell in self._cells:
             cell.reset()
+        for patch in self._patches or ():
+            patch.reset()
+        for fingertip in self._tactile:
+            fingertip.reset()
+
+    def advance(self, data: mujoco.MjData) -> None:
+        """Let the tactile sensors see a physics step. Call after every one."""
+        for fingertip in self._tactile:
+            fingertip.advance(data)
 
     def tare(self, data: mujoco.MjData) -> None:
         for cell in self._cells:
             cell.tare(data)
+        for fingertip in self._tactile:
+            fingertip.tare()
 
     def observe(self, data: mujoco.MjData) -> Observation:
         left, right = (cell.read(data) for cell in self._cells)
@@ -59,7 +101,14 @@ class GraspProbe:
             closing_speed_m_s=float(data.qvel[self._finger_dofs].sum()),
             left=left,
             right=right,
+            tactile=self._frames(data),
         )
+
+    def _frames(self, data: mujoco.MjData) -> tuple[TactileFrame, TactileFrame] | None:
+        if not self._tactile:
+            return None
+        left, right = (fingertip.read(data) for fingertip in self._tactile)
+        return left, right
 
     def ground_truth(
         self, data: mujoco.MjData, gripper_acceleration: FloatArray, lift_force_n: float
@@ -70,8 +119,14 @@ class GraspProbe:
         so they are mutually consistent; after a step they are one timestep older
         than ``time_s``.
         """
-        contacts = object_contacts(self._model, data, self.object_geoms)
+        contacts = object_contacts(self._model, data, self.object_geoms, self._taxel_geoms)
         left, right = (tuple(c for c in contacts if c.other_geom == pad) for pad in self.pads)
+        patches = None
+        if self._patches is not None:
+            patches = (self._patches[0].read(data), self._patches[1].read(data))
+            left, right = (
+                _resultant(patch, pad) for patch, pad in zip(patches, self.pads, strict=True)
+            )
         position = np.array(data.xpos[self.object_body])
         gripper = np.array(data.xmat[self._gripper]).reshape(3, 3)
         velocity = np.zeros(6)
@@ -94,4 +149,30 @@ class GraspProbe:
             grip_actuator_force_n=float(data.actuator_force[self.grip_actuator]),
             lift_actuator_force_n=lift_force_n,
             external_wrench=np.array(data.xfrc_applied[self.object_body]),
+            patches=patches,
         )
+
+
+def _resultant(patch: PatchTruth, pad_geom: int) -> tuple[ContactSample, ...]:
+    """All taxel contacts of one fingertip as a single contact along the pad's axis."""
+    normal = float(patch.normal_n.sum())
+    if normal <= 0:
+        return ()
+    limit = float(patch.friction_limit_n.sum())
+    weights = patch.friction_limit_n / limit
+    rotation = patch.pad_rotation
+    return (
+        ContactSample(
+            other_geom=pad_geom,
+            position_m=patch.centre_m,
+            frame=rotation.T,
+            normal_force_n=normal,
+            tangential_force_n=rotation[:, 1:] @ patch.shear_n.sum(axis=0),
+            # The distribution of the shear carries torsion; see ``GroundTruth.patches``.
+            torsional_moment_n_m=0.0,
+            sliding_velocity_m_s=rotation[:, 1:] @ (weights @ patch.slip_velocity_m_s),
+            normal_velocity_m_s=float(weights @ patch.normal_velocity_m_s),
+            penetration_m=patch.penetration_m,
+            friction=limit / normal,
+        ),
+    )

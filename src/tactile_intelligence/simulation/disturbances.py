@@ -21,5 +21,7 @@ def external_wrench(disturbances: Sequence[DisturbanceConfig], hold_time_s: floa
         scale = 1.0
         if disturbance.shape == "half_sine":
             scale = math.sin(math.pi * elapsed / disturbance.duration_s)
+        elif disturbance.shape == "ramp":
+            scale = elapsed / disturbance.duration_s
         total += scale * np.array([*disturbance.force_n, *disturbance.torque_n_m])
     return total

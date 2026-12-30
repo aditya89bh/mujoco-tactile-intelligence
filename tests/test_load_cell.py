@@ -52,4 +52,5 @@ def test_observation_exposes_only_measurable_signals() -> None:
         "closing_speed_m_s",
         "left",
         "right",
+        "tactile",
     }

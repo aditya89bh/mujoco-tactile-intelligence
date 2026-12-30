@@ -50,6 +50,38 @@ class FingertipForce:
     shear_n: tuple[float, float]
 
 
+class TactileSource(StrEnum):
+    """Where a tactile frame comes from, which decides what it may be used for."""
+
+    LOAD_CELL = "load_cell"  # one element: the whole pad
+    BRUSH_MODEL = "brush_model"  # computed from a load cell, not measured per element
+    TAXEL_ARRAY = "taxel_array"  # deflection of physically simulated taxels
+
+
+@dataclass(frozen=True)
+class TactileFrame:
+    """One reading of a fingertip's force distribution, in pad axes.
+
+    Signs follow ``FingertipForce``: the force the pad applies to the object.
+    ``positions_m`` are the elements' rest positions along (pad y, pad z).
+    ``time_s`` is when the forces were sampled, not when the frame arrived.
+    """
+
+    time_s: float
+    source: TactileSource
+    positions_m: FloatArray  # (n, 2)
+    element_area_m2: float
+    normal_n: FloatArray  # (n,)
+    shear_n: FloatArray  # (n, 2)
+    valid: NDArray[np.bool_]  # (n,)
+
+    @property
+    def total(self) -> FingertipForce:
+        """Sum over the valid elements."""
+        y, z = self.shear_n[self.valid].sum(axis=0).tolist()
+        return FingertipForce(float(self.normal_n[self.valid].sum()), (y, z))
+
+
 @dataclass(frozen=True)
 class Observation:
     """Signals a physical gripper could provide. No simulator ground truth."""
@@ -59,6 +91,8 @@ class Observation:
     closing_speed_m_s: float
     left: FingertipForce
     right: FingertipForce
+    # (left, right), if the gripper has tactile fingertips.
+    tactile: tuple[TactileFrame, TactileFrame] | None = None
 
     @property
     def mean_normal_n(self) -> float:

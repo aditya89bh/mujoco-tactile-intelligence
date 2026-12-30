@@ -50,7 +50,7 @@ class PandaCell:
         # Lookup tables indexed by geom id.
         self._is_robot = np.isin(model.geom_bodyid, robot)
         self._is_object = np.isin(model.geom_bodyid, [self._object])
-        self._is_pad = np.isin(np.arange(model.ngeom), self._probe.pads)
+        self._is_pad = np.isin(np.arange(model.ngeom), list(self._probe.pad_geoms))
         self._bias = (
             ContactBiasCorrection(model, self._probe.object_geoms)
             if config.correct_contact_bias
@@ -93,6 +93,7 @@ class PandaCell:
         self.data.ctrl[self._probe.grip_actuator] = command.grip_effort_n
         self.data.xfrc_applied[self._object] = external_wrench
         mujoco.mj_step2(self.model, self.data)
+        self._probe.advance(self.data)
 
     def observe(self) -> Observation:
         return self._probe.observe(self.data)

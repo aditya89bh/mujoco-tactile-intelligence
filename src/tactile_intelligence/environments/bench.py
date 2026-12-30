@@ -44,6 +44,7 @@ class GripperBench:
         self.data.ctrl[self._lift] = command.lift_m
         self.data.xfrc_applied[self._probe.object_body] = external_wrench
         mujoco.mj_step(self.model, self.data)
+        self._probe.advance(self.data)
 
     def observe(self) -> Observation:
         return self._probe.observe(self.data)

@@ -11,6 +11,7 @@ from typing import Protocol
 
 from tactile_intelligence.interfaces import FloatArray, Observation
 from tactile_intelligence.simulation.contacts import ContactSample
+from tactile_intelligence.simulation.taxels import PatchTruth
 
 
 @dataclass(frozen=True)
@@ -49,12 +50,14 @@ class GroundTruth:
     object_in_gripper_m: FloatArray
     object_rotation_in_gripper: FloatArray
     gripper_acceleration_m_s2: FloatArray
-    # Contacts by surface; pad order is (left, right).
+    # Contacts by surface; pad order is (left, right). A compliant fingertip appears as
+    # one resultant contact, and ``patches`` holds its taxels.
     pad_contacts: tuple[tuple[ContactSample, ...], tuple[ContactSample, ...]]
     support_contacts: tuple[ContactSample, ...]
     grip_actuator_force_n: float
     lift_actuator_force_n: float
     external_wrench: FloatArray
+    patches: tuple[PatchTruth, PatchTruth] | None = None
 
 
 class GraspEnvironment(Protocol):
