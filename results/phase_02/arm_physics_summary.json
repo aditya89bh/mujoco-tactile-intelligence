@@ -1,0 +1,69 @@
+{
+  "measured_minus_expected_ratio": {
+    "min": -0.0385909972931654,
+    "max": 0.09285321834857951
+  },
+  "bench_grid": {
+    "cases": 27,
+    "min": 0.946875,
+    "max": 0.984375
+  },
+  "limits": {
+    "grid": {
+      "cases": 27,
+      "bracketed": 27,
+      "min": 0.9453125,
+      "max": 0.9921875
+    },
+    "dynamic, 1 m/s^2 gravity": {
+      "cases": 7,
+      "bracketed": 7,
+      "min": 0.8515625,
+      "max": 1.0703125
+    },
+    "dynamic": {
+      "cases": 3,
+      "bracketed": 3,
+      "min": 0.9609375,
+      "max": 0.9921875
+    },
+    "rotational acceleration": {
+      "cases": 2,
+      "bracketed": 2,
+      "min": 0.8984375,
+      "max": 0.9296875
+    },
+    "off-centre grasp": {
+      "cases": 6,
+      "bracketed": 6,
+      "min": 0.9765625,
+      "max": 0.9765625
+    },
+    "asymmetric mass": {
+      "cases": 2,
+      "bracketed": 2,
+      "min": 0.9609375,
+      "max": 0.9765625
+    },
+    "timestep": {
+      "cases": 3,
+      "bracketed": 3,
+      "min": 0.9765625,
+      "max": 0.9765625
+    }
+  },
+  "drift_corrected_max_um": 3.1953164845589095,
+  "drift_uncorrected_max_um": 2023.610086363612,
+  "max_force_residual_n": 1.61642825499762e-14,
+  "versions": {
+    "tactile_intelligence": "0.1.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.6.0",
+    "python": "3.12.3",
+    "platform": "Linux-x86_64"
+  },
+  "git": {
+    "commit": "d27c5efd344ded5397b589e3ede082eb31fef987",
+    "dirty": false
+  }
+}

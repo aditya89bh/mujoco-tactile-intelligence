@@ -1,0 +1,18 @@
+motion,integrator,bias_corrected,timestep_ms,displacement_um,rotation_mrad,max_utilisation,normal_ripple_n
+along closing axis 0.24 m in 0.8 s,euler_explicit,True,1.0,1.62337,0.00208531,0.226395,1.78348e-05
+along closing axis 0.24 m in 0.8 s,euler_explicit,False,1.0,1910.7,0.993161,0.226876,6.82682e-05
+across 0.12 m in 0.6 s,euler_explicit,True,1.0,1.52314,0.00208531,0.226395,5.5963e-06
+across 0.12 m in 0.6 s,euler_explicit,False,1.0,1243.78,0.849139,0.226876,5.59143e-05
+pitch 45 deg in 0.8 s,euler_explicit,True,1.0,1.52314,0.00221542,0.226395,5.30902e-06
+pitch 45 deg in 0.8 s,euler_explicit,False,1.0,1549.19,1.43345,0.236448,0.000155614
+roll 45 deg in 0.8 s,euler_explicit,True,1.0,2.29878,0.00836251,0.226395,0.00414655
+roll 45 deg in 0.8 s,euler_explicit,False,1.0,1066.36,5.17497,0.226876,0.00412918
+turn 50 deg in 0.8 s,euler_explicit,True,1.0,1.52314,0.00208531,0.226395,0.00517583
+turn 50 deg in 0.8 s,euler_explicit,False,1.0,1040.65,0.849139,0.226876,0.00519905
+along closing axis 0.24 m in 0.8 s,euler,True,1.0,4.63199,0.0430877,0.226437,1.7889e-05
+along closing axis 0.24 m in 0.8 s,implicitfast,True,1.0,4.63199,0.0430877,0.226437,1.7889e-05
+along closing axis 0.24 m in 0.8 s,implicitfast,False,1.0,1912.3,0.991206,0.226922,6.87465e-05
+along closing axis 0.24 m in 0.8 s,euler_explicit,True,0.5,0.827626,0.00149784,0.226402,1.78652e-05
+along closing axis 0.24 m in 0.8 s,euler_explicit,True,2.0,3.19532,0.00347494,0.226384,1.77898e-05
+along closing axis 0.24 m in 0.8 s,euler_explicit,False,0.5,2023.61,1.05182,0.226912,7.61822e-05
+along closing axis 0.24 m in 0.8 s,euler_explicit,False,2.0,1685.05,0.875958,0.226805,5.40098e-05

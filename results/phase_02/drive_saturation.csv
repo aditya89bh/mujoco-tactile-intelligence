@@ -1,0 +1,3 @@
+label,target_n,effort_gain,deliverable_n,final_force_n,force_ripple_n,max_effort_n,outcome
+nominal drive,58.0,1.0,60.0,57.9998,7.42323e-06,58.2865,held
+weak drive,58.0,0.8,48.0,48.1484,0.000480738,60.0,held
