@@ -140,7 +140,7 @@ def calibrate(task: tuple[str, SensorErrorConfig]) -> tuple[Row, list[Row]]:
             {
                 "sensor": label,
                 "applied_normal_n": n,
-                "applied_shear_n": s,
+                "applied_shear_n": -s,  # as the pad carries it
                 "read_normal_n": float(row[0]),
                 "read_shear_n": float(row[1]),
             }

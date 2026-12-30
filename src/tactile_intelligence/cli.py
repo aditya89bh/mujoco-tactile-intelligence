@@ -57,6 +57,12 @@ def _parser() -> argparse.ArgumentParser:
     lab.add_argument("--forces", action="store_true", help="draw contact forces in the still")
     lab.add_argument("--view", action="store_true", help="play it in the interactive viewer")
 
+    tactile = commands.add_parser("tactile", help="run a bench episode with tactile fingertips")
+    tactile.add_argument("config", type=Path)
+    tactile.add_argument("--video", type=Path, help="save an mp4 with maps and labels")
+    tactile.add_argument("--view", action="store_true", help="show the pressure maps live")
+    tactile.add_argument("--record", type=Path, help="save the labelled episode as npz")
+
     study = commands.add_parser("study", help="run a study and overwrite its results")
     study.add_argument("name", choices=tuple(STUDIES))
     study.add_argument("--output", type=Path, default=None)
@@ -96,6 +102,26 @@ def _laboratory(options: argparse.Namespace) -> None:
         print(json.dumps(dataclasses.asdict(result.metrics), indent=2))
 
 
+def _tactile(options: argparse.Namespace) -> None:
+    from tactile_intelligence.experiments.tactile_episodes import record_episode
+
+    config = load_config(options.config)
+    if options.video:
+        from tactile_intelligence.tactile_media import render_video
+
+        episode = render_video(config, options.video)
+    elif options.view:
+        from tactile_intelligence.tactile_media import watch
+
+        episode = watch(config)
+    else:
+        episode = record_episode(config)
+    if options.record:
+        options.record.parent.mkdir(parents=True, exist_ok=True)
+        episode.trace.save(options.record)
+    print(json.dumps(dataclasses.asdict(episode.result.metrics), indent=2))
+
+
 def main(arguments: Sequence[str] | None = None) -> int:
     options = _parser().parse_args(arguments)
     if options.command == "run":
@@ -113,13 +139,16 @@ def main(arguments: Sequence[str] | None = None) -> int:
         render_episode(load_config(options.config), options.output, options.time)
     elif options.command == "lab":
         _laboratory(options)
+    elif options.command == "tactile":
+        _tactile(options)
     elif options.command == "study":
         phase, module = STUDIES[options.name]
         study = importlib.import_module(f"tactile_intelligence.studies.{module}")
         study.run(options.output or Path("results") / phase, options.workers)
     else:
-        from tactile_intelligence.studies import figures, laboratory_figures
+        from tactile_intelligence.studies import figures, laboratory_figures, tactile_figures
 
         figures.run(options.results / "phase_01", options.output)
         laboratory_figures.run(options.results / "phase_02", options.output)
+        tactile_figures.run(options.results / "phase_03", options.output)
     return 0
