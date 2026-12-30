@@ -14,6 +14,7 @@ from tactile_intelligence.experiments.episode import run_episode
 from tactile_intelligence.experiments.manipulation import run_manipulation
 from tactile_intelligence.experiments.provenance import save_run
 
+DESIGNS = Path("results/phase_04/detector_designs.json")
 STUDIES = {
     "physics": ("phase_01", "physics"),
     "tuning": ("phase_01", "tuning"),
@@ -65,6 +66,9 @@ def _parser() -> argparse.ArgumentParser:
     tactile = commands.add_parser("tactile", help="run a bench episode with tactile fingertips")
     tactile.add_argument("config", type=Path)
     tactile.add_argument("--video", type=Path, help="save an mp4 with maps and labels")
+    tactile.add_argument(
+        "--detector", help='show a slip detector in the video, such as "D3 distribution"'
+    )
     tactile.add_argument("--view", action="store_true", help="show the pressure maps live")
     tactile.add_argument("--record", type=Path, help="save the labelled episode as npz")
 
@@ -114,7 +118,13 @@ def _tactile(options: argparse.Namespace) -> None:
     if options.video:
         from tactile_intelligence.tactile_media import render_video
 
-        episode = render_video(config, options.video)
+        detector = None
+        if options.detector:
+            from tactile_intelligence.studies.slip_detection import load_designs
+
+            designs = load_designs(DESIGNS, "moderate", "risk")
+            detector = (options.detector, designs[options.detector])
+        episode = render_video(config, options.video, detector=detector)
     elif options.view:
         from tactile_intelligence.tactile_media import watch
 
@@ -151,9 +161,15 @@ def main(arguments: Sequence[str] | None = None) -> int:
         study = importlib.import_module(f"tactile_intelligence.studies.{module}")
         study.run(options.output or Path("results") / phase, options.workers)
     else:
-        from tactile_intelligence.studies import figures, laboratory_figures, tactile_figures
+        from tactile_intelligence.studies import (
+            figures,
+            laboratory_figures,
+            slip_figures,
+            tactile_figures,
+        )
 
         figures.run(options.results / "phase_01", options.output)
         laboratory_figures.run(options.results / "phase_02", options.output)
         tactile_figures.run(options.results / "phase_03", options.output)
+        slip_figures.run(options.results / "phase_04", options.output)
     return 0

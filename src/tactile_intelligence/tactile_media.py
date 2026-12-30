@@ -8,6 +8,7 @@ matplotlib and an ``ffmpeg`` executable; the live window needs a display.
 from __future__ import annotations
 
 import subprocess
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -18,11 +19,19 @@ from numpy.typing import NDArray
 from tactile_intelligence.analysis.slip_labels import SlipState
 from tactile_intelligence.analysis.tactile import estimate_contact
 from tactile_intelligence.config import ExperimentConfig
+from tactile_intelligence.detection.detectors import DetectorDesign, SlipDetector
 from tactile_intelligence.environments.base import GraspEnvironment
 from tactile_intelligence.environments.bench import GripperBench
 from tactile_intelligence.experiments.sequence import Phase
 from tactile_intelligence.experiments.tactile_episodes import TactileEpisode, record_episode
 from tactile_intelligence.experiments.trace import Trace
+from tactile_intelligence.interfaces import (
+    FingertipForce,
+    Observation,
+    TactileFrame,
+    TactileSource,
+)
+from tactile_intelligence.simulation.taxels import taxel_grid
 
 Image = NDArray[np.uint8]
 
@@ -30,6 +39,7 @@ FRAMES_PER_S = 20
 SIZE = (1280, 720)
 SCENE_SIZE = (440, 440)
 DPI = 100
+DETECTOR_PERIOD_S = 0.002  # the detectors were designed for this
 SLIDING_M_S = 0.05e-3
 SLID_M = 10e-6
 STATES = ("no contact", "sticks", "has slid, rests", "slides now")
@@ -49,10 +59,61 @@ def contact_states(trace: Trace) -> NDArray[np.int64]:
     return states
 
 
+@dataclass(frozen=True)
+class DetectorTrace:
+    """What an online detector said during an episode. It saw reported frames only."""
+
+    name: str
+    threshold: float
+    score: NDArray[np.float64]  # NaN before the lift
+    alarm: NDArray[np.bool_]
+
+
+def run_detector(episode: TactileEpisode, name: str, design: DetectorDesign) -> DetectorTrace:
+    """Feed the reported frames of an episode to an online detector, in order."""
+    trace, config = episode.trace, episode.result.config
+    assert config.fingertip is not None
+    places = taxel_grid(config.fingertip.taxels, config.gripper.pad_half_size_m[1:])
+    row_s = float(trace["time_s"][1] - trace["time_s"][0])
+    every = max(1, round(DETECTOR_PERIOD_S / row_s))
+    detector = SlipDetector(design, every * row_s)
+    rows = len(trace["time_s"])
+    score, alarm = np.full(rows, np.nan), np.zeros(rows, dtype=np.bool_)
+    for row in range(0, rows, every):
+        phase = trace["phase"][row]
+        if phase not in (Phase.SETTLE, Phase.GRASP, Phase.LIFT, Phase.HOLD):
+            break
+        frames = [
+            TactileFrame(
+                float(trace["time_s"][row]),
+                TactileSource.TAXEL_ARRAY,
+                places,
+                1.0,
+                trace["obs/tactile_normal_n"][row, f],
+                trace["obs/tactile_shear_n"][row, f],
+                trace["obs/tactile_valid"][row, f].astype(np.bool_),
+            )
+            for f in (0, 1)
+        ]
+        force = FingertipForce(0.0, (0.0, 0.0))
+        found = detector.update(
+            Observation(
+                float(trace["time_s"][row]), 0.0, 0.0, force, force, (frames[0], frames[1])
+            ),
+            unloaded=phase == Phase.SETTLE,
+            carrying=phase in (Phase.LIFT, Phase.HOLD),
+        )
+        if found is not None:
+            score[row : row + every], alarm[row : row + every] = found.score, found.alarm
+    return DetectorTrace(name, design.threshold, score, alarm)
+
+
 class TactilePanel:
     """One fingertip: pressure map with shear, contact states, and curves over time."""
 
-    def __init__(self, episode: TactileEpisode, *, scene: bool) -> None:
+    def __init__(
+        self, episode: TactileEpisode, *, scene: bool, detector: DetectorTrace | None = None
+    ) -> None:
         import matplotlib.pyplot as plt
         from matplotlib.colors import ListedColormap
         from matplotlib.lines import Line2D
@@ -135,16 +196,31 @@ class TactilePanel:
         bottom = (0.05, 0.085, 0.42, 0.2), (0.545, 0.085, 0.43, 0.2)
         load = self.figure.add_axes(bottom[0])
         motion = self.figure.add_axes(bottom[1])
-        style(load, "Observed total normal and shear force (N)", "time (s)", "")
+        self._detector = detector
+        observed_title = "Observed total normal and shear force (N)"
+        if detector is not None:
+            observed_title = f"Detector output: {detector.name}, score / threshold"
+        style(load, observed_title, "time (s)", "")
         style(motion, "True object displacement in the hand (mm)", "time (s)", "")
         shear = np.linalg.norm(self._shear.sum(axis=1), axis=1)
-        self._curves = [
-            (load.plot([], [], color=BLUE, linewidth=2, label="normal")[0], total[:, 0]),
-            (load.plot([], [], color=ORANGE, linewidth=2, label="shear")[0], shear),
-            (motion.plot([], [], color=BLUE, linewidth=2)[0], moved),
-        ]
-        load.set_ylim(0, 1.25 * float(np.quantile(total, 0.99)))
-        load.legend(frameon=False, fontsize=8, ncols=2, loc="lower right")
+        self._curves = [(motion.plot([], [], color=BLUE, linewidth=2)[0], moved)]
+        if detector is None:
+            self._curves += [
+                (load.plot([], [], color=BLUE, linewidth=2, label="normal")[0], total[:, 0]),
+                (load.plot([], [], color=ORANGE, linewidth=2, label="shear")[0], shear),
+            ]
+            load.set_ylim(0, 1.25 * float(np.quantile(total, 0.99)))
+            load.legend(frameon=False, fontsize=8, ncols=2, loc="lower right")
+        else:
+            relative = detector.score / detector.threshold
+            alarmed = np.where(detector.alarm, relative, np.nan)
+            self._curves += [
+                (load.plot([], [], color=BLUE, linewidth=1.5, label="score")[0], relative),
+                (load.plot([], [], color=ORANGE, linewidth=3, label="alarm")[0], alarmed),
+            ]
+            load.axhline(1, color=MUTED, linewidth=1, linestyle=(0, (4, 3)))
+            load.set_ylim(0, 1.6)
+            load.legend(frameon=False, fontsize=8, ncols=2, loc="upper left")
         motion.set_ylim(0, min(3.0, max(0.2, 1.2 * float(np.nanmax(moved)))))
         for state, text in ((SlipState.GROSS, "gross slip"),):
             when = episode.onset_s(state)
@@ -176,7 +252,8 @@ class TactilePanel:
         self._title.set_text(f"Contact states: {slid:.0f} % have slid. Label: {name}")
         for line, values in self._curves:
             line.set_data(self._time[: row + 1], values[: row + 1])
-        self._clock.set_text(f"t = {self._time[row]:.2f} s")
+        warned = self._detector is not None and bool(self._detector.alarm[row])
+        self._clock.set_text(f"t = {self._time[row]:.2f} s" + ("   SLIP ALARM" * warned))
 
     def pixels(self) -> Image:
         from matplotlib.backends.backend_agg import FigureCanvasAgg
@@ -188,7 +265,12 @@ class TactilePanel:
         return image
 
 
-def render_video(config: ExperimentConfig, path: Path, slowdown: float = 4.0) -> TactileEpisode:
+def render_video(
+    config: ExperimentConfig,
+    path: Path,
+    slowdown: float = 4.0,
+    detector: tuple[str, DetectorDesign] | None = None,
+) -> TactileEpisode:
     """Run a bench episode once and save it, slowed down, with both sides of the panel."""
     import matplotlib
 
@@ -213,7 +295,8 @@ def render_video(config: ExperimentConfig, path: Path, slowdown: float = 4.0) ->
         episode = record_episode(config, environment=bench, on_step=on_step)
     finally:
         renderer.close()
-    panel = TactilePanel(episode, scene=True)
+    shown = None if detector is None else run_detector(episode, *detector)
+    panel = TactilePanel(episode, scene=True, detector=shown)
     path.parent.mkdir(parents=True, exist_ok=True)
     command = [
         "ffmpeg", "-y", "-loglevel", "error",
