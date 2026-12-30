@@ -14,6 +14,8 @@ from tactile_intelligence.detection.features import FEATURES
 from tactile_intelligence.detection.filters import FILTERS
 from tactile_intelligence.experiments.slip_dataset import record_scenario, save
 from tactile_intelligence.experiments.slip_scenarios import SlipSet, scenarios
+from tactile_intelligence.experiments.tactile_episodes import preliminary_configs
+from tactile_intelligence.studies.grip_response import step_response
 from tactile_intelligence.studies.signal_processing import characterise, timing
 from tactile_intelligence.studies.slip_detection import (
     POINTS,
@@ -101,6 +103,12 @@ def test_timing_reports_every_detector() -> None:
     assert all(0 < r["median_us"] <= r["p99_us"] for r in rows)
 
 
+def test_the_bench_raises_its_grip_within_tens_of_milliseconds() -> None:
+    index = [c.name.endswith("0.6-stable") for c in preliminary_configs()].index(True)
+    row = step_response(index)
+    assert 0 < row["reached_10_ms"] < row["reached_50_ms"] < row["reached_90_ms"] < 50
+
+
 def test_removing_the_tilt_restores_separation_on_a_ball() -> None:
     ramps = [run_ramp((Cell("as in Phase 03", "sphere"), mu, 10.0)) for mu in (0.4, 0.8)]
     found = separations(ramps, SensorErrorConfig())
@@ -139,3 +147,12 @@ def test_committed_results_belong_to_these_scenarios() -> None:
         assert float(index[name]["grip_n"]) == pytest.approx(
             scenario.config.controller.target_force_n, rel=1e-5
         )
+
+
+@pytest.mark.skipif(not RESULTS.exists(), reason="results not generated")
+def test_figures_are_drawn_from_the_committed_results(tmp_path: Path) -> None:
+    pytest.importorskip("matplotlib")
+    from tactile_intelligence.studies import slip_figures
+
+    slip_figures.run(RESULTS, tmp_path)
+    assert len(list(tmp_path.glob("*.png"))) == 11

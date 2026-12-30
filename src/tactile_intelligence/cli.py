@@ -34,6 +34,7 @@ STUDIES = {
     "slip-truth": ("phase_04", "slip_truth"),
     "signal-processing": ("phase_04", "signal_processing"),
     "slip-detection": ("phase_04", "slip_detection"),
+    "grip-response": ("phase_04", "grip_response"),
 }
 
 
@@ -66,6 +67,9 @@ def _parser() -> argparse.ArgumentParser:
     tactile = commands.add_parser("tactile", help="run a bench episode with tactile fingertips")
     tactile.add_argument("config", type=Path)
     tactile.add_argument("--video", type=Path, help="save an mp4 with maps and labels")
+    tactile.add_argument(
+        "--moderate-errors", action="store_true", help="give the taxels the assumed sensor errors"
+    )
     tactile.add_argument(
         "--detector", help='show a slip detector in the video, such as "D3 distribution"'
     )

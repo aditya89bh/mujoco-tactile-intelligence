@@ -25,6 +25,7 @@ from tactile_intelligence.studies.figures import (
 )
 
 DASHED = (0, (4, 3))
+MOST_ALARMS = 30.0  # per minute; more is written, not drawn
 SHAPES = ("cuboid", "cylinder", "sphere")
 # One colour and marker per detector, in every figure.
 SHOWN = (
@@ -81,8 +82,12 @@ def diagnosis(contact: Rows, output: Path) -> None:
 
 
 def filters(rows: Rows, example: Rows, output: Path) -> None:
-    """Raw against filtered, noise against delay, and what that does to detection."""
-    figure, (signal, trade, effect) = plt.subplots(1, 3, figsize=(12, 3.7))
+    """Raw against filtered, then noise, delay and detection for every filter."""
+    figure = plt.figure(figsize=(12, 3.9))
+    signal = figure.add_axes((0.04, 0.14, 0.25, 0.76))
+    noise = figure.add_axes((0.45, 0.14, 0.15, 0.76))
+    lag = figure.add_axes((0.62, 0.14, 0.15, 0.76), sharey=noise)
+    effect = figure.add_axes((0.79, 0.14, 0.2, 0.76), sharey=noise)
     time = _numbers(example, "time_s")
     signal.plot(time, _numbers(example, "raw"), color=GRID, linewidth=0.8, label="reported")
     for name, colour in (("Savitzky-Golay 60 ms", AQUA), ("moving average 30 ms", ORANGE)):
@@ -91,37 +96,36 @@ def filters(rows: Rows, example: Rows, output: Path) -> None:
         time, _numbers(example, "ideal"), color=INK, linewidth=1, linestyle=DASHED, label="true"
     )
     style(signal, "Shear on one taxel (N)", "time (s)", "")
-    legend(signal, loc="best")
-
-    known = [r for r in rows if r["noise_left"]]
-    trade.scatter(
-        _numbers(known, "ramp_lag_ms"), _numbers(known, "noise_left"), s=42, color=BLUE,
-        edgecolors="white", linewidths=0.8, zorder=3,
-    )  # fmt: skip
-    for r in known:
-        trade.annotate(
-            r["filter"], (float(r["ramp_lag_ms"]), float(r["noise_left"])), fontsize=6.5,
-            color=INK, xytext=(5, 3), textcoords="offset points",
-        )  # fmt: skip
-    trade.set_ylim(0, 1.08)
-    trade.set_xlim(-1, 1.45 * max(_numbers(known, "ramp_lag_ms")))
-    style(trade, "Share of white noise left", "lag behind a ramp (ms)", "")
+    legend(signal, loc="lower center")
 
     order = sorted(rows, key=lambda r: float(r["limit_use_ap"]))
-    effect.scatter(
-        _numbers(order, "limit_use_ap"), range(len(order)), s=36, color=AQUA, marker=MARKERS[2],
-        edgecolors="white", linewidths=0.8, label="D3 distribution", zorder=3,
-    )  # fmt: skip
-    effect.scatter(
-        _numbers(order, "ratio_ap"), range(len(order)), s=36, color=ORANGE, marker=MARKERS[1],
-        edgecolors="white", linewidths=0.8, label="D1 force ratio", zorder=3,
-    )  # fmt: skip
-    effect.set_yticks(range(len(order)), labels=[r["filter"] for r in order])
-    effect.set_xlim(0, None)
-    style(effect, "Detection, moderate errors, tuning set", "precision-recall AUC", "")
-    effect.tick_params(axis="y", labelsize=7)
-    legend(effect, loc="lower center")
-    save(figure, output)
+    places = np.arange(len(order))
+    for axes, name, title in (
+        (noise, "noise_left", "White noise left"),
+        (lag, "ramp_lag_ms", "Lag behind a ramp (ms)"),
+    ):
+        axes.scatter(
+            _numbers(order, name), places, s=36, color=BLUE, edgecolors="white", linewidths=0.8,
+            zorder=3,
+        )  # fmt: skip
+        style(axes, title, "", "")
+        axes.set_xlim(left=-0.04 * axes.get_xlim()[1])
+    for name, colour, marker, text in (
+        ("limit_use_ap", AQUA, MARKERS[2], "D3 distribution"),
+        ("ratio_ap", ORANGE, MARKERS[1], "D1 force ratio"),
+    ):
+        effect.scatter(
+            _numbers(order, name), places, s=36, color=colour, marker=marker, edgecolors="white",
+            linewidths=0.8, label=text, zorder=3,
+        )  # fmt: skip
+    style(effect, "Precision-recall AUC, tuning set", "", "")
+    effect.set_xlim(0, 0.75)
+    legend(effect, loc="center right")
+    noise.set_yticks(places, labels=[r["filter"] for r in order])
+    for axes in (lag, effect):
+        axes.tick_params(axis="y", labelleft=False)
+    figure.savefig(output, dpi=150, facecolor="white", metadata={"Software": None})
+    plt.close(figure)
 
 
 def curves(points: Rows, results: Rows, output: Path) -> None:
@@ -223,8 +227,9 @@ def performance(rows: Rows, by_shape: Rows, output: Path) -> None:
         if limit_by_panel is not None:
             axes.axvline(limit_by_panel, color=MUTED, linewidth=1, linestyle=DASHED)
         style(axes, title, "", "")
-    legend(grid[0, 1], loc="lower right")
-    legend(grid[1, 1], loc="lower right")
+    grid[0, 1].set_xlim(-0.5, 21)
+    legend(grid[0, 1], loc="center right")
+    legend(grid[1, 1], loc="center right")
     save(figure, output)
 
 
@@ -292,16 +297,28 @@ def sensors(rows: Rows, output: Path) -> None:
     ):
         for index, (name, colour, marker) in enumerate(SHOWN):
             chosen = [_pick(strict, detector=name, condition=c)[0] for c in order]
+            found = np.array(_numbers(chosen, value))
+            for row in np.flatnonzero(found > MOST_ALARMS):
+                axes.text(
+                    0.93 * MOST_ALARMS, len(order) - 1 - row + 0.22 * (1 - index),
+                    f"{name}: {found[row]:.0f}, off the scale", ha="right", va="center",
+                    fontsize=7, color=INK,
+                )  # fmt: skip
+            places = np.arange(len(order))[::-1] + 0.22 * (1 - index)
             axes.scatter(
-                _numbers(chosen, value), np.arange(len(order))[::-1] + 0.22 * (1 - index), s=30,
-                color=colour, marker=marker, edgecolors="white", linewidths=0.6, label=name,
+                np.minimum(found, MOST_ALARMS), places, s=30, color=colour, marker=marker, edgecolors="white", linewidths=0.6, label=name,
                 zorder=3,
             )  # fmt: skip
         style(axes, title, "", "")
     panels[2].axvline(2, color=MUTED, linewidth=1, linestyle=DASHED)
     panels[0].set_yticks(range(len(order))[::-1], labels=order)
-    legend(panels[2], loc="lower right")
-    save(figure, output)
+    figure.tight_layout(rect=(0, 0.05, 1, 1))
+    figure.legend(
+        *panels[0].get_legend_handles_labels(), loc="lower center", ncols=3, frameon=False,
+        fontsize=8,
+    )  # fmt: skip
+    figure.savefig(output, dpi=150, facecolor="white", metadata={"Software": None})
+    plt.close(figure)
 
 
 def shifts(rows: Rows, output: Path) -> None:
@@ -315,6 +332,7 @@ def shifts(rows: Rows, output: Path) -> None:
         _dots(axes, strict, SHOWN, "set", order, value)
         style(axes, title, "", "")
     panels[1].axvline(2, color=MUTED, linewidth=1, linestyle=DASHED)
+    panels[1].set_xlim(-1, 58)
     legend(panels[1], loc="lower right")
     save(figure, output)
 
