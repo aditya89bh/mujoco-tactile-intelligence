@@ -1,0 +1,70 @@
+design,gate,quantity,value,low,high,passed
+1 feasibility study,G2,slides away at,0.995313,0.98,1.02,True
+1 feasibility study,G5,creep at 90 % (um/s),0.0127436,0,10,True
+1 feasibility study,G7,"solver warnings, rig",0,0,0,True
+1 feasibility study,G7,kinetic energy left after 0.2 s,2.20036e-56,0,0.01,True
+1 feasibility study,G8,"sliding share, 0.5 against 1 ms",0.0,0,0.03,True
+1 feasibility study,G9,share error,0.0708333,0,0.05,False
+1 feasibility study,G9,largest fall,0.0,0,0.05,True
+1 feasibility study,G10,all taxels slide at,0.995,0.97,1.02,True
+1 feasibility study,G11,normal reading error,3.55271e-15,0,0.01,True
+1 feasibility study,G11,shear reading error,1.89102e-07,0,0.01,True
+1 feasibility study,G12,shift left after unloading,0.0838084,0,0.15,True
+1 feasibility study,G13,loop work over stored energy,0.264248,-0.01,inf,True
+1 feasibility study,G1,smallest friction ratio,0.959375,0.93,1.05,True
+1 feasibility study,G1,largest friction ratio,1.10938,0.93,1.05,False
+1 feasibility study,G3,largest force error,2.06384e-06,0,0.01,True
+1 feasibility study,G4,largest drift (um/s),0.862796,0,10,True
+1 feasibility study,G6,largest force ripple,0.63572,0,0.05,False
+1 feasibility study,G7,non-finite holds,0,0,0,True
+1 feasibility study,G8,"friction ratio, 0.5 against 1 ms",0.0,0,0.02,True
+2 stiffer contact,G2,slides away at,nan,0.98,1.02,False
+2 stiffer contact,G5,creep at 90 % (um/s),0.171905,0,10,True
+2 stiffer contact,G7,"solver warnings, rig",0,0,0,True
+2 stiffer contact,G7,kinetic energy left after 0.2 s,2.20036e-56,0,0.01,True
+2 stiffer contact,G8,"sliding share, 0.5 against 1 ms",0.0,0,0.03,True
+2 stiffer contact,G9,share error,0.15162,0,0.05,False
+2 stiffer contact,G9,largest fall,0.75,0,0.05,False
+2 stiffer contact,G10,all taxels slide at,0.96,0.97,1.02,False
+2 stiffer contact,G11,normal reading error,1.06581e-15,0,0.01,True
+2 stiffer contact,G11,shear reading error,2.42019e-07,0,0.01,True
+2 stiffer contact,G12,shift left after unloading,0.00221364,0,0.15,True
+2 stiffer contact,G13,loop work over stored energy,0.257108,-0.01,inf,True
+2 stiffer contact,G1,smallest friction ratio,nan,0.93,1.05,False
+2 stiffer contact,G1,largest friction ratio,nan,0.93,1.05,False
+2 stiffer contact,G3,largest force error,1.80561e-07,0,0.01,True
+2 stiffer contact,G4,largest drift (um/s),0.5783,0,10,True
+2 stiffer contact,G6,largest force ripple,0.640073,0,0.05,False
+2 stiffer contact,G7,non-finite holds,0,0,0,True
+2 stiffer contact,G8,"friction ratio, 0.5 against 1 ms",0.15,0,0.02,False
+3 inertia in shear,G2,slides away at,0.998437,0.98,1.02,True
+3 inertia in shear,G5,creep at 90 % (um/s),0.038873,0,10,True
+3 inertia in shear,G7,"solver warnings, rig",0,0,0,True
+3 inertia in shear,G7,kinetic energy left after 0.2 s,8.97779e-48,0,0.01,True
+3 inertia in shear,G8,"sliding share, 0.5 against 1 ms",0.0,0,0.03,True
+3 inertia in shear,G9,share error,0.0256944,0,0.05,True
+3 inertia in shear,G9,largest fall,0.0416667,0,0.05,True
+3 inertia in shear,G10,all taxels slide at,1.005,0.97,1.02,True
+3 inertia in shear,G11,normal reading error,1.42109e-15,0,0.01,True
+3 inertia in shear,G11,shear reading error,8.88178e-17,0,0.01,True
+3 inertia in shear,G12,shift left after unloading,0.0272388,0,0.15,True
+3 inertia in shear,G13,loop work over stored energy,0.273782,-0.01,inf,True
+3 inertia in shear,G1,smallest friction ratio,nan,0.93,1.05,False
+3 inertia in shear,G1,largest friction ratio,nan,0.93,1.05,False
+3 inertia in shear,G3,largest force error,1.0,0,0.01,False
+3 inertia in shear,G4,largest drift (um/s),94613.5,0,10,False
+3 inertia in shear,G6,largest force ripple,0.866163,0,0.05,False
+3 inertia in shear,G7,non-finite holds,0,0,0,True
+3 inertia in shear,G8,"friction ratio, 0.5 against 1 ms",nan,0,0.02,False
+4 shared compliance,G2,slides away at,nan,0.98,1.02,False
+4 shared compliance,G5,creep at 90 % (um/s),18.2463,0,10,False
+4 shared compliance,G7,"solver warnings, rig",0,0,0,True
+4 shared compliance,G7,kinetic energy left after 0.2 s,0.0,0,0.01,True
+4 shared compliance,G8,"sliding share, 0.5 against 1 ms",0.0048,0,0.03,True
+4 shared compliance,G9,share error,0.1466,0,0.05,False
+4 shared compliance,G9,largest fall,0.1136,0,0.05,False
+4 shared compliance,G10,all taxels slide at,1.01,0.97,1.02,True
+4 shared compliance,G11,normal reading error,0.0,0,0.01,True
+4 shared compliance,G11,shear reading error,0.0,0,0.01,True
+4 shared compliance,G12,shift left after unloading,3.7389,0,0.15,False
+4 shared compliance,G13,loop work over stored energy,0.7081,-0.01,inf,True
