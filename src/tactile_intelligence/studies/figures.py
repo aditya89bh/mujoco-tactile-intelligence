@@ -58,12 +58,17 @@ def _save(figure: Figure, path: Path) -> None:
 def friction_limit(rows: Rows, path: Path) -> None:
     figure, axes = plt.subplots(figsize=(6.4, 3.6))
     grid = [r for r in rows if r["label"] == "grid"]
-    for shape, colour, marker in zip(
-        ("cuboid", "cylinder", "sphere"), (BLUE, ORANGE, AQUA), MARKERS, strict=True
+    # A small sideways offset keeps equal results from hiding each other.
+    for shape, colour, marker, offset in zip(
+        ("cuboid", "cylinder", "sphere"),
+        (BLUE, ORANGE, AQUA),
+        MARKERS,
+        (0.94, 1.0, 1.06),
+        strict=True,
     ):
         chosen = [r for r in grid if r["shape"] == shape]
         axes.scatter(
-            [float(r["analytical_lift_n"]) for r in chosen],
+            [offset * float(r["analytical_lift_n"]) for r in chosen],
             [float(r["measured_over_lift_limit"]) for r in chosen],
             s=36, color=colour, marker=marker, edgecolors="white", linewidths=0.8, label=shape,
         )  # fmt: skip
