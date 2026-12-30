@@ -25,6 +25,7 @@ STUDIES = {
     "tactile-gates": ("phase_03", "tactile_gates"),
     "tactile-calibration": ("phase_03", "tactile_calibration"),
     "tactile-sweeps": ("phase_03", "tactile_sweeps"),
+    "arm-tactile": ("phase_03", "arm_tactile"),
     "labelled-episodes": ("phase_03", "labelled_episodes"),
     "slip-observability": ("phase_03", "slip_observability"),
 }

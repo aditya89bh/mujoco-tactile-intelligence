@@ -22,6 +22,7 @@ from tactile_intelligence.analysis.partial_slip import (
 from tactile_intelligence.analysis.tactile import estimate_contact
 from tactile_intelligence.config import (
     DisturbanceConfig,
+    ExperimentConfig,
     FingertipConfig,
     ObjectShape,
     SequenceConfig,
@@ -62,10 +63,25 @@ def rig_cases() -> list[tuple[str, Any, RigConfig, float]]:
         ("friction", mu, dataclasses.replace(BASE, friction=mu), NORMAL_N)
         for mu in (0.2, 0.35, 0.8, 1.0)
     ]
+    # Added inertia in proportion to the stiffness keeps every natural period.
+    for scale in (0.125, 0.25, 0.5, 2.0, 4.0):
+        cases.append(
+            (
+                "skin stiffness, inertia matched (x)",
+                scale,
+                _skin(
+                    normal_stiffness_n_m3=scale * skin.normal_stiffness_n_m3,
+                    shear_stiffness_n_m3=scale * skin.shear_stiffness_n_m3,
+                    added_normal_inertia_kg=scale * skin.added_normal_inertia_kg,
+                    added_shear_inertia_kg=scale * skin.added_shear_inertia_kg,
+                ),
+                NORMAL_N,
+            )
+        )
     for scale in (0.25, 0.5, 2.0):
         cases.append(
             (
-                "skin stiffness (x)",
+                "skin stiffness alone (x)",
                 scale,
                 _skin(
                     normal_stiffness_n_m3=scale * skin.normal_stiffness_n_m3,
@@ -114,6 +130,8 @@ def sweep_case(task: tuple[str, Any, RigConfig, float]) -> Row:
         load, record = ramp(config, normal)
     except ValueError as reason:
         return {**row, **dict.fromkeys(_MEASURES), "note": str(reason).split(":")[0]}
+    if record.warnings:
+        return {**row, **dict.fromkeys(_MEASURES), "note": "unstable"}
     sliding, shift = record.column("sliding"), record.column("shift_m")
     inside = (load > 0.05) & (load < 0.95)
     flat = config.probe == "flat"
@@ -132,6 +150,7 @@ def sweep_case(task: tuple[str, Any, RigConfig, float]) -> Row:
         # The formula holds while the patch fits on the pad.
         if radius < HALF_WIDTH_M:
             predicted = 1e3 * winkler_shift(0.8, config.friction, peak, skin.shear_stiffness_n_m3)
+    begins = np.flatnonzero((load > 0) & (sliding > 0))
     complete = np.flatnonzero(sliding > 0.999)
     supplied = np.abs(np.array(record.contact_n))
     away = (load > 1.02) & (shift > 1.2 * shift[load < 1.0].max())
@@ -143,12 +162,12 @@ def sweep_case(task: tuple[str, Any, RigConfig, float]) -> Row:
         "peak_pressure_kpa": float(settled.pressure_pa.max()) * 1e-3,
         "share_error_brush": brush,
         "share_error_theory": theory,
-        "first_slides_at": float(load[(load > 0.0) & (sliding > 0)][0]),
+        "first_slides_at": float(load[begins[0]]) if begins.size else None,
         "all_slide_at": float(load[complete[0]]) if complete.size else None,
         "shift_at_0.8_mm": float(np.interp(0.8, load, shift)) * 1e3,
         "theory_shift_at_0.8_mm": predicted,
         "normal_rise_sliding": rise,
-        "note": "" if record.warnings == 0 else "solver warnings",
+        "note": "",
     }
 
 
@@ -223,9 +242,8 @@ def resolutions() -> list[Row]:
 PADS = ("rigid", "rigid + brush", *(f"taxels {n}x{n}" for n in RESOLUTIONS))
 
 
-def grasp_comparison(task: tuple[str, ObjectShape]) -> Row:
-    """The same grasps with every kind of pad: friction limit, sag, disturbance and cost."""
-    pad, shape = task
+def pulled_grasp(pad: str, shape: ObjectShape) -> tuple[BenchCase, ExperimentConfig]:
+    """A grasp at 1.5 times the force the lift needs, and a pull while it is held."""
     fingertip = None
     if pad.startswith("taxels"):
         fingertip = FingertipConfig(taxels=int(pad.split("x")[-1]))
@@ -239,14 +257,18 @@ def grasp_comparison(task: tuple[str, ObjectShape]) -> Row:
     # A pull in the pad plane that uses 90 % of the friction left at rest.
     spare = 0.9 * 2 * 0.5 * force - 0.3 * 9.81
     pull = DisturbanceConfig(0.2, 0.3, (0.0, 0.0, -spare), shape="half_sine")
-    begin = time.perf_counter()
-    result = run_episode(dataclasses.replace(config, disturbances=(pull,)))
-    cost = time.perf_counter() - begin
+    return case, dataclasses.replace(config, disturbances=(pull,))
+
+
+def grasp_comparison(task: tuple[str, ObjectShape]) -> Row:
+    """The same grasps with every kind of pad: friction limit, sag and disturbance."""
+    pad, shape = task
+    case, config = pulled_grasp(pad, shape)
+    result = run_episode(config)
     trace, metrics = result.trace, result.metrics
     offset = trace["truth/object_in_gripper_m"][:, 2]
     lifted = int(np.flatnonzero(trace["phase"] == Phase.HOLD)[0])
     pulled = offset[lifted : lifted + 600]
-    simulated = trace["time_s"][-1]
     return {
         "pad": pad,
         "shape": shape,
@@ -254,8 +276,18 @@ def grasp_comparison(task: tuple[str, ObjectShape]) -> Row:
         "outcome": metrics.outcome,
         "sag_in_pull_um": float(offset[lifted] - pulled.min()) * 1e6,
         "left_after_pull_um": float(abs(pulled[-1] - offset[lifted])) * 1e6,
-        "wall_s_per_simulated_s": cost / float(simulated),
     }
+
+
+def episode_cost(pad: str) -> Row:
+    """Wall time of a whole bench episode, one process. Faster of two."""
+    _, config = pulled_grasp(pad, "cuboid")
+    costs = []
+    for _ in range(2):
+        begin = time.perf_counter()
+        trace = run_episode(config).trace
+        costs.append((time.perf_counter() - begin) / float(trace["time_s"][-1]))
+    return {"pad": pad, "wall_s_per_simulated_s": min(costs)}
 
 
 def run(output: Path, workers: int | None = None) -> None:
@@ -267,14 +299,14 @@ def run(output: Path, workers: int | None = None) -> None:
     # Alone on the machine, because it measures time.
     resolution = resolutions()
     write_csv(output / "resolution.csv", resolution)
+    write_csv(output / "episode_cost.csv", [episode_cost(pad) for pad in PADS])
     errors = [r["share_error_brush"] for r in rows if r["share_error_brush"] is not None]
     rises = [abs(r["normal_rise_sliding"]) for r in rows if r["normal_rise_sliding"] is not None]
     write_summary(
         output / "tactile_sweep_summary.json",
         {
             "cases": len(rows),
-            "rejected": sum(r["share_error_brush"] is None and "probe" not in r["factor"]
-                            and "sphere" not in r["factor"] for r in rows),
+            "unstable_or_rejected": sum(r["note"] != "" for r in rows),
             "largest_share_error_brush": max(errors),
             "largest_normal_rise_while_sliding": max(rises),
         },

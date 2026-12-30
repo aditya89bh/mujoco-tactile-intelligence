@@ -9,8 +9,10 @@ from __future__ import annotations
 
 import csv
 import dataclasses
+import functools
 import itertools
 import math
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -23,10 +25,12 @@ from tactile_intelligence.analysis.friction import (
     off_centre_grip_force,
     slip_limited_grip_force,
 )
+from tactile_intelligence.analysis.partial_slip import BrushPatch
 from tactile_intelligence.config import (
     ControllerConfig,
     DisturbanceConfig,
     ExperimentConfig,
+    FingertipConfig,
     GripperConfig,
     IntegratorScheme,
     ManipulationConfig,
@@ -45,6 +49,7 @@ from tactile_intelligence.experiments.trace import Trace
 from tactile_intelligence.interfaces import FloatArray
 from tactile_intelligence.simulation.library import LIBRARY
 from tactile_intelligence.simulation.objects import mass_properties
+from tactile_intelligence.simulation.taxels import taxel_stiffness
 from tactile_intelligence.studies.output import Row, write_csv, write_summary
 from tactile_intelligence.studies.physics import SIZES
 
@@ -72,6 +77,7 @@ def _config(
     disturbances: tuple[DisturbanceConfig, ...] = (),
     integrator: IntegratorScheme = "euler_explicit",
     correct: bool = True,
+    fingertip: FingertipConfig | None = None,
 ) -> ManipulationConfig:
     return ManipulationConfig(
         ExperimentConfig(
@@ -80,6 +86,7 @@ def _config(
             gripper=gripper,
             controller=controller or ControllerConfig(target_force_n=force_n),
             disturbances=disturbances,
+            fingertip=fingertip,
         ),
         # Slow grips need 1.2 s to close, as in Phase 01.
         TaskConfig(
@@ -139,6 +146,27 @@ class LimitCase:
     offset: tuple[float, float] = (0.0, 0.0)
     solver: SolverConfig = dataclasses.field(default_factory=SolverConfig)
     correct: bool = True
+    fingertip: FingertipConfig | None = None
+
+
+def patch_grip_force(
+    tangential_n: float, lever_m: float, friction: float, brush: Callable[[], BrushPatch]
+) -> float:
+    """Smallest force per finger that carries an off-centre load on two compliant patches."""
+    if tangential_n < 1e-9:
+        return 0.0
+    low = minimum_grip_force(tangential_n, friction)
+    if lever_m < 1e-4:
+        return low
+    load, moment = np.array([0.0, tangential_n / 2]), tangential_n * lever_m / 2
+    high = low
+    while not brush().update(high, load, torsion_n_m=moment):
+        low, high = high, 1.5 * high
+    for _ in range(9):
+        middle = 0.5 * (low + high)
+        holds = brush().update(middle, load, torsion_n_m=moment)
+        low, high = (low, middle) if holds else (middle, high)
+    return high
 
 
 def measure_limit(
@@ -157,6 +185,7 @@ def measure_limit(
             offset=case.offset,
             solver=case.solver,
             correct=case.correct,
+            fingertip=case.fingertip,
         )
 
     firm = config(FIRM_N)
@@ -171,16 +200,36 @@ def measure_limit(
     levers = moment / np.maximum(tangential, 1e-9)
     half = firm.episode.gripper.pad_half_size_m
     candidates = np.union1d(np.arange(0, tangential.size, 10), np.argmax(tangential))
-    forces = [
-        off_centre_grip_force(
-            float(tangential[i]),
-            float(levers[i]),
+    skin = case.fingertip
+    if skin is None:
+        forces = [
+            off_centre_grip_force(
+                float(tangential[i]),
+                float(levers[i]),
+                case.obj.friction,
+                (half[1], half[2]),
+                firm.episode.contact.torsional_friction_m,
+            )
+            for i in candidates
+        ]
+    else:
+        normal, shear = taxel_stiffness(skin, (half[1], half[2]))
+        brush = functools.partial(
+            BrushPatch,
+            skin.taxels,
+            2 * half[1],
+            skin.curvature_radius_m,
+            normal,
             case.obj.friction,
-            (half[1], half[2]),
-            firm.episode.contact.torsional_friction_m,
+            shear,
         )
-        for i in candidates
-    ]
+        # The brush is slower than the closed form, and only the largest loads matter.
+        severity = tangential[candidates] * (1 + levers[candidates] / 0.005)
+        candidates = candidates[np.argsort(severity)[-12:]]
+        forces = [
+            patch_grip_force(float(tangential[i]), float(levers[i]), case.obj.friction, brush)
+            for i in candidates
+        ]
     worst = int(candidates[int(np.argmax(forces))])
     predicted = max(forces)
 
