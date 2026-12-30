@@ -49,10 +49,11 @@ def test_a_fine_brush_patch_converges_to_theory() -> None:
 
 
 @pytest.mark.physics
-def test_the_present_pad_cannot_slip_partially() -> None:
+def test_the_present_pad_does_not_move_before_gross_slip() -> None:
     curve = ramp(flat_pad())
-    assert curve.sliding[curve.load < 0.98].max() == 0.0
-    assert curve.sliding[(curve.load > 1.0) & (curve.load < 1.05)].min() == 1.0
+    assert curve.shift_m[curve.load < 0.99].max() < 1e-9
+    assert curve.sliding[curve.load > 1.001].min() == 1.0
+    assert curve.shift_m[-1] > 1e-3
 
 
 @pytest.mark.physics
