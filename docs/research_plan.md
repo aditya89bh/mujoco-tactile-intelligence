@@ -1,0 +1,83 @@
+# Research plan
+
+## Question
+
+Can tactile and force feedback let a robot detect slip, regulate grip force and keep
+a grasp stable without dropping objects or gripping too hard?
+
+Secondary questions:
+
+1. Does tactile feedback beat a well-tuned conventional force controller?
+2. Can slip be detected before gross object displacement?
+3. Can a controller stay stable while minimising grip force?
+4. How robust are tactile controllers to noise, latency, drift and dropout?
+5. Does one controller generalise across commercial applications?
+6. What can simulated tactile sensing not tell us about hardware?
+
+## Position in the wider roadmap
+
+This project continues two finished simulation studies:
+
+- [CNC tending](https://github.com/aditya89bh/mujoco-experience-aware-cnc-tending):
+  persistent memory gave no clear advantage over tuned conventional control (185
+  against 184 of 300 episodes).
+- [Memory-aware grasping](https://github.com/aditya89bh/memory-aware-grasping):
+  memory did not improve reliability over a tuned adaptive controller out of sample.
+  Its grippers had no sensor that could confirm an object was still held.
+
+Three lessons carry over. Strong baselines decide the result. Held-out data must stay
+closed until the end. Contact settings that look harmless can dominate the outcome;
+the CNC project measured 12-30 mm of creep below the friction limit before it enabled
+the noslip solver.
+
+## Controllers
+
+| ID | Controller | Input | Phase |
+| --- | --- | --- | --- |
+| C0 | Fixed effort | none | 01 (done) |
+| C1 | Closed-loop force (PI) | normal force | 01 (done) |
+| C2 | Reactive slip feedback | slip detector | 05 |
+| C3 | Adaptive tactile feedback | shear and normal force | 05 |
+| C4 | Multi-signal adaptive | several tactile signals | 05 |
+| Oracle | Privileged reference | ground truth | 05 |
+
+Reinforcement learning is out of scope.
+
+## Working hypotheses
+
+These are stated before the work so that they can fail.
+
+- **H1.** At equal mean grip force, C3 holds more objects than C1 when mass and
+  friction are unknown. C1 cannot adapt its setpoint, so the fair comparison is over
+  a range of setpoints, not one.
+- **H2.** Risk estimated from the shear-to-normal ratio rises before gross slip when
+  the friction coefficient is known, and loses that lead when it is not.
+- **H3.** The advantage of C2 disappears once sensing and drive latency together
+  exceed the time an object needs to slide 1 mm.
+
+## Phases
+
+Commit counts are planning estimates, not quotas.
+
+| Phase | Content | Estimate | Exit criterion |
+| --- | --- | --- | --- |
+| 01 | Repository, gripper bench, C0 and C1 | 25 | Friction limits match theory; paired baselines |
+| 02 | Industrial tactile laboratory with a Franka Panda | 25 | Bench results reproduced on the arm |
+| 03 | Tactile sensing and contact physics | 35 | Taxel array validated against contact truth |
+| 04 | Slip detection and signal processing | 30 | Detectors scored on labelled episodes |
+| 05 | Adaptive controllers C2-C4 and the oracle | 35 | Tuned on the tuning split only |
+| 06 | Warehouse sorting station | 30 | Repeated sorting cycles |
+| 07 | Delicate object handling station | 30 | Force-limited handling |
+| 08 | ROS 2 Jazzy integration | 45 | Launch tests pass on Ubuntu 24.04 |
+| 09 | Sensor faults and robustness | 25 | Fault matrix |
+| 10 | Benchmarks and ablations | 30 | One held-out evaluation |
+| 11 | Visualisation and demonstrations | 20 | Videos tied to recorded episodes |
+| 12 | Report and publication | 20 | Every claim traceable to an artefact |
+
+## Vocabulary
+
+- **Gross slip**: the object moved more than 1 mm in the gripper's pad plane.
+- **Slip risk**: friction utilisation, the tangential force over the friction limit.
+- **Incipient slip**: part of a contact patch slides while the rest sticks. The
+  present contact model has no patch mechanics, so this project makes no incipient
+  slip claims unless Phase 03 adds and validates such a model.
