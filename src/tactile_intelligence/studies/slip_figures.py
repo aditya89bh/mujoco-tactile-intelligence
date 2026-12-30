@@ -306,7 +306,8 @@ def sensors(rows: Rows, output: Path) -> None:
                 )  # fmt: skip
             places = np.arange(len(order))[::-1] + 0.22 * (1 - index)
             axes.scatter(
-                np.minimum(found, MOST_ALARMS), places, s=30, color=colour, marker=marker, edgecolors="white", linewidths=0.6, label=name,
+                np.minimum(found, MOST_ALARMS), places, s=30, color=colour, marker=marker,
+                edgecolors="white", linewidths=0.6, label=name,
                 zorder=3,
             )  # fmt: skip
         style(axes, title, "", "")
