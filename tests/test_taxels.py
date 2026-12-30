@@ -159,3 +159,16 @@ def test_simulation_is_deterministic() -> None:
             rig.step(5.0, (1.0, 0.5))
         results.append(np.array(rig.data.qpos))
     assert (results[0] == results[1]).all()
+
+
+@pytest.mark.parametrize("coupling", [0.0, 0.5])
+def test_contacts_never_pull(coupling: float) -> None:
+    config = RigConfig(FingertipConfig(coupling=coupling))
+    rig = FingertipRig(config)
+    smallest = 0.0
+    for step in range(500):
+        rig.step(10.0, (4.5 * max(0, step - 200) / 300, 0.0))
+        smallest = min(smallest, float(rig.truth().normal_n.min()))
+    assert smallest >= 0
+    with pytest.raises(ValueError, match="coupling"):
+        FingertipConfig(coupling=1.0)

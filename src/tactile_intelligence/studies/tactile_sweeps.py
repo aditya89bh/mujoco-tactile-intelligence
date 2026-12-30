@@ -100,7 +100,7 @@ def rig_cases() -> list[tuple[str, Any, RigConfig, float]]:
         )
     cases += [("taxels per side", n, _skin(taxels=n), NORMAL_N) for n in (4, 16)]
     cases += [("curvature (mm)", 1e3 * r, _skin(curvature_radius_m=r), 10.0) for r in (0.02, 0.08)]
-    cases += [("coupling", c, _skin(coupling=c), NORMAL_N) for c in (0.25, 1.0)]
+    cases += [("coupling", c, _skin(coupling=c), NORMAL_N) for c in (0.1, 0.25, 0.5)]
     cases += [("damping ratio", z, _skin(damping_ratio=z), NORMAL_N) for z in (0.4, 0.9)]
     cases += [
         ("added inertia (x)", s, _skin(added_normal_inertia_kg=0.32 * s,

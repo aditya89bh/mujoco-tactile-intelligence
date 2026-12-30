@@ -142,6 +142,8 @@ class FingertipConfig:
         )
         _require(self.taxels >= 2, "a fingertip needs at least 2 x 2 taxels")
         _require(self.contact_share < 1, "contact_share must lie within (0, 1)")
+        # At 1.0 the solver returned contacts that pull. Up to 0.5 none was seen.
+        _require(self.coupling <= 0.5, "coupling above 0.5 gives invalid contact forces")
 
 
 @dataclass(frozen=True)
