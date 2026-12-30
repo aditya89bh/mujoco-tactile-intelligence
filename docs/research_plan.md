@@ -64,7 +64,8 @@ Commit counts are planning estimates, not quotas.
 | 01 (done) | Repository, gripper bench, C0 and C1 | 25 | Friction limits match theory; paired baselines |
 | 02 (done) | Industrial tactile laboratory with a Franka Panda | 25 | Bench results reproduced on the arm |
 | 03 (done) | Tactile sensing and contact physics | 35 | Taxel array validated on the bench; one check on the arm failed |
-| 04 | Slip detection and signal processing | 30 | Detectors scored on labelled episodes |
+| 04A (done) | Slip detection and signal processing | 30 with 04B | Detectors scored on labelled episodes; none met the target |
+| 04B | Off-centre grasps on the compliant fingertip | | Cause of the failed arm check known |
 | 05 | Adaptive controllers C2-C4 and the oracle | 35 | Tuned on the tuning split only |
 | 06 | Warehouse sorting station | 30 | Repeated sorting cycles |
 | 07 | Delicate object handling station | 30 | Force-limited handling |

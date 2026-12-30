@@ -5,10 +5,11 @@ objects without dropping or over-squeezing them? This repository studies that qu
 in [MuJoCo](https://mujoco.org), with strong conventional baselines and negative
 results included.
 
-> **Status: Phase 03 of 12, simulation only.** There is a validated gripper bench, a
-> Franka Panda in an industrial laboratory cell, two baseline controllers and a compliant
-> tactile fingertip that is validated on the bench but not on the arm. Slip detection,
-> adaptive control, two further stations and ROS 2 are planned, not implemented. Nothing
+> **Status: Phase 04A of 12, simulation only.** There is a validated gripper bench, a
+> Franka Panda in an industrial laboratory cell, two baseline controllers, a compliant
+> tactile fingertip that is validated on the bench but not on the arm, and slip detectors
+> tested on the bench, none of which met its target. Adaptive control, two further
+> stations and ROS 2 are planned, not implemented. Nothing
 > here has been compared with hardware.
 
 ![Panda in the tactile laboratory](docs/media/laboratory_overview.png)
@@ -16,7 +17,8 @@ results included.
 Videos: [pick and place](docs/media/pick_and_place.mp4) ·
 [push resisted](docs/media/disturbance_held.mp4) ·
 [push, drop and recovery](docs/media/disturbance_drop.mp4) ·
-[partial to gross slip](docs/media/tactile_gross_slip.mp4)
+[partial to gross slip](docs/media/tactile_gross_slip.mp4) ·
+[slip detector](docs/media/slip_detected.mp4)
 
 ## Findings so far
 
@@ -36,11 +38,18 @@ Videos: [pick and place](docs/media/pick_and_place.mp4) ·
    slip at the friction limit. It passed 13 gates on the bench and failed one of eight checks on
    the arm (off-centre grips), so rigid pads stay the default there.
 6. **Distributed sensing helps where friction is unknown, but not everywhere.** Ideal taxels
-   separate partial from gross slip almost completely on a flat object and hardly on a ball.
+   separate partial from gross slip almost completely on a flat object. On a ball that needs a
+   feature that removes the tilt of the curved contact.
+7. **No slip detector met the target set in advance.** Taxels recognise slip better than total
+   force (precision-recall AUC 0.39 against 0.25). Slow overloads can be seen coming, at the price
+   of about 11 false alarms per minute. Sudden ones cannot.
 
 ![Partial slip: what the sensor reports and what the simulator knows](docs/figures/slip_progression.png)
 
-Details: [Phase 03 report](docs/phase_03_report.md),
+![A detector warns before gross slip](docs/figures/slip_detected.png)
+
+Details: [Phase 04A report](docs/phase_04a_report.md),
+[Phase 03 report](docs/phase_03_report.md),
 [Phase 02 report](docs/phase_02_report.md),
 [Phase 01 report](docs/phase_01_report.md).
 
@@ -81,6 +90,13 @@ Watch the pressure maps of a tactile fingertip live, or save them as a video wit
 uv run tactile-bench tactile configs/tactile/gross_slip.toml --view
 ```
 
+Add a slip detector and sensor errors to that video:
+
+```bash
+uv run tactile-bench tactile configs/tactile/gross_slip.toml --moderate-errors \
+  --detector "D3 distribution" --video slip.mp4
+```
+
 macOS needs MuJoCo's own launcher for the viewer:
 
 ```bash
@@ -113,7 +129,11 @@ scripts/check.sh
 | [Calibration](docs/sensor_calibration.md), [sensor errors](docs/sensor_noise_model.md) | What the simulated sensor reports, and how it can go wrong |
 | [Slip labels](docs/slip_ground_truth.md) | Definitions, independence, labelled episodes |
 | [Tactile ROS 2 interface](docs/tactile_ros2_interface.md) | Proposed messages, not implemented |
-| Reports: [01](docs/phase_01_report.md), [02](docs/phase_02_report.md), [03](docs/phase_03_report.md) | Results, limitations, open questions |
+| Slip detection: [literature](docs/slip_detection_research.md), [protocol](docs/detector_evaluation_protocol.md) | Verified references; rules fixed before any detector |
+| [Detectors](docs/slip_detection_algorithms.md), [features](docs/tactile_feature_analysis.md), [filters](docs/signal_processing.md) | What was built, what helps, what failed |
+| [Warning times](docs/detection_latency_analysis.md), [generalisation](docs/detector_generalisation.md) | Time left to react; other sensors, objects and skins |
+| [Off-centre grasps](docs/offcentre_grasp_investigation.md) | Investigation plan for the failed arm check |
+| Reports: [01](docs/phase_01_report.md), [02](docs/phase_02_report.md), [03](docs/phase_03_report.md), [04A](docs/phase_04a_report.md) | Results, limitations, open questions |
 
 ## Licence
 

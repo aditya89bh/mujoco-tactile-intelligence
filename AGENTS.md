@@ -2,7 +2,7 @@
 
 Research on tactile slip detection and grip-force control in MuJoCo. Work goes one
 phase at a time and stops for review at each phase boundary. The current state is in
-`docs/phase_03_report.md`; the roadmap is in `docs/research_plan.md`.
+`docs/phase_04a_report.md`; the roadmap is in `docs/research_plan.md`.
 
 ## Rules
 
@@ -17,6 +17,9 @@ phase at a time and stops for review at each phase boundary. The current state i
   gates are in `docs/tactile_physics_validation.md`. Run them again after touching it.
 - Slip labels (`label/`, `GroundTruth.patches`) are privileged. The brush model is a
   reference, not a measurement. Never use the grip-force rise during slip as a signal.
+- `detection/` runs on observations only and must not import truth; a test checks it. Rules for
+  scoring detectors are in `docs/detector_evaluation_protocol.md`. Its validation set has been
+  seen: develop on train and tune, and record a new set for the next claim.
 - Decoration (`simulation/decoration.py`) must never affect the physics; a test checks it.
 - Report negative results. Simulated contact force is not a tactile measurement, and
   excessive force is a damage-risk proxy only.
@@ -25,4 +28,5 @@ phase at a time and stops for review at each phase boundary. The current state i
 ## Commands
 
 `uv sync`, then `scripts/check.sh` before every commit. `uv run tactile-bench --help`
-lists the experiment commands.
+lists the experiment commands. `study slip-recording` writes 2.2 GB to the git-ignored
+`runs/slip_dataset`, which the other slip studies read.

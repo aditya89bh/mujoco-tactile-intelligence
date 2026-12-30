@@ -31,6 +31,7 @@ configs/laboratory/*.toml ─► ManipulationConfig ─► plan_task ─► moni
 | `environments` | `GraspEnvironment`: the bench and the Panda cell; the fingertip rig | yes |
 | `experiments` | Sequence, episode, manipulation tasks, trace, metrics, splits, statistics | no |
 | `analysis` | Friction limits, brush contact patch, tactile estimates, slip labels | no |
+| `detection` | Causal filters, slip features, detectors, alarm; event scoring | **no**, nor any truth (tested) |
 | `studies` | Studies and figures | only `incipient_slip` and `rig_experiments` |
 | `assets` | Vendored third-party models | no |
 
