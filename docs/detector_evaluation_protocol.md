@@ -102,4 +102,21 @@ measures how much depends on it. It cannot replace hardware.
 
 ## Changes
 
-None.
+**1. A second sample metric, added after looking at the training set and before any validation result.** In a sudden
+push the 100 ms before gross slip include time in which the push has not begun. Those samples are
+positive, but nothing can detect them, so even a perfect detector stays far from 1. The metric above is kept.
+"Visible" results additionally leave out positive samples from before the true utilisation passed 0.8.
+
+**2. Bootstrap intervals of sample metrics use every fifth sample** (10 ms), for speed. Neighbouring samples are nearly
+identical. Point estimates use all.
+
+**3. The distribution index of D3 and D4 is one of the constants chosen on the tuning set.** The first index
+("progress") was found to fail after unloading, on training episodes. See
+[tactile_feature_analysis.md](tactile_feature_analysis.md).
+
+**4. A second operating point, "risk", added after looking at the tuning set and before any validation result.** At
+useful thresholds most false alarms were raised while the grasp truly used 80 % or more of its friction, which
+the dataset provokes on purpose. For a grip controller that is a wanted warning. "Risk" uses the same threshold rule
+but counts only *unjustified* alarms, those raised below 80 %. **The rule above ("strict") stays the primary result and the
+only one that decides about Phase 05 candidates.** The true utilisation covers forces, not twisting moments, so
+"unjustified" is not meaningful in `shift-twisting`.
