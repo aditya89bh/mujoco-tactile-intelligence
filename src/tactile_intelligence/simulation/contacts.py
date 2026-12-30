@@ -106,6 +106,7 @@ def _point_velocity(
     """World velocity of the material point of ``geom`` at ``point``."""
     spatial = np.zeros(6)
     mujoco.mj_objectVelocity(model, data, mujoco.mjtObj.mjOBJ_GEOM, geom, spatial, 0)
-    arm = point - np.asarray(data.geom_xpos[geom], dtype=np.float64)
-    velocity: FloatArray = spatial[3:] + np.cross(spatial[:3], arm)
-    return velocity
+    wx, wy, wz, vx, vy, vz = spatial.tolist()
+    x, y, z = (point - data.geom_xpos[geom]).tolist()
+    # v + w x r, written out: np.cross dominated the episode's run time.
+    return np.array([vx + wy * z - wz * y, vy + wz * x - wx * z, vz + wx * y - wy * x])
