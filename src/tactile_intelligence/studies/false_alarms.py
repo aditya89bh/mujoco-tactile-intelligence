@@ -10,11 +10,11 @@ from pathlib import Path
 import numpy as np
 
 from tactile_intelligence.detection.evaluation import alarm_starts, score_alarms
-from tactile_intelligence.experiments.slip_dataset import RECORDINGS
 from tactile_intelligence.experiments.slip_scenarios import SlipSet
 from tactile_intelligence.studies.output import Row, write_csv, write_summary
 from tactile_intelligence.studies.slip_detection import load_designs, scores_of
 from tactile_intelligence.studies.slip_features import FeatureSet, compute
+from tactile_intelligence.studies.slip_recording import RECORDINGS
 
 NAMES = ("D1 force ratio", "D3 distribution", "D5 all")
 SETTLED_S = 0.15  # after the lift begins
