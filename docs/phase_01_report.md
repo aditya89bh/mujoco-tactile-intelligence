@@ -100,12 +100,13 @@ clang-format and clang-tidy do not apply yet.
 
 ## 8. CI
 
-A GitHub Actions workflow for Ubuntu 24.04 is defined. **It has not run**, because the
-repository has not been pushed. All checks above ran on macOS (arm64) only.
+The GitHub Actions workflow passes on Ubuntu 24.04: lint, types, all 124 tests and the
+package build ([first run](https://github.com/aditya89bh/mujoco-tactile-intelligence/actions/runs/52745902268)).
+The studies and figures were produced on macOS (arm64) and not regenerated on Ubuntu.
 
 ## 9. Commits
 
-37 commits, one coherent change each, under the configured Git identity. History was
+37 commits up to this report, one coherent change each, under the configured Git identity. History was
 not rewritten. In consequence, one controller test fails between the commit that
 tapers C1's setpoint and the one that adds the study tests: it assumed the old default
 ramp rate.
@@ -119,8 +120,8 @@ ramp rate.
 - Load cells are ideal. Drive error is a constant gain plus dry friction; there is no
   latency or backlash.
 - Objects are gripped centrally. Off-centre grasps and contact asymmetry are untested.
-- Reproducibility is verified on one machine. Other platforms may differ in the last
-  digits.
+- Bitwise reproducibility is verified on one platform at a time. Results may differ in
+  the last digits between platforms.
 - The viewer was tested on macOS only.
 - The roadmap spreadsheet could only be read as samples of each tab, so the plan
   follows the assignment and the two earlier repositories.
