@@ -43,9 +43,9 @@ VELOCITY_LIMITS = np.array([2.175, 2.175, 2.175, 2.175, 2.61, 2.61, 2.61])
 # Franka Control Interface documentation, "Limits for Panda".
 ACCELERATION_LIMITS = np.array([15.0, 7.5, 10.0, 12.5, 15.0, 20.0, 20.0])
 
-# Custom fingers are 27 mm longer than Franka's (pad centre at 103 mm), so that tall
+# Custom fingers are 37 mm longer than Franka's (pad centre at 103 mm), so that tall
 # objects clear the palm.
-TCP_OFFSET_M = 0.13
+TCP_OFFSET_M = 0.14
 _PALM_M = 0.0584
 # Columns: gripper x, y, z axes in the hand frame.
 GRIPPER_IN_HAND = np.array([[0.0, -1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, -1.0]])

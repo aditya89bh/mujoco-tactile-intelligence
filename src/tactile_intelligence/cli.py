@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import dataclasses
+import importlib
 import json
 from collections.abc import Sequence
 from pathlib import Path
@@ -11,6 +12,13 @@ from pathlib import Path
 from tactile_intelligence.config import load_config
 from tactile_intelligence.experiments.episode import run_episode
 from tactile_intelligence.experiments.provenance import save_run
+
+STUDIES = {
+    "physics": ("phase_01", "physics"),
+    "tuning": ("phase_01", "tuning"),
+    "baseline": ("phase_01", "baseline"),
+    "arm-physics": ("phase_02", "arm_physics"),
+}
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -30,9 +38,9 @@ def _parser() -> argparse.ArgumentParser:
     render.add_argument("--time", type=float, default=1.8, help="simulated time in seconds")
     render.add_argument("--output", type=Path, default=Path("bench.png"))
 
-    study = commands.add_parser("study", help="run a Phase 01 study")
-    study.add_argument("name", choices=("physics", "tuning", "baseline"))
-    study.add_argument("--output", type=Path, default=Path("results/phase_01"))
+    study = commands.add_parser("study", help="run a study and overwrite its results")
+    study.add_argument("name", choices=tuple(STUDIES))
+    study.add_argument("--output", type=Path, default=None)
     study.add_argument("--workers", type=int, default=None)
 
     figures = commands.add_parser("figures", help="draw the report figures (needs matplotlib)")
@@ -57,10 +65,9 @@ def main(arguments: Sequence[str] | None = None) -> int:
 
         render_episode(load_config(options.config), options.output, options.time)
     elif options.command == "study":
-        from tactile_intelligence.studies import baseline, physics, tuning
-
-        study = {"physics": physics, "tuning": tuning, "baseline": baseline}[options.name]
-        study.run(options.output, options.workers)
+        phase, module = STUDIES[options.name]
+        study = importlib.import_module(f"tactile_intelligence.studies.{module}")
+        study.run(options.output or Path("results") / phase, options.workers)
     else:
         from tactile_intelligence.studies import figures
 

@@ -16,6 +16,8 @@ from tactile_intelligence.interfaces import FloatArray
 # Object motion in the gripper that counts as slip. It is well above the
 # numerical creep measured in docs/phase_01_report.md.
 SLIP_DISPLACEMENT_M = 0.001
+# Pivoting about the pads that counts as slip on the arm: 1 mm at a 20 mm lever.
+SLIP_ROTATION_RAD = 0.05
 # Two-pad contact interrupted for longer than this counts as a drop.
 CONTACT_LOSS_S = 0.02
 
@@ -46,6 +48,15 @@ class EpisodeMetrics:
     hold_force_error_n: float | None
     max_friction_utilisation: float
     max_penetration_m: float
+
+
+def kept_in_place(metrics: EpisodeMetrics) -> bool:
+    """Held without translating or pivoting: the success criterion on the arm.
+
+    The bench grasps objects at their centre and needs no limit on rotation. An
+    off-centre load can pivot an object while its origin hardly moves.
+    """
+    return metrics.outcome is Outcome.HELD and metrics.max_rotation_rad <= SLIP_ROTATION_RAD
 
 
 def evaluate(trace: Trace, config: ExperimentConfig) -> EpisodeMetrics:

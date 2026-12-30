@@ -101,6 +101,9 @@ def test_arm_tracks_its_reference_within_limits(nominal: ManipulationResult) -> 
 def test_every_library_object_can_be_moved(name: str) -> None:
     result = run_manipulation(manipulation(name, 25.0))
     assert result.status is Status.COMPLETED
+    # Neither the palm nor a finger plate touches the object.
+    assert result.trace is not None
+    assert not result.trace["robot/other_contacts"].any()
     assert result.metrics is not None
     assert result.metrics.outcome is Outcome.HELD
 

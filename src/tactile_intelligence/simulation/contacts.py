@@ -60,11 +60,13 @@ def object_contacts(
     """
     samples = []
     wrench = np.zeros(6)
-    for index in range(data.ncon):
+    velocities: dict[int, list[float]] = {}
+    pairs = data.contact.geom[: data.ncon].tolist()
+    for index, (first, second) in enumerate(pairs):
+        if first not in object_geoms and second not in object_geoms:
+            continue
         contact = data.contact[index]
-        first, second = int(contact.geom1), int(contact.geom2)
-        touching = first in object_geoms or second in object_geoms
-        if not touching or contact.efc_address < 0:
+        if contact.efc_address < 0:
             continue
         mujoco.mj_contactForce(model, data, index, wrench)
         frame = np.array(contact.frame, dtype=np.float64).reshape(3, 3)
@@ -80,8 +82,11 @@ def object_contacts(
             tangential = frame[1] * wrench[1] + frame[2] * wrench[2]
             own, other = second, first
         position = np.array(contact.pos, dtype=np.float64)
-        relative = _point_velocity(model, data, own, position) - _point_velocity(
-            model, data, other, position
+        for geom in (own, other):
+            if geom not in velocities:
+                velocities[geom] = _spatial_velocity(model, data, geom)
+        relative = _point_velocity(data, own, velocities[own], position) - _point_velocity(
+            data, other, velocities[other], position
         )
         normal_velocity = float(relative @ frame[0])
         samples.append(
@@ -102,13 +107,18 @@ def object_contacts(
     return samples
 
 
-def _point_velocity(
-    model: mujoco.MjModel, data: mujoco.MjData, geom: int, point: FloatArray
-) -> FloatArray:
-    """World velocity of the material point of ``geom`` at ``point``."""
+def _spatial_velocity(model: mujoco.MjModel, data: mujoco.MjData, geom: int) -> list[float]:
     spatial = np.zeros(6)
     mujoco.mj_objectVelocity(model, data, mujoco.mjtObj.mjOBJ_GEOM, geom, spatial, 0)
-    wx, wy, wz, vx, vy, vz = spatial.tolist()
+    values: list[float] = spatial.tolist()
+    return values
+
+
+def _point_velocity(
+    data: mujoco.MjData, geom: int, spatial: list[float], point: FloatArray
+) -> FloatArray:
+    """World velocity of the material point of ``geom`` at ``point``."""
+    wx, wy, wz, vx, vy, vz = spatial
     x, y, z = (point - data.geom_xpos[geom]).tolist()
     # v + w x r, written out: np.cross dominated the episode's run time.
     return np.array([vx + wy * z - wz * y, vy + wz * x - wx * z, vz + wx * y - wy * x])

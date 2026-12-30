@@ -23,37 +23,60 @@ from collections.abc import Collection
 import mujoco
 import numpy as np
 
+from tactile_intelligence.interfaces import FloatArray
+
 
 class ContactBiasCorrection:
     """Apply between ``mj_step1`` and ``mj_step2``."""
 
     def __init__(self, model: mujoco.MjModel, object_geoms: Collection[int]) -> None:
         self._model = model
-        self._geoms = frozenset(object_geoms)
+        self._is_object = np.isin(np.arange(model.ngeom), list(object_geoms))
         self._jacp = np.zeros((3, model.nv))
         self._jacr = np.zeros((3, model.nv))
 
     def apply(self, data: mujoco.MjData) -> None:
-        for index in range(data.ncon):
-            contact = data.contact[index]
-            address = int(contact.efc_address)
-            first, second = int(contact.geom1), int(contact.geom2)
-            if address < 0 or not (first in self._geoms or second in self._geoms):
-                continue
-            frame = np.array(contact.frame).reshape(3, 3)
-            point = np.array(contact.pos)
-            linear_1, angular_1 = self._bias(data, point, first)
-            linear_2, angular_2 = self._bias(data, point, second)
-            # Row order for an elliptic cone: normal, two tangents, torsion, two rolling.
-            bias = np.concatenate([frame @ (linear_2 - linear_1), frame @ (angular_2 - angular_1)])
-            rows = int(contact.dim)
-            damping = np.array(data.efc_KBIP[address : address + rows, 1])
-            keep = 1 - 0.5 * self._model.opt.timestep * damping
-            data.efc_aref[address : address + rows] -= keep * bias[:rows]
+        count = data.ncon
+        geoms = np.array(data.contact.geom[:count]).reshape(-1, 2)
+        addresses = np.array(data.contact.efc_address[:count])
+        rows = np.flatnonzero((addresses >= 0) & self._is_object[geoms].any(axis=1))
+        if not rows.size:
+            return
+        points = np.array(data.contact.pos[:count])[rows]
+        frames = np.array(data.contact.frame[:count]).reshape(-1, 3, 3)[rows]
+        bodies = self._model.geom_bodyid[geoms[rows]]
+        linear, angular = np.zeros((rows.size, 3)), np.zeros((rows.size, 3))
+        for body in np.unique(bodies).tolist():
+            # The bias acts on geom2 relative to geom1, like MuJoCo's contact velocity.
+            sign = (bodies[:, 1] == body).astype(float) - (bodies[:, 0] == body)
+            at_points, rotational = self._bias(data, body, points)
+            linear += sign[:, None] * at_points
+            angular += sign[:, None] * rotational
+        # Row order for an elliptic cone: normal, two tangents, torsion, two rolling.
+        bias = np.concatenate(
+            [np.einsum("nij,nj->ni", frames, v) for v in (linear, angular)], axis=1
+        )
+        dims = np.array(data.contact.dim[:count])[rows]
+        half_step = 0.5 * self._model.opt.timestep
+        for start, dim, values in zip(addresses[rows].tolist(), dims.tolist(), bias, strict=True):
+            damping = np.array(data.efc_KBIP[start : start + dim, 1])
+            data.efc_aref[start : start + dim] -= (1 - half_step * damping) * values[:dim]
 
     def _bias(
-        self, data: mujoco.MjData, point: np.ndarray, geom: int
-    ) -> tuple[np.ndarray, np.ndarray]:
-        body = int(self._model.geom_bodyid[geom])
-        mujoco.mj_jacDot(self._model, data, self._jacp, self._jacr, point, body)
-        return self._jacp @ data.qvel, self._jacr @ data.qvel
+        self, data: mujoco.MjData, body: int, points: FloatArray
+    ) -> tuple[FloatArray, FloatArray]:
+        """``Jdot qvel`` of one body: linear at each point, and angular."""
+        origin = np.array(data.xpos[body])
+        mujoco.mj_jacDot(self._model, data, self._jacp, self._jacr, origin, body)
+        linear, angular = self._jacp @ data.qvel, self._jacr @ data.qvel
+        velocity = np.zeros(6)
+        mujoco.mj_objectVelocity(self._model, data, mujoco.mjtObj.mjOBJ_XBODY, body, velocity, 0)
+        # a(p) = a(o) + alpha x r + w x (w x r), as one matrix acting on r = p - o.
+        spin = _cross_matrix(velocity[:3])
+        carry = _cross_matrix(angular) + spin @ spin
+        return linear + (points - origin) @ carry.T, angular
+
+
+def _cross_matrix(vector: FloatArray) -> FloatArray:
+    x, y, z = vector.tolist()
+    return np.array([[0.0, -z, y], [z, 0.0, -x], [-y, x, 0.0]])
