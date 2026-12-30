@@ -49,7 +49,7 @@ def test_digest_ignores_the_name_but_not_the_physics() -> None:
         ({"object": {"size_m": [0.2, 0.05, 0.08]}}, "too wide"),
         ({"object": {"size_m": [0.05, 0.05, 0.02]}}, "too low"),
         ({"solver": {"noslip_iterations": 1.5}}, "must be int"),
-        ({"solver": {"timestep_s": 0.004}}, "twice the timestep"),
+        ({"contact": {"time_constant_s": 0.0015}}, "twice the timestep"),
         ({"controller": {"period_s": 0.0015}}, "whole multiple"),
         ({"controller": {"target_force_n": 100}}, "exceeds"),
         ({"disturbances": [{"force_n": [1.0]}]}, "must have 3 elements"),

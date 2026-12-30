@@ -61,17 +61,22 @@ class SolverConfig:
 
 @dataclass(frozen=True)
 class ContactConfig:
-    """Fingertip-object contact compliance.
+    """Pad-object contact compliance (MuJoCo ``solref`` and ``solimp``).
 
-    ``time_constant_s`` and ``damping_ratio`` are MuJoCo ``solref``. They are
-    numerical choices, not a calibrated model of an elastomer.
+    The impedance rises from min to max over ``impedance_width_m`` of compression,
+    so the pad stiffens as it is squeezed: 1.4 to 2.8 mm between 3 and 40 N. That is
+    the right order for a soft fingertip but is not calibrated to a material.
+
+    A stiffer pad is not a safer choice. MuJoCo couples sliding to separation, so a
+    pad compressed by less than about ``2 * friction * speed * time_constant_s``
+    chatters while the object slides.
     """
 
-    time_constant_s: float = 0.005
+    time_constant_s: float = 0.01
     damping_ratio: float = 1.0
-    impedance_min: float = 0.95
-    impedance_max: float = 0.99
-    impedance_width_m: float = 0.001
+    impedance_min: float = 0.2
+    impedance_max: float = 0.95
+    impedance_width_m: float = 0.003
     torsional_friction_m: float = 0.005
     rolling_friction_m: float = 0.0001
 
@@ -137,6 +142,8 @@ class GripperConfig:
     max_opening_m: float = 0.10
     finger_mass_kg: float = 0.15
     pad_mass_kg: float = 0.02
+    # Gap between each pad and the object before closing (a pre-shaped approach).
+    approach_clearance_m: float = 0.005
     pad_half_size_m: Vector3 = (0.004, 0.01, 0.01)
     finger_damping_n_s_m: float = 80.0
     friction_loss_n: float = 0.3
@@ -151,6 +158,7 @@ class GripperConfig:
             "max_opening_m",
             "finger_mass_kg",
             "pad_mass_kg",
+            "approach_clearance_m",
             "finger_damping_n_s_m",
             "effort_gain",
             "carriage_mass_kg",
@@ -245,7 +253,8 @@ class ExperimentConfig:
             "controller period_s must be a whole multiple of the timestep",
         )
         _require(
-            self.object.grasp_width_m <= self.gripper.max_opening_m - 0.005,
+            self.object.grasp_width_m + 2 * self.gripper.approach_clearance_m
+            <= self.gripper.max_opening_m + 1e-12,
             "object is too wide for the gripper opening",
         )
         _require(

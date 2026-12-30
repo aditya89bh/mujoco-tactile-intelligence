@@ -80,7 +80,7 @@ def test_contact_frames_are_right_handed_with_normals_into_the_object(shape: str
             assert contact.normal_force_n > 0
             assert contact.tangential_force_n @ contact.frame[0] == pytest.approx(0, abs=1e-9)
             assert contact.friction_utilisation <= 1 + 1e-6
-            assert abs(contact.position_m[0]) == pytest.approx(0.025, abs=1e-3)
+            assert abs(contact.position_m[0]) == pytest.approx(0.025, abs=2e-3)
 
 
 @pytest.mark.parametrize("shape", SHAPES)

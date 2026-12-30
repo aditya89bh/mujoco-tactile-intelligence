@@ -87,8 +87,8 @@ def test_fingers_stay_symmetric_and_opening_is_reported() -> None:
         bench.step(EnvironmentCommand(10.0, 0.0), np.zeros(6))
     left, right = (bench.data.joint(f"{side}_finger").qpos[0] for side in ("left", "right"))
     assert left == pytest.approx(right, abs=1e-5)
-    # Pads press slightly into the compliant contact, never by more than 0.1 mm a side.
-    assert 0.0498 < bench.observe().opening_m < 0.05
+    # At 10 N each compliant pad is compressed by about 1.5 mm.
+    assert bench.observe().opening_m == pytest.approx(0.05 - 2 * 0.0015, abs=2e-4)
 
 
 @pytest.mark.parametrize("gain", [0.8, 1.0, 1.2])

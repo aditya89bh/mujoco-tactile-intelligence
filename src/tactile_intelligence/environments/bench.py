@@ -28,7 +28,9 @@ class GripperBench:
     def __init__(self, config: ExperimentConfig) -> None:
         self.model = build_model(config)
         self.data = mujoco.MjData(self.model)
-        self._max_opening_m = config.gripper.max_opening_m
+        self._initial_opening_m = (
+            config.object.grasp_width_m + 2 * config.gripper.approach_clearance_m
+        )
         model = self.model
         self._object_body = int(model.body(OBJECT).id)
         self._object_geom = int(model.geom(OBJECT).id)
@@ -71,7 +73,7 @@ class GripperBench:
         left, right = (cell.read(self.data) for cell in self._cells)
         return Observation(
             time_s=self.time_s,
-            opening_m=self._max_opening_m - float(self.data.qpos[self._finger_qpos].sum()),
+            opening_m=self._initial_opening_m - float(self.data.qpos[self._finger_qpos].sum()),
             closing_speed_m_s=float(self.data.qvel[self._finger_dofs].sum()),
             left=left,
             right=right,

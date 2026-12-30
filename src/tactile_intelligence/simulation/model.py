@@ -25,6 +25,7 @@ LIFT_JOINT = "lift"
 LIFT_ACTUATOR = "lift_servo"
 GRIP_ACTUATOR = "grip_effort"
 GRIP_TENDON = "grip"
+SUPPORT_FRICTION = 0.5
 
 _STEEL = (0.45, 0.48, 0.52, 1.0)
 _DARK = (0.16, 0.17, 0.19, 1.0)
@@ -64,7 +65,10 @@ def _set_options(spec: mujoco.MjSpec, config: ExperimentConfig) -> None:
     solver = config.solver
     spec.option.timestep = solver.timestep_s
     spec.option.gravity = [0, 0, -solver.gravity_m_s2]
-    spec.option.integrator = mujoco.mjtIntegrator.mjINT_IMPLICITFAST
+    # Not implicitfast: it applies the carriage servo's damping after the contact
+    # forces are solved, so the gripper runs ahead of the object by about one
+    # timestep of travel (0.3 mm at 0.3 m/s) without any slip.
+    spec.option.integrator = mujoco.mjtIntegrator.mjINT_EULER
     spec.option.solver = mujoco.mjtSolver.mjSOL_NEWTON
     spec.option.cone = (
         mujoco.mjtCone.mjCONE_ELLIPTIC
@@ -89,6 +93,12 @@ def _add_scene(spec: mujoco.MjSpec) -> None:
         rgba=_SUPPORT,
         contype=0,
         conaffinity=1,
+        # The support outranks the object: pad compliance must not apply to it.
+        priority=2,
+        condim=3,
+        friction=[SUPPORT_FRICTION, 0.005, 0.0001],
+        solref=[0.01, 1],
+        solimp=[0.95, 0.99, 0.001, 0.5, 2],
     )
 
 
@@ -111,7 +121,7 @@ def _add_object(spec: mujoco.MjSpec, config: ExperimentConfig) -> None:
         contype=1,
         conaffinity=0,
         condim=4,
-        # The object's parameters win over the pad's, so the configured friction
+        # Against a pad the object's parameters win , so the configured friction
         # is the contact's friction and not a maximum of two values.
         priority=1,
         friction=[obj.friction, contact.torsional_friction_m, contact.rolling_friction_m],
@@ -183,7 +193,7 @@ def _add_finger(carriage: mujoco.MjsBody, finger: Finger, config: ExperimentConf
     grip = config.gripper
     inward = 1 if finger is Finger.LEFT else -1
     half_x, half_y, half_z = grip.pad_half_size_m
-    travel = grip.max_opening_m / 2
+    travel = config.object.grasp_width_m / 2 + grip.approach_clearance_m
     # The body origin is the centre of the pad's contact face.
     body = carriage.add_body(name=finger_name(finger), pos=[-inward * travel, 0, 0])
     _set_inertial(body, grip.finger_mass_kg, (1e-4, 1e-4, 1e-4))
