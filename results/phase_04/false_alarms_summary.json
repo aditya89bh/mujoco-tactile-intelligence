@@ -1,0 +1,14 @@
+{
+  "alarms": 227,
+  "versions": {
+    "tactile_intelligence": "0.1.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.6.0",
+    "python": "3.12.3",
+    "platform": "Linux-x86_64"
+  },
+  "git": {
+    "commit": "a93baec47a916ba0b284833d5f107b2b1f73038e",
+    "dirty": false
+  }
+}

@@ -42,7 +42,7 @@ Logistic regression is fitted by Newton's method on the training set, 162 episod
 | D5 aggregate | moving average 30 ms | penalty 1e-4 | 0.80 / 0.80 |
 | D5 all | none | penalty 1e-3 | 0.69 / 0.52 |
 
-All weights are in `detector_weights.csv`, all 440 or so trials in `detector_trials.csv`, the finished detectors in `detector_designs.json`.
+All weights are in `detector_weights.csv`, all 836 trials in `detector_trials.csv`, the finished detectors in `detector_designs.json`.
 
 ## Cost
 

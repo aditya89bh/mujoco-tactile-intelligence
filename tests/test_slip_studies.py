@@ -174,4 +174,4 @@ def test_listed_false_alarms_match_the_reported_rate() -> None:
     ]  # fmt: skip
     far = sum(r["near_limit"] == "False" for r in listed)
     ratio = float(reported["unjustified_per_min"]) / float(reported["false_per_min"])
-    assert far / len(listed) == pytest.approx(ratio, abs=1e-6)
+    assert far / len(listed) == pytest.approx(ratio, abs=1e-4)

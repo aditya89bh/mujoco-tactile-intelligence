@@ -29,14 +29,15 @@ What else was tested:
 | --- | --- | --- |
 | Resolution 16 x 16 | Sphere, evenness: 0.60 → 0.59. Uniformity 0.96 → 0.98, with errors 0.84 → 0.91 | **Not the cause**, but helps the corrected feature |
 | Object radius 12 / 50 mm | Sphere, evenness: 0.14 / 0.71 | As tilt predicts. Below 0.5 the feature is misleading, not merely weak |
-| Active taxels and patch size | 13 to 48 loaded taxels. Fewest: stiff skin | Matters for uniformity: 0.80 on a sphere with 9 taxels |
+| Active taxels and patch size | 9 to 48 loaded taxels at 8 x 8 | Matters below about ten: uniformity 0.80 on a sphere with 9 taxels |
 | Skin 4 x softer | Ideal: up to 1.00. With errors on a flat object: 0.60 | Softer skin spreads the same force over more taxels, each closer to the noise |
 | Skin 4 x stiffer | Flat, evenness 0.74 | Too few taxels to see an edge |
-| Fingertip radius 20 / 80 mm | Uniformity 0.94-0.98 | Minor |
+| Fingertip radius 20 / 80 mm | Uniformity 0.91-0.98 ideal, 0.69-0.85 with errors | A flat fingertip is worse with errors, for the same reason as soft skin |
 | Sampling at 100, 50, 20 Hz | No loss on these slow ramps | Not the cause here. Bandwidth costs *time*, see [latency](detection_latency_analysis.md) |
 
 **The fall from 0.97 to 0.72 on a flat object is due to several errors, none dominant.** Alone: noise 0.81, hysteresis 0.84,
-gain spread 0.87, quantisation 0.94. Bias, crosstalk and delay do nothing (bias is removed by zeroing). Leaving out any one of
+gain spread 0.87, quantisation 0.94. Bias and crosstalk do nothing (zeroing removes bias), and delay
+does no harm to this metric, which ignores time. Leaving out any one of
 them recovers at most 0.81. **More noise closes the window**: 10 mN per taxel leaves 0.66 of evenness and 0.71 of uniformity,
 20 mN leaves 0.56 and 0.61.
 
@@ -97,7 +98,7 @@ label: see [slip_ground_truth.md](slip_ground_truth.md#under-fast-loads-the-loca
 ## Features that failed
 
 - **`progress`** reads "all sliding" after a load is taken away, although the grasp is safe: the skin keeps shear from the peak. PR-AUC
-  0.05 on training episodes, against 0.98-1.00 separation on rising ramps. **A feature tested on loading only is not tested.**
+  0.05-0.06 on the tuning set, against a separation of 0.89-1.00 on rising ramps. **A feature tested on loading only is not tested.**
 - **`uniformity`** has a milder form of the same weakness. `limit_use` was built to avoid it, yet uniformity was chosen on the
   tuning set.
 - **`limit_use`** is blind to twisting and knows nothing before the edge first slides.

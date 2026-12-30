@@ -1,0 +1,228 @@
+condition,detector,point,episode,shape,loading,after_lift_ms,during_lift_off,near_limit
+ideal,D1 force ratio,strict,validate-110,cuboid,marginal,1386.0,False,True
+ideal,D1 force ratio,risk,validate-043,cylinder,cycle,850.0,False,True
+ideal,D1 force ratio,risk,validate-043,cylinder,cycle,1210.0,False,True
+ideal,D1 force ratio,risk,validate-074,sphere,marginal,1386.0,False,True
+ideal,D1 force ratio,risk,validate-084,cuboid,overload,60.0,True,False
+ideal,D1 force ratio,risk,validate-108,cuboid,stable,50.0,True,False
+ideal,D1 force ratio,risk,validate-110,cuboid,marginal,1256.0,False,True
+ideal,D1 force ratio,risk,validate-121,cylinder,pulse,856.0,False,True
+ideal,D1 force ratio,risk,validate-140,cuboid,shock,48.0,True,False
+ideal,D1 force ratio,risk,validate-184,sphere,pulse,1038.0,False,False
+ideal,D1 force ratio,risk,validate-193,cuboid,pulse,48.0,True,False
+ideal,D1 force ratio,risk,validate-193,cuboid,pulse,866.0,False,True
+ideal,D1 force ratio,risk,validate-199,cylinder,partial,56.0,True,False
+ideal,D1 force ratio,risk,validate-207,sphere,stable,58.0,True,False
+ideal,D3 distribution,strict,validate-001,cuboid,partial,1372.0,False,False
+ideal,D3 distribution,strict,validate-025,sphere,cycle,84.0,True,False
+ideal,D3 distribution,strict,validate-025,sphere,cycle,826.0,False,False
+ideal,D3 distribution,strict,validate-038,cylinder,marginal,1730.0,False,True
+ideal,D3 distribution,strict,validate-072,sphere,stable,80.0,True,False
+ideal,D3 distribution,strict,validate-073,sphere,partial,60.0,True,False
+ideal,D3 distribution,strict,validate-074,sphere,marginal,1402.0,False,True
+ideal,D3 distribution,strict,validate-078,sphere,step,94.0,True,False
+ideal,D3 distribution,strict,validate-110,cuboid,marginal,1418.0,False,True
+ideal,D3 distribution,strict,validate-119,cylinder,marginal,1250.0,False,True
+ideal,D3 distribution,strict,validate-121,cylinder,pulse,908.0,False,True
+ideal,D3 distribution,strict,validate-128,sphere,marginal,1468.0,False,True
+ideal,D3 distribution,strict,validate-153,sphere,stable,286.0,False,False
+ideal,D3 distribution,strict,validate-160,sphere,cycle,1022.0,False,False
+ideal,D3 distribution,strict,validate-160,sphere,cycle,1388.0,False,False
+ideal,D3 distribution,strict,validate-184,sphere,pulse,1180.0,False,False
+ideal,D3 distribution,strict,validate-187,sphere,cycle,946.0,False,False
+ideal,D3 distribution,strict,validate-187,sphere,cycle,1170.0,False,False
+ideal,D3 distribution,strict,validate-193,cuboid,pulse,1028.0,False,True
+ideal,D3 distribution,strict,validate-208,sphere,partial,1330.0,False,False
+ideal,D3 distribution,risk,validate-001,cuboid,partial,1352.0,False,False
+ideal,D3 distribution,risk,validate-025,sphere,cycle,70.0,True,False
+ideal,D3 distribution,risk,validate-025,sphere,cycle,608.0,False,False
+ideal,D3 distribution,risk,validate-034,cuboid,cycle,922.0,False,False
+ideal,D3 distribution,risk,validate-034,cuboid,cycle,1166.0,False,False
+ideal,D3 distribution,risk,validate-037,cylinder,partial,62.0,True,False
+ideal,D3 distribution,risk,validate-038,cylinder,marginal,1580.0,False,True
+ideal,D3 distribution,risk,validate-043,cylinder,cycle,1188.0,False,True
+ideal,D3 distribution,risk,validate-048,sphere,overload,408.0,False,False
+ideal,D3 distribution,risk,validate-072,sphere,stable,62.0,True,False
+ideal,D3 distribution,risk,validate-073,sphere,partial,56.0,True,False
+ideal,D3 distribution,risk,validate-074,sphere,marginal,1358.0,False,True
+ideal,D3 distribution,risk,validate-078,sphere,step,76.0,True,False
+ideal,D3 distribution,risk,validate-105,sphere,step,102.0,True,False
+ideal,D3 distribution,risk,validate-110,cuboid,marginal,1376.0,False,True
+ideal,D3 distribution,risk,validate-119,cylinder,marginal,1210.0,False,True
+ideal,D3 distribution,risk,validate-121,cylinder,pulse,874.0,False,True
+ideal,D3 distribution,risk,validate-128,sphere,marginal,1402.0,False,True
+ideal,D3 distribution,risk,validate-137,cuboid,marginal,1620.0,False,True
+ideal,D3 distribution,risk,validate-146,cylinder,marginal,1574.0,False,True
+ideal,D3 distribution,risk,validate-153,sphere,stable,120.0,True,False
+ideal,D3 distribution,risk,validate-160,sphere,cycle,1002.0,False,False
+ideal,D3 distribution,risk,validate-166,cuboid,pulse,902.0,False,True
+ideal,D3 distribution,risk,validate-184,sphere,pulse,1154.0,False,False
+ideal,D3 distribution,risk,validate-187,sphere,cycle,900.0,False,True
+ideal,D3 distribution,risk,validate-187,sphere,cycle,1158.0,False,False
+ideal,D3 distribution,risk,validate-193,cuboid,pulse,372.0,False,False
+ideal,D3 distribution,risk,validate-207,sphere,stable,56.0,True,False
+ideal,D3 distribution,risk,validate-208,sphere,partial,1318.0,False,True
+ideal,D3 distribution,risk,validate-209,sphere,marginal,1526.0,False,True
+ideal,D5 all,strict,validate-001,cuboid,partial,36.0,True,False
+ideal,D5 all,strict,validate-025,sphere,cycle,94.0,True,False
+ideal,D5 all,strict,validate-041,cylinder,shock,34.0,True,False
+ideal,D5 all,strict,validate-042,cylinder,step,36.0,True,False
+ideal,D5 all,strict,validate-068,cylinder,shock,34.0,True,False
+ideal,D5 all,strict,validate-101,sphere,marginal,44.0,True,False
+ideal,D5 all,strict,validate-110,cuboid,marginal,1408.0,False,True
+ideal,D5 all,strict,validate-113,cuboid,shock,34.0,True,False
+ideal,D5 all,strict,validate-119,cylinder,marginal,1280.0,False,True
+ideal,D5 all,strict,validate-121,cylinder,pulse,910.0,False,True
+ideal,D5 all,strict,validate-128,sphere,marginal,1538.0,False,True
+ideal,D5 all,strict,validate-166,cuboid,pulse,926.0,False,True
+ideal,D5 all,strict,validate-167,cuboid,shock,34.0,True,False
+ideal,D5 all,strict,validate-207,sphere,stable,48.0,True,False
+ideal,D5 all,risk,validate-001,cuboid,partial,34.0,True,False
+ideal,D5 all,risk,validate-025,sphere,cycle,72.0,True,False
+ideal,D5 all,risk,validate-041,cylinder,shock,34.0,True,False
+ideal,D5 all,risk,validate-042,cylinder,step,34.0,True,False
+ideal,D5 all,risk,validate-068,cylinder,shock,34.0,True,False
+ideal,D5 all,risk,validate-070,cylinder,cycle,74.0,True,False
+ideal,D5 all,risk,validate-072,sphere,stable,74.0,True,False
+ideal,D5 all,risk,validate-073,sphere,partial,70.0,True,False
+ideal,D5 all,risk,validate-078,sphere,step,80.0,True,False
+ideal,D5 all,risk,validate-101,sphere,marginal,42.0,True,False
+ideal,D5 all,risk,validate-110,cuboid,marginal,1382.0,False,True
+ideal,D5 all,risk,validate-113,cuboid,shock,32.0,True,False
+ideal,D5 all,risk,validate-119,cylinder,marginal,1246.0,False,True
+ideal,D5 all,risk,validate-121,cylinder,pulse,896.0,False,True
+ideal,D5 all,risk,validate-128,sphere,marginal,1442.0,False,True
+ideal,D5 all,risk,validate-139,cuboid,pulse,832.0,False,True
+ideal,D5 all,risk,validate-140,cuboid,shock,34.0,True,False
+ideal,D5 all,risk,validate-162,cuboid,stable,34.0,True,False
+ideal,D5 all,risk,validate-166,cuboid,pulse,894.0,False,True
+ideal,D5 all,risk,validate-167,cuboid,shock,32.0,True,False
+ideal,D5 all,risk,validate-174,cylinder,overload,36.0,True,False
+ideal,D5 all,risk,validate-193,cuboid,pulse,34.0,True,False
+ideal,D5 all,risk,validate-193,cuboid,pulse,928.0,False,True
+ideal,D5 all,risk,validate-196,cuboid,cycle,976.0,False,True
+ideal,D5 all,risk,validate-207,sphere,stable,48.0,True,False
+moderate,D1 force ratio,strict,validate-108,cuboid,stable,62.0,True,False
+moderate,D1 force ratio,strict,validate-110,cuboid,marginal,1386.0,False,True
+moderate,D1 force ratio,strict,validate-193,cuboid,pulse,62.0,True,False
+moderate,D1 force ratio,strict,validate-193,cuboid,pulse,934.0,False,True
+moderate,D1 force ratio,risk,validate-043,cylinder,cycle,854.0,False,True
+moderate,D1 force ratio,risk,validate-074,sphere,marginal,1396.0,False,True
+moderate,D1 force ratio,risk,validate-084,cuboid,overload,70.0,True,False
+moderate,D1 force ratio,risk,validate-108,cuboid,stable,60.0,True,False
+moderate,D1 force ratio,risk,validate-110,cuboid,marginal,1282.0,False,True
+moderate,D1 force ratio,risk,validate-113,cuboid,shock,64.0,True,False
+moderate,D1 force ratio,risk,validate-121,cylinder,pulse,880.0,False,True
+moderate,D1 force ratio,risk,validate-140,cuboid,shock,60.0,True,False
+moderate,D1 force ratio,risk,validate-184,sphere,pulse,1070.0,False,True
+moderate,D1 force ratio,risk,validate-193,cuboid,pulse,58.0,True,False
+moderate,D1 force ratio,risk,validate-193,cuboid,pulse,194.0,False,False
+moderate,D1 force ratio,risk,validate-193,cuboid,pulse,868.0,False,True
+moderate,D1 force ratio,risk,validate-199,cylinder,partial,66.0,True,False
+moderate,D1 force ratio,risk,validate-207,sphere,stable,70.0,True,False
+moderate,D3 distribution,strict,validate-025,sphere,cycle,364.0,False,False
+moderate,D3 distribution,strict,validate-038,cylinder,marginal,1726.0,False,True
+moderate,D3 distribution,strict,validate-070,cylinder,cycle,272.0,False,False
+moderate,D3 distribution,strict,validate-072,sphere,stable,202.0,False,False
+moderate,D3 distribution,strict,validate-074,sphere,marginal,1394.0,False,True
+moderate,D3 distribution,strict,validate-078,sphere,step,322.0,False,False
+moderate,D3 distribution,strict,validate-105,sphere,step,336.0,False,False
+moderate,D3 distribution,strict,validate-110,cuboid,marginal,1430.0,False,True
+moderate,D3 distribution,strict,validate-128,sphere,marginal,1524.0,False,True
+moderate,D3 distribution,strict,validate-146,cylinder,marginal,1668.0,False,False
+moderate,D3 distribution,strict,validate-153,sphere,stable,424.0,False,False
+moderate,D3 distribution,strict,validate-160,sphere,cycle,1044.0,False,False
+moderate,D3 distribution,strict,validate-160,sphere,cycle,1412.0,False,False
+moderate,D3 distribution,strict,validate-184,sphere,pulse,1224.0,False,False
+moderate,D3 distribution,strict,validate-187,sphere,cycle,972.0,False,False
+moderate,D3 distribution,strict,validate-187,sphere,cycle,1190.0,False,False
+moderate,D3 distribution,strict,validate-208,sphere,partial,1344.0,False,False
+moderate,D3 distribution,risk,validate-001,cuboid,partial,1486.0,False,False
+moderate,D3 distribution,risk,validate-011,cylinder,marginal,92.0,True,False
+moderate,D3 distribution,risk,validate-015,cylinder,step,76.0,True,False
+moderate,D3 distribution,risk,validate-020,sphere,marginal,388.0,False,False
+moderate,D3 distribution,risk,validate-025,sphere,cycle,86.0,True,False
+moderate,D3 distribution,risk,validate-034,cuboid,cycle,882.0,False,True
+moderate,D3 distribution,risk,validate-034,cuboid,cycle,1174.0,False,False
+moderate,D3 distribution,risk,validate-036,cylinder,stable,124.0,True,False
+moderate,D3 distribution,risk,validate-036,cylinder,stable,294.0,False,False
+moderate,D3 distribution,risk,validate-037,cylinder,partial,76.0,True,False
+moderate,D3 distribution,risk,validate-038,cylinder,marginal,1376.0,False,False
+moderate,D3 distribution,risk,validate-043,cylinder,cycle,902.0,False,True
+moderate,D3 distribution,risk,validate-043,cylinder,cycle,1196.0,False,True
+moderate,D3 distribution,risk,validate-067,cylinder,pulse,64.0,True,False
+moderate,D3 distribution,risk,validate-068,cylinder,shock,246.0,False,False
+moderate,D3 distribution,risk,validate-070,cylinder,cycle,78.0,True,False
+moderate,D3 distribution,risk,validate-072,sphere,stable,74.0,True,False
+moderate,D3 distribution,risk,validate-073,sphere,partial,80.0,True,False
+moderate,D3 distribution,risk,validate-074,sphere,marginal,1334.0,False,True
+moderate,D3 distribution,risk,validate-078,sphere,step,90.0,True,False
+moderate,D3 distribution,risk,validate-079,sphere,cycle,344.0,False,False
+moderate,D3 distribution,risk,validate-084,cuboid,overload,76.0,True,False
+moderate,D3 distribution,risk,validate-096,cylinder,step,106.0,True,False
+moderate,D3 distribution,risk,validate-100,sphere,partial,1602.0,False,False
+moderate,D3 distribution,risk,validate-105,sphere,step,88.0,True,False
+moderate,D3 distribution,risk,validate-110,cuboid,marginal,1368.0,False,True
+moderate,D3 distribution,risk,validate-118,cylinder,partial,1620.0,False,False
+moderate,D3 distribution,risk,validate-119,cylinder,marginal,1212.0,False,True
+moderate,D3 distribution,risk,validate-121,cylinder,pulse,882.0,False,True
+moderate,D3 distribution,risk,validate-127,sphere,partial,1404.0,False,True
+moderate,D3 distribution,risk,validate-128,sphere,marginal,1414.0,False,True
+moderate,D3 distribution,risk,validate-137,cuboid,marginal,1596.0,False,True
+moderate,D3 distribution,risk,validate-142,cuboid,cycle,1012.0,False,True
+moderate,D3 distribution,risk,validate-146,cylinder,marginal,1528.0,False,True
+moderate,D3 distribution,risk,validate-153,sphere,stable,310.0,False,False
+moderate,D3 distribution,risk,validate-160,sphere,cycle,1008.0,False,False
+moderate,D3 distribution,risk,validate-166,cuboid,pulse,912.0,False,True
+moderate,D3 distribution,risk,validate-178,cylinder,cycle,1010.0,False,True
+moderate,D3 distribution,risk,validate-178,cylinder,cycle,1380.0,False,True
+moderate,D3 distribution,risk,validate-184,sphere,pulse,1182.0,False,False
+moderate,D3 distribution,risk,validate-187,sphere,cycle,868.0,False,True
+moderate,D3 distribution,risk,validate-187,sphere,cycle,1170.0,False,False
+moderate,D3 distribution,risk,validate-193,cuboid,pulse,948.0,False,True
+moderate,D3 distribution,risk,validate-202,cylinder,pulse,68.0,True,False
+moderate,D3 distribution,risk,validate-207,sphere,stable,70.0,True,False
+moderate,D3 distribution,risk,validate-208,sphere,partial,1324.0,False,True
+moderate,D3 distribution,risk,validate-209,sphere,marginal,1488.0,False,True
+moderate,D5 all,strict,validate-068,cylinder,shock,56.0,True,False
+moderate,D5 all,strict,validate-070,cylinder,cycle,106.0,True,False
+moderate,D5 all,strict,validate-073,sphere,partial,92.0,True,False
+moderate,D5 all,strict,validate-110,cuboid,marginal,1436.0,False,True
+moderate,D5 all,strict,validate-121,cylinder,pulse,894.0,False,True
+moderate,D5 all,strict,validate-128,sphere,marginal,1530.0,False,True
+moderate,D5 all,strict,validate-207,sphere,stable,58.0,True,False
+moderate,D5 all,strict,validate-207,sphere,stable,668.0,False,False
+moderate,D5 all,strict,validate-207,sphere,stable,832.0,False,False
+moderate,D5 all,strict,validate-207,sphere,stable,1190.0,False,False
+moderate,D5 all,strict,validate-207,sphere,stable,1504.0,False,False
+moderate,D5 all,strict,validate-207,sphere,stable,1582.0,False,False
+moderate,D5 all,risk,validate-001,cuboid,partial,1276.0,False,True
+moderate,D5 all,risk,validate-029,cuboid,marginal,52.0,True,False
+moderate,D5 all,risk,validate-041,cylinder,shock,52.0,True,False
+moderate,D5 all,risk,validate-042,cylinder,step,56.0,True,False
+moderate,D5 all,risk,validate-068,cylinder,shock,50.0,True,False
+moderate,D5 all,risk,validate-070,cylinder,cycle,48.0,True,False
+moderate,D5 all,risk,validate-070,cylinder,cycle,678.0,False,False
+moderate,D5 all,risk,validate-070,cylinder,cycle,1132.0,False,False
+moderate,D5 all,risk,validate-070,cylinder,cycle,1316.0,False,False
+moderate,D5 all,risk,validate-070,cylinder,cycle,1438.0,False,False
+moderate,D5 all,risk,validate-073,sphere,partial,84.0,True,False
+moderate,D5 all,risk,validate-074,sphere,marginal,1400.0,False,True
+moderate,D5 all,risk,validate-084,cuboid,overload,60.0,True,False
+moderate,D5 all,risk,validate-108,cuboid,stable,50.0,True,False
+moderate,D5 all,risk,validate-110,cuboid,marginal,1406.0,False,True
+moderate,D5 all,risk,validate-113,cuboid,shock,50.0,True,False
+moderate,D5 all,risk,validate-119,cylinder,marginal,1274.0,False,True
+moderate,D5 all,risk,validate-121,cylinder,pulse,892.0,False,True
+moderate,D5 all,risk,validate-128,sphere,marginal,1448.0,False,True
+moderate,D5 all,risk,validate-144,cylinder,stable,12.0,True,False
+moderate,D5 all,risk,validate-162,cuboid,stable,52.0,True,False
+moderate,D5 all,risk,validate-174,cylinder,overload,52.0,True,False
+moderate,D5 all,risk,validate-193,cuboid,pulse,54.0,True,False
+moderate,D5 all,risk,validate-193,cuboid,pulse,948.0,False,True
+moderate,D5 all,risk,validate-207,sphere,stable,56.0,True,False
+moderate,D5 all,risk,validate-207,sphere,stable,418.0,False,False
+moderate,D5 all,risk,validate-207,sphere,stable,532.0,False,False
+moderate,D5 all,risk,validate-207,sphere,stable,646.0,False,False
+moderate,D5 all,risk,validate-207,sphere,stable,1052.0,False,False
+moderate,D5 all,risk,validate-207,sphere,stable,1786.0,False,False

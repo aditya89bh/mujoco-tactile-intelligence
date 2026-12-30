@@ -29,16 +29,16 @@ D3 here with `limit_use`; with `uniformity` the order is similar and all values 
 
 ## What follows
 
-- **Filtering does not improve detection here. Strong filtering harms it.** A 15 ms lag costs more than three quarters of the noise is worth:
+- **Filtering does not improve detection here. Strong filtering harms it.** Removing three quarters of the noise costs 14-15 ms of lag, and that is a bad trade here:
   every feature already pools about twenty taxels, and slip is close when the pattern changes.
 - **Differences between no filter and light filters (up to 0.01) are within what another tuning set would change.** The rule picks the highest value,
   so Savitzky-Golay 60 ms was chosen for D3 with moderate errors, by 0.0003 over an exponential. Nothing should be read into that choice.
 - Savitzky-Golay follows a ramp without lag and pays with overshoot at a step.
 - **Smoothing over neighbours costs 12 %.** It blurs the contrast between edge and centre, the signal itself.
-- A filter would matter more where one taxel or a derivative is used. Rates here come from a straight-line fit over 24 ms.
+- A filter would matter more where one taxel or a derivative is used. Rates here come from a straight-line fit over 10 samples (20 ms), so they are smoothed already.
 
 **Noise floor:** estimated from the 25 samples before contact, per grasp. A taxel counts as loaded above three times it. Features that divide by the
-total shear stay at zero until the shear is six times its noise.
+total shear stay at zero until the shear is six times its noise and 5 % of the normal force.
 
 **Lost and dead taxels** are left out of all sums. That turned out to be a weakness: at 5 % random loss the set of taxels changes every sample, and features built on
 rates flicker. See [detector_generalisation.md](detector_generalisation.md#sensors). Holding the last value would be the obvious

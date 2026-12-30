@@ -84,6 +84,27 @@ sample scores higher than a partial-slip sample (0.5: no information).
 The feature was fixed in advance and not tuned. Better ones may exist; finding them is
 Phase 04.
 
+**Phase 04A found the cause and a better feature**: 0.96 on the same ball with ideal taxels, 0.84 with errors. See
+[tactile_feature_analysis.md](tactile_feature_analysis.md).
+
+## Under fast loads the local label is ambiguous
+
+Checked in Phase 04A on 270 episodes with nine kinds of loading (`tactile-bench study slip-truth`):
+
+| Check | Result |
+| --- | --- |
+| True friction utilisation at the gross-slip label | median 1.000, 80 % between 0.996 and 1.010 |
+| Object displacement at that moment | median 0.29 mm, before failure at 1 mm |
+| 20 ms at the limit without a gross-slip label | never |
+| Resting taxels found at their friction limit (flat objects) | 3 % |
+| **Sliding taxels found at their friction limit (flat objects)** | **81 %**; 92 % in slow overload, 51 % in pulses |
+
+- **The gross-slip label is sound.**
+- **The label of a single taxel is not, while the load changes quickly.** The 99.8 % above came from slow ramps. The skin also
+  moves elastically, and in a pulse faster than the 0.05 mm/s that counts as sliding. Local results of Phase 04A are therefore a lower bound.
+- The share of slipped taxels is lower than in the spring model by a median of 0.07, up to 0.37.
+- **These labels belong to the coupled taxels.** The brush model gives a second, independent set of states but shares its assumptions with the first. Neither is a measurement.
+
 ## Preliminary episodes
 
 `tactile-bench study labelled-episodes` records 30 bench episodes: three shapes, friction

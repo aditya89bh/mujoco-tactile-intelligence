@@ -120,3 +120,14 @@ the dataset provokes on purpose. For a grip controller that is a wanted warning.
 but counts only *unjustified* alarms, those raised below 80 %. **The rule above ("strict") stays the primary result and the
 only one that decides about Phase 05 candidates.** The true utilisation covers forces, not twisting moments, so
 "unjustified" is not meaningful in `shift-twisting`.
+
+## Weaknesses seen in the results
+
+Nothing was changed for these. They are listed for the next protocol.
+
+- **The strict criterion may be out of reach by design.** The dataset holds many grasps safely at 80-95 % of their limit. A reference
+  that knows the friction coefficient and warns at 80 % raises 18 false alarms per minute.
+- **"Ties go to the higher threshold" leaves no reserve.** Several detectors met 2 false alarms per minute on the tuning set and not on validation.
+  With few warnable events (16 in tuning, 39 in validation) thresholds are chosen coarsely.
+- **Precision-recall AUC and warnings in time are different goals.** The first rewards recognising slip that has
+  begun. It chose detectors that are good at that.
