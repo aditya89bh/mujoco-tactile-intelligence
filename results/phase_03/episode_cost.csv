@@ -1,0 +1,6 @@
+pad,wall_s_per_simulated_s
+rigid,0.27346
+rigid + brush,0.881326
+taxels 4x4,0.755
+taxels 8x8,1.36277
+taxels 16x16,3.88398

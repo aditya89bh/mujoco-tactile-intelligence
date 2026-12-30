@@ -1,0 +1,26 @@
+{
+  "ramps": 24,
+  "taxels_where_motion_and_force_agree": 0.9975763128974935,
+  "gross_onset_load": 1.0204166666666268,
+  "flat ratio_ideal": 0.63435,
+  "flat ratio_assumed_errors": 0.62434375,
+  "flat evenness_ideal": 0.9727,
+  "flat evenness_assumed_errors": 0.72459375,
+  "flat evenness_brush": 0.56880625,
+  "sphere ratio_ideal": 0.5839575530586766,
+  "sphere ratio_assumed_errors": 0.5849384697699304,
+  "sphere evenness_ideal": 0.5950894714939658,
+  "sphere evenness_assumed_errors": 0.6469220022590809,
+  "sphere evenness_brush": 0.5203614529457226,
+  "versions": {
+    "tactile_intelligence": "0.1.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.6.0",
+    "python": "3.12.3",
+    "platform": "Linux-x86_64"
+  },
+  "git": {
+    "commit": "7a5c34b824259fd7d9d37ac02b3a49b4d6f55ad0",
+    "dirty": false
+  }
+}

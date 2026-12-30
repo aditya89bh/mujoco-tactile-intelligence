@@ -1,0 +1,19 @@
+motion,pads,bias_corrected,timestep_ms,displacement_um,drift_um_s,rotation_mrad,force_residual_share,sensor_error_moving,sensor_error_held,warnings,finite,wall_s_per_simulated_s
+along closing axis 0.24 m in 0.8 s,taxels,True,1.0,52.6801,0.0215676,0.0692402,7.29407e-15,0.00244532,2.06323e-06,0,True,5.82026
+across 0.12 m in 0.6 s,taxels,True,1.0,52.6801,0.0224772,0.0692402,6.91159e-15,0.00244532,2.10236e-06,0,True,4.41515
+pitch 45 deg in 0.8 s,taxels,True,1.0,52.6801,0.0354266,0.799108,8.0866e-15,0.00244532,2.12723e-06,0,True,4.69485
+roll 45 deg in 0.8 s,taxels,True,1.0,53.2934,0.000505595,0.0692402,7.26876e-15,0.00244532,0.00092633,0,True,5.6385
+turn 50 deg in 0.8 s,taxels,True,1.0,52.6801,0.000784096,0.0692402,6.95409e-15,0.00244532,2.42315e-06,0,True,4.83641
+along closing axis 0.24 m in 0.8 s,taxels,True,0.5,52.7705,0.031563,0.0686248,7.86e-15,0.00448486,3.01945e-06,0,True,11.1302
+across 0.12 m in 0.6 s,taxels,True,0.5,52.7705,0.0318756,0.0686248,7.86e-15,0.00448486,2.82481e-06,0,True,11.3859
+pitch 45 deg in 0.8 s,taxels,True,0.5,52.7705,0.0352371,0.798684,7.86e-15,0.00448486,2.84764e-06,0,True,8.54784
+along closing axis 0.24 m in 0.8 s,taxels,False,1.0,8070.5,0.273496,12.1683,7.39564e-15,0.00244533,2.06118e-06,0,True,2.79094
+across 0.12 m in 0.6 s,taxels,False,1.0,5237.15,1.11813,7.53732,7.03699e-15,0.00244533,2.10379e-06,0,True,3.04709
+pitch 45 deg in 0.8 s,taxels,False,1.0,6660.4,1.98841,9.34441,7.13597e-15,0.00244533,2.13284e-06,0,True,2.93303
+roll 45 deg in 0.8 s,taxels,False,1.0,4598.24,0.0135106,22.9158,7.4435e-15,0.00244533,0.000926319,0,True,2.15988
+turn 50 deg in 0.8 s,taxels,False,1.0,4479.69,0.00149046,6.69335,7.03699e-15,0.00244533,2.4264e-06,0,True,2.94973
+along closing axis 0.24 m in 0.8 s,rigid,True,1.0,6.8356,0.0205864,0.00208531,2.75858e-15,,,0,True,0.800468
+across 0.12 m in 0.6 s,rigid,True,1.0,3.24926,0.0153452,0.00208531,2.75858e-15,,,0,True,1.30298
+pitch 45 deg in 0.8 s,rigid,True,1.0,3.24926,0.00993809,0.00221542,2.75858e-15,,,0,True,1.30178
+roll 45 deg in 0.8 s,rigid,True,1.0,21.6475,0.0113443,0.00836251,2.93452e-15,,,0,True,0.885945
+turn 50 deg in 0.8 s,rigid,True,1.0,3.24926,0.0152491,0.00208531,2.75858e-15,,,0,True,0.972959

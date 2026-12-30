@@ -1,0 +1,16 @@
+pad,shape,friction_ratio,outcome,sag_in_pull_um,left_after_pull_um
+rigid,cuboid,0.978125,held,0.0,0.11199
+rigid,cylinder,0.978125,held,0.0,0.338517
+rigid,sphere,0.978125,held,0.227323,0.227323
+rigid + brush,cuboid,0.978125,held,0.0,0.11199
+rigid + brush,cylinder,0.978125,held,0.0,0.338517
+rigid + brush,sphere,0.978125,held,0.227323,0.227323
+taxels 4x4,cuboid,0.984375,held,53.9651,1.39869
+taxels 4x4,cylinder,0.978125,held,53.9651,1.39869
+taxels 4x4,sphere,0.978125,held,89.3946,37.3268
+taxels 8x8,cuboid,0.984375,held,60.8964,10.4741
+taxels 8x8,cylinder,0.990625,held,56.4293,8.47136
+taxels 8x8,sphere,0.984375,held,144.409,75.5236
+taxels 16x16,cuboid,0.984375,held,58.2177,15.4801
+taxels 16x16,cylinder,0.984375,held,80.1968,24.5756
+taxels 16x16,sphere,0.984375,held,89.1395,26.1253

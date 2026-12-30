@@ -1,0 +1,39 @@
+design,gate,quantity,value,low,high,passed
+5 converged friction,G2,slides away at,0.998437,0.98,1.02,True
+5 converged friction,G5,creep at 90 % (um/s),3.72716e-06,0,10,True
+5 converged friction,G7,"solver warnings, rig",0,0,0,True
+5 converged friction,G7,kinetic energy left after 0.2 s,1.77305e-45,0,0.01,True
+5 converged friction,G8,"sliding share, 0.5 against 1 ms",0.0,0,0.03,True
+5 converged friction,G9,share error,0.0037037,0,0.05,True
+5 converged friction,G9,largest fall,0.0,0,0.05,True
+5 converged friction,G10,all taxels slide at,1.005,0.97,1.02,True
+5 converged friction,G11,normal reading error,1.23999e-09,0,0.01,True
+5 converged friction,G11,shear reading error,7.70434e-12,0,0.01,True
+5 converged friction,G12,shift left after unloading,0.0729636,0,0.15,True
+5 converged friction,G13,loop work over stored energy,0.293332,-0.01,inf,True
+5 converged friction,G1,smallest friction ratio,0.959375,0.93,1.05,True
+5 converged friction,G1,largest friction ratio,1.11563,0.93,1.05,False
+5 converged friction,G3,largest force error,5.71388e-06,0,0.01,True
+5 converged friction,G4,largest drift (um/s),2.73194,0,10,True
+5 converged friction,G6,largest force ripple,0.0383317,0,0.05,True
+5 converged friction,G7,non-finite holds,0,0,0,True
+5 converged friction,G8,"friction ratio, 0.5 against 1 ms",0.0,0,0.02,True
+6 stiffer in shear,G2,slides away at,0.998437,0.98,1.02,True
+6 stiffer in shear,G5,creep at 90 % (um/s),3.72997e-06,0,10,True
+6 stiffer in shear,G7,"solver warnings, rig",0,0,0,True
+6 stiffer in shear,G7,kinetic energy left after 0.2 s,1.63971e-45,0,0.01,True
+6 stiffer in shear,G8,"sliding share, 0.5 against 1 ms",0.0,0,0.03,True
+6 stiffer in shear,G9,share error,0.0037037,0,0.05,True
+6 stiffer in shear,G9,largest fall,0.0,0,0.05,True
+6 stiffer in shear,G10,all taxels slide at,1.0,0.97,1.02,True
+6 stiffer in shear,G11,normal reading error,1.23998e-09,0,0.01,True
+6 stiffer in shear,G11,shear reading error,4.15855e-12,0,0.01,True
+6 stiffer in shear,G12,shift left after unloading,0.0734033,0,0.15,True
+6 stiffer in shear,G13,loop work over stored energy,0.215769,-0.01,inf,True
+6 stiffer in shear,G1,smallest friction ratio,0.965625,0.93,1.05,True
+6 stiffer in shear,G1,largest friction ratio,1.02187,0.93,1.05,True
+6 stiffer in shear,G3,largest force error,1.84351e-06,0,0.01,True
+6 stiffer in shear,G4,largest drift (um/s),2.63471,0,10,True
+6 stiffer in shear,G6,largest force ripple,0.0381543,0,0.05,True
+6 stiffer in shear,G7,non-finite holds,0,0,0,True
+6 stiffer in shear,G8,"friction ratio, 0.5 against 1 ms",0.00625,0,0.02,True

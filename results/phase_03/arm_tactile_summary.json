@@ -1,0 +1,15 @@
+{
+  "checks": 11,
+  "passed": false,
+  "versions": {
+    "tactile_intelligence": "0.1.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.6.0",
+    "python": "3.12.3",
+    "platform": "Linux-x86_64"
+  },
+  "git": {
+    "commit": "7a5c34b824259fd7d9d37ac02b3a49b4d6f55ad0",
+    "dirty": false
+  }
+}

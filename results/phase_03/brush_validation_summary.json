@@ -1,0 +1,21 @@
+{
+  "elements": 80,
+  "share_mean_error": 0.0028722916564230287,
+  "shift_rms_error": 3.850434702090549e-05,
+  "peak_pressure_ratio": 0.9994171745390643,
+  "residual_shift_ratio": 1.0005510663897315,
+  "torsion_limit_ratio": 0.9979248046875,
+  "centre_error_um": 2.3454879155195634e-12,
+  "force_balance_error_n": 7.105427357601002e-15,
+  "versions": {
+    "tactile_intelligence": "0.1.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.6.0",
+    "python": "3.12.3",
+    "platform": "Linux-x86_64"
+  },
+  "git": {
+    "commit": "7a5c34b824259fd7d9d37ac02b3a49b4d6f55ad0",
+    "dirty": false
+  }
+}

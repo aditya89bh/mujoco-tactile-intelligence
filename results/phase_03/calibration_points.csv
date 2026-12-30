@@ -1,0 +1,29 @@
+sensor,applied_normal_n,applied_shear_n,read_normal_n,read_shear_n
+ideal,2.0,-0.0,1.99934,0.0
+ideal,5.0,-0.0,5.00037,0.0
+ideal,10.0,-0.0,9.99886,0.0
+ideal,15.0,-0.0,15.0014,0.0
+ideal,20.0,-0.0,20.0002,0.0
+ideal,15.0,-0.0,15.0005,0.0
+ideal,10.0,-0.0,9.99841,0.0
+ideal,5.0,-0.0,5.00016,0.0
+ideal,2.0,-0.0,2.00026,0.0
+ideal,10.0,3.0,9.99999,3.0
+ideal,10.0,1.5,9.99999,1.5
+ideal,10.0,-0.0,9.99998,-1.08497e-06
+ideal,10.0,-1.5,9.99998,-1.5
+ideal,10.0,-3.0,9.99997,-3.0
+assumed errors,2.0,-0.0,1.97767,0.0151667
+assumed errors,5.0,-0.0,4.76083,0.04
+assumed errors,10.0,-0.0,9.50583,0.103
+assumed errors,15.0,-0.0,14.4232,0.187
+assumed errors,20.0,-0.0,19.1515,0.291333
+assumed errors,15.0,-0.0,14.9988,0.296
+assumed errors,10.0,-0.0,10.1008,0.254167
+assumed errors,5.0,-0.0,5.2335,0.219
+assumed errors,2.0,-0.0,2.29967,0.172
+assumed errors,10.0,3.0,9.85467,3.28467
+assumed errors,10.0,1.5,9.857,2.03567
+assumed errors,10.0,-0.0,9.85233,0.485667
+assumed errors,10.0,-1.5,9.8615,-1.0175
+assumed errors,10.0,-3.0,9.85267,-2.54833

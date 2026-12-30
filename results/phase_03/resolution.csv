@@ -1,0 +1,4 @@
+taxels,pitch_mm,loaded_taxels,peak_pressure_kpa,share_error_brush,share_error_theory,first_slides_at,all_slide_at,shift_at_0.8_mm,theory_shift_at_0.8_mm,normal_rise_sliding,centre_error_mm,rig_step_us,brush_update_us
+4,5.0,4.0,99.9972,0.0,0.320314,0.995,0.995,0.249331,0.194923,0.00125821,0.53934,20.6336,175.526
+8,2.5,32.0,106.254,0.00138889,0.0845516,0.125,1.0,0.195681,0.194923,0.000561782,0.0306631,214.786,266.055
+16,1.25,112.0,111.155,0.0015873,0.0286118,0.195,1.01,0.194514,0.194923,0.00046165,0.0288789,2680.14,581.577

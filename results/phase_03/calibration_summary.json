@@ -1,0 +1,47 @@
+{
+  "ideal": {
+    "zero_normal_n": 0.0,
+    "zero_shear_n": 0.0,
+    "normal_gain": 1.0000559944764935,
+    "normal_offset_n": -0.0005574209297068876,
+    "normal_nonlinearity_n": 0.0007961757442735682,
+    "normal_loop_n": 0.0009197973571697382,
+    "shear_gain": 1.0000003547545626,
+    "shear_offset_n": -8.001871773532515e-07,
+    "shear_nonlinearity_n": 1.909672431659575e-07,
+    "normal_into_shear": 0.0,
+    "shear_into_normal": 3.999992826047767e-06,
+    "repeatability_n": 0.00020914388480995646,
+    "latency_ms": 0.0,
+    "centre_rms_error_mm": 0.11996040684447423,
+    "centre_worst_error_mm": 0.20786318049276734
+  },
+  "assumed errors": {
+    "zero_normal_n": 0.015000000000000019,
+    "zero_shear_n": 0.1351666666666667,
+    "normal_gain": 0.9572126328955594,
+    "normal_offset_n": 0.008788617886188472,
+    "normal_nonlinearity_n": 0.05083136515940859,
+    "normal_loop_n": 0.5950000000000006,
+    "shear_gain": 0.9812777777777781,
+    "shear_offset_n": 0.4480333333333336,
+    "shear_nonlinearity_n": 0.07628755177324437,
+    "normal_into_shear": 0.015348968105065672,
+    "shear_into_normal": -3.333333333302024e-05,
+    "repeatability_n": 0.1535448018424577,
+    "latency_ms": 10.762247809349368,
+    "centre_rms_error_mm": 0.1393415060617883,
+    "centre_worst_error_mm": 0.2440270859516759
+  },
+  "versions": {
+    "tactile_intelligence": "0.1.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.6.0",
+    "python": "3.12.3",
+    "platform": "Linux-x86_64"
+  },
+  "git": {
+    "commit": "7a5c34b824259fd7d9d37ac02b3a49b4d6f55ad0",
+    "dirty": false
+  }
+}

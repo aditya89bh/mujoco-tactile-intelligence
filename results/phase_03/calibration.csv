@@ -1,0 +1,3 @@
+sensor,zero_normal_n,zero_shear_n,normal_gain,normal_offset_n,normal_nonlinearity_n,normal_loop_n,shear_gain,shear_offset_n,shear_nonlinearity_n,normal_into_shear,shear_into_normal,repeatability_n,latency_ms
+ideal,0.0,0.0,1.00006,-0.000557421,0.000796176,0.000919797,1.0,-8.00187e-07,1.90967e-07,0.0,3.99999e-06,0.000209144,0.0
+assumed errors,0.015,0.135167,0.957213,0.00878862,0.0508314,0.595,0.981278,0.448033,0.0762876,0.015349,-3.33333e-05,0.153545,10.7622

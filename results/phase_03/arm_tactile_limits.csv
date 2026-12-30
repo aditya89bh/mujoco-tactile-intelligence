@@ -1,0 +1,14 @@
+study,label,shape,mass_kg,friction,timestep_ms,bias_corrected,gravity_m_s2,peak_tangential_load_n,peak_closing_load_n,lever_mm,critical_stage,centred_force_n,predicted_force_n,expected_ratio_for_1mm,measured_over_predicted,bracket_halfwidth
+grid,cuboid 0.3 kg 0.5,cuboid,0.3,0.5,1.0,True,9.81,3.42479,0.0310056,0.000856227,lift,3.42479,3.42479,0.984213,0.992188,0.0078125
+grid,cylinder 0.8 kg 0.3,cylinder,0.8,0.3,1.0,True,9.81,9.14732,0.167006,0.00588322,lift,15.2455,15.2455,0.985434,0.992188,0.0078125
+grid,sphere 0.1 kg 0.8,sphere,0.1,0.8,1.0,True,9.81,1.14132,0.00266551,0.000106679,lift,0.713328,0.713328,0.984014,1.00781,0.0078125
+"dynamic, 1 m/s^2 gravity",lift 0.10 m in 0.4 s,cuboid,0.8,0.3,1.0,True,1.0,3.70286,0.142638,0.0135598,transport,6.17143,6.17143,0.910225,0.929688,0.0078125
+"dynamic, 1 m/s^2 gravity",across 0.12 m in 0.6 s,cuboid,0.8,0.3,1.0,True,1.0,1.749,0.142638,0.0221094,transport,2.915,2.915,0.913024,0.929688,0.0078125
+dynamic,lift 0.10 m in 0.4 s,cuboid,0.5,0.5,1.0,True,9.81,6.7125,0.156438,0.00283822,transport,6.7125,6.7125,0.969163,0.976562,0.0078125
+dynamic,across 0.12 m in 0.6 s,cuboid,0.5,0.5,1.0,True,9.81,5.1277,0.156438,5.72388e-06,lift,5.1277,5.1277,0.996822,0.992188,0.0078125
+dynamic,roll 45 deg in 0.8 s,cuboid,0.5,0.5,1.0,True,9.81,5.1277,3.46544,5.72388e-06,lift,5.1277,5.1277,0.996822,0.992188,0.0078125
+rotational acceleration,"bar, pitch 45 deg in 0.8 s",cuboid,0.5,0.5,1.0,True,9.81,5.12766,0.156224,17.3316,rotate,5.12766,19.1547,,,
+off-centre grasp,pads 6 mm beside the centre,cuboid,0.3,0.5,1.0,True,9.81,3.42466,0.0241322,6.00078,lift,3.42466,6.85769,,,
+off-centre grasp,pads 14 mm beside the centre,cuboid,0.3,0.5,1.0,True,9.81,3.42671,0.0187249,14.0033,lift,3.42671,11.9943,,,
+off-centre grasp,pads 15 mm above the centre,cuboid,0.3,0.5,1.0,True,9.81,3.42485,0.0289291,0.000901744,lift,3.42485,3.42485,0.984207,0.992188,0.0078125
+asymmetric mass,centre of mass 6 mm off,cuboid,0.3,0.5,1.0,True,9.81,3.42467,0.0227319,6.00082,lift,3.42467,6.8577,,,

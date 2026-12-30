@@ -1,0 +1,6 @@
+threshold_um,partial_onset_load,gross_onset_load,gross_onset_earliest,gross_onset_latest,ramps_without_gross
+2.0,0.221458,1.01479,1.005,1.035,0
+5.0,0.236458,1.01729,1.005,1.035,0
+10.0,0.261667,1.02042,1.005,1.035,0
+20.0,0.309375,1.02479,1.01,1.04,0
+50.0,0.44625,1.03333,1.015,1.055,0
