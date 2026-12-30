@@ -1,0 +1,18 @@
+{
+  "D3, no filter": "557 us",
+  "D3, exponential": "575 us",
+  "D3, median 30 ms": "638 us",
+  "D5, exponential": "593 us",
+  "D1 alone, exponential": "12 us",
+  "versions": {
+    "tactile_intelligence": "0.1.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.6.0",
+    "python": "3.12.3",
+    "platform": "Linux-x86_64"
+  },
+  "git": {
+    "commit": "9bc6fe315e7062d70c2ad6b12186f9f5005b04e1",
+    "dirty": false
+  }
+}

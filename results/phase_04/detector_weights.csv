@@ -1,0 +1,123 @@
+condition,detector,feature,standardised_weight
+ideal,D5 all,ratio,-0.156199
+ideal,D5 all,ratio_rate,0.254736
+ideal,D5 all,ratio_shake,-0.00022628
+ideal,D5 all,limit_use,0.401724
+ideal,D5 all,uniformity,-0.303339
+ideal,D5 all,progress,-0.0119788
+ideal,D5 all,evenness,0.585149
+ideal,D5 all,edge_activity,-0.38052
+ideal,D5 all,ratio_scatter,-0.974246
+ideal,D5 all,ratio_asymmetry,-0.360102
+ideal,D5 all,moment_ratio,0.202824
+ideal,D5 all,active_change,-0.180482
+ideal,D5 all,centre_shift,0.493158
+ideal,D5 all,limit_use_rate,0.19217
+ideal,D5 all,uniformity_rate,0.00342152
+ideal,D5 all,progress_rate,-0.147373
+ideal,D5 all,centre_speed,0.556293
+ideal,D5 all,redistribution,0.298881
+ideal,D5 aggregate,ratio,0.851109
+ideal,D5 aggregate,ratio_rate,0.248219
+ideal,D5 aggregate,ratio_shake,0.0385206
+ideal,D5 spatial,limit_use,0.591749
+ideal,D5 spatial,uniformity,-0.378902
+ideal,D5 spatial,progress,-0.184505
+ideal,D5 spatial,evenness,0.573766
+ideal,D5 spatial,edge_activity,-0.458419
+ideal,D5 spatial,ratio_scatter,-1.13295
+ideal,D5 spatial,ratio_asymmetry,-0.585972
+ideal,D5 spatial,moment_ratio,0.138191
+ideal,D5 spatial,active_change,-0.155824
+ideal,D5 spatial,centre_shift,0.454735
+ideal,D5 without limit use,ratio,0.0118771
+ideal,D5 without limit use,ratio_rate,0.352485
+ideal,D5 without limit use,ratio_shake,-0.0411934
+ideal,D5 without limit use,uniformity,-0.125625
+ideal,D5 without limit use,progress,0.0378273
+ideal,D5 without limit use,evenness,0.698154
+ideal,D5 without limit use,edge_activity,-0.351373
+ideal,D5 without limit use,ratio_scatter,-0.842395
+ideal,D5 without limit use,ratio_asymmetry,-0.309069
+ideal,D5 without limit use,moment_ratio,0.197308
+ideal,D5 without limit use,active_change,-0.184057
+ideal,D5 without limit use,centre_shift,0.493836
+ideal,D5 without limit use,uniformity_rate,0.15144
+ideal,D5 without limit use,progress_rate,-0.152051
+ideal,D5 without limit use,centre_speed,0.62004
+ideal,D5 without limit use,redistribution,0.345769
+ideal,D5 without rates,ratio,-0.169248
+ideal,D5 without rates,limit_use,0.705555
+ideal,D5 without rates,uniformity,-0.374019
+ideal,D5 without rates,progress,-0.187609
+ideal,D5 without rates,evenness,0.579251
+ideal,D5 without rates,edge_activity,-0.454288
+ideal,D5 without rates,ratio_scatter,-1.14131
+ideal,D5 without rates,ratio_asymmetry,-0.551559
+ideal,D5 without rates,moment_ratio,0.163708
+ideal,D5 without rates,active_change,-0.151423
+ideal,D5 without rates,centre_shift,0.480076
+ideal,control: normal force,normal_change,0.0416388
+ideal,control: normal force,normal_rate,0.0607912
+ideal,control: normal force,normal_shake,0.164437
+moderate,D5 all,ratio,-0.0109263
+moderate,D5 all,ratio_rate,0.443468
+moderate,D5 all,ratio_shake,-0.258908
+moderate,D5 all,limit_use,0.444916
+moderate,D5 all,uniformity,-0.154909
+moderate,D5 all,progress,-0.0871764
+moderate,D5 all,evenness,0.29798
+moderate,D5 all,edge_activity,-0.430759
+moderate,D5 all,ratio_scatter,-1.05849
+moderate,D5 all,ratio_asymmetry,-0.627433
+moderate,D5 all,moment_ratio,0.245691
+moderate,D5 all,active_change,-0.080235
+moderate,D5 all,centre_shift,0.4499
+moderate,D5 all,limit_use_rate,0.0847426
+moderate,D5 all,uniformity_rate,-0.0905715
+moderate,D5 all,progress_rate,0.0176434
+moderate,D5 all,centre_speed,0.157827
+moderate,D5 all,redistribution,0.303984
+moderate,D5 aggregate,ratio,0.648877
+moderate,D5 aggregate,ratio_rate,0.824398
+moderate,D5 aggregate,ratio_shake,-0.682672
+moderate,D5 spatial,limit_use,0.803601
+moderate,D5 spatial,uniformity,-0.330052
+moderate,D5 spatial,progress,-0.203229
+moderate,D5 spatial,evenness,0.207569
+moderate,D5 spatial,edge_activity,-0.513585
+moderate,D5 spatial,ratio_scatter,-1.29244
+moderate,D5 spatial,ratio_asymmetry,-0.692158
+moderate,D5 spatial,moment_ratio,0.241752
+moderate,D5 spatial,active_change,-0.180811
+moderate,D5 spatial,centre_shift,0.350508
+moderate,D5 without limit use,ratio,0.152117
+moderate,D5 without limit use,ratio_rate,0.557739
+moderate,D5 without limit use,ratio_shake,-0.390111
+moderate,D5 without limit use,uniformity,0.0563609
+moderate,D5 without limit use,progress,0.0229421
+moderate,D5 without limit use,evenness,0.297644
+moderate,D5 without limit use,edge_activity,-0.412297
+moderate,D5 without limit use,ratio_scatter,-0.883082
+moderate,D5 without limit use,ratio_asymmetry,-0.523012
+moderate,D5 without limit use,moment_ratio,0.259171
+moderate,D5 without limit use,active_change,-0.212309
+moderate,D5 without limit use,centre_shift,0.41346
+moderate,D5 without limit use,uniformity_rate,0.0442946
+moderate,D5 without limit use,progress_rate,0.024352
+moderate,D5 without limit use,centre_speed,0.210292
+moderate,D5 without limit use,redistribution,0.351185
+moderate,D5 without rates,ratio,-0.0420118
+moderate,D5 without rates,limit_use,0.825973
+moderate,D5 without rates,uniformity,-0.318865
+moderate,D5 without rates,progress,-0.205284
+moderate,D5 without rates,evenness,0.205716
+moderate,D5 without rates,edge_activity,-0.515009
+moderate,D5 without rates,ratio_scatter,-1.2955
+moderate,D5 without rates,ratio_asymmetry,-0.679854
+moderate,D5 without rates,moment_ratio,0.25103
+moderate,D5 without rates,active_change,-0.179264
+moderate,D5 without rates,centre_shift,0.356605
+moderate,control: normal force,normal_change,0.0732039
+moderate,control: normal force,normal_rate,0.0701784
+moderate,control: normal force,normal_shake,0.14624

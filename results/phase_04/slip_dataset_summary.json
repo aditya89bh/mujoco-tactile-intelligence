@@ -1,0 +1,97 @@
+{
+  "train": {
+    "episodes": 162,
+    "gross_slip": 82,
+    "failure": 78,
+    "warnable": 27
+  },
+  "tune": {
+    "episodes": 108,
+    "gross_slip": 53,
+    "failure": 50,
+    "warnable": 16
+  },
+  "validate": {
+    "episodes": 216,
+    "gross_slip": 112,
+    "failure": 105,
+    "warnable": 39
+  },
+  "shift-slippery": {
+    "episodes": 54,
+    "gross_slip": 27,
+    "failure": 25,
+    "warnable": 10
+  },
+  "shift-rough": {
+    "episodes": 54,
+    "gross_slip": 27,
+    "failure": 27,
+    "warnable": 9
+  },
+  "shift-heavy": {
+    "episodes": 54,
+    "gross_slip": 27,
+    "failure": 25,
+    "warnable": 9
+  },
+  "shift-soft": {
+    "episodes": 54,
+    "gross_slip": 28,
+    "failure": 28,
+    "warnable": 10
+  },
+  "shift-stiff": {
+    "episodes": 54,
+    "gross_slip": 27,
+    "failure": 25,
+    "warnable": 9
+  },
+  "shift-curved": {
+    "episodes": 54,
+    "gross_slip": 27,
+    "failure": 26,
+    "warnable": 9
+  },
+  "shift-blunt": {
+    "episodes": 54,
+    "gross_slip": 28,
+    "failure": 24,
+    "warnable": 9
+  },
+  "shift-small": {
+    "episodes": 54,
+    "gross_slip": 27,
+    "failure": 26,
+    "warnable": 8
+  },
+  "shift-shaking": {
+    "episodes": 54,
+    "gross_slip": 30,
+    "failure": 26,
+    "warnable": 4
+  },
+  "shift-twisting": {
+    "episodes": 54,
+    "gross_slip": 47,
+    "failure": 46,
+    "warnable": 0
+  },
+  "shift-patchy": {
+    "episodes": 54,
+    "gross_slip": 25,
+    "failure": 24,
+    "warnable": 6
+  },
+  "versions": {
+    "tactile_intelligence": "0.1.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.6.0",
+    "python": "3.12.3",
+    "platform": "Linux-x86_64"
+  },
+  "git": {
+    "commit": "9bc6fe315e7062d70c2ad6b12186f9f5005b04e1",
+    "dirty": false
+  }
+}

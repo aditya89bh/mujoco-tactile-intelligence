@@ -1,0 +1,60 @@
+{
+  "flat: sliding taxels at their friction limit": 0.8069369104561366,
+  "flat: resting taxels at their friction limit": 0.029626997000194142,
+  "episodes": 270,
+  "gross": 135,
+  "at the limit for 20 ms, not labelled gross": 0,
+  "utilisation_at_gross": {
+    "p10": 0.9960510492324829,
+    "median": 0.9999786615371704,
+    "p90": 1.0104260921478272,
+    "n": 135
+  },
+  "displacement_at_gross_um": {
+    "p10": 188.80169664043933,
+    "median": 286.6415015887469,
+    "p90": 484.542123740539,
+    "n": 135
+  },
+  "gross_to_failure_ms": {
+    "p10": 10.000000000000009,
+    "median": 24.00000000000002,
+    "p90": 41.99999999999988,
+    "n": 128
+  },
+  "partial_to_gross_ms": {
+    "p10": 12.00000000000001,
+    "median": 771.9999999999999,
+    "p90": 1345.2,
+    "n": 135
+  },
+  "advanced_to_gross_ms": {
+    "p10": 4.0000000000000036,
+    "median": 34.00000000000003,
+    "p90": 853.2,
+    "n": 135
+  },
+  "near_limit_to_gross_ms": {
+    "p10": 4.0000000000000036,
+    "median": 13.99999999999979,
+    "p90": 206.80000000000004,
+    "n": 135
+  },
+  "slipped share minus spring model": {
+    "p10": -0.36825031042099,
+    "median": -0.06929910182952881,
+    "p90": 0.13215068578720093,
+    "n": 157
+  },
+  "versions": {
+    "tactile_intelligence": "0.1.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.6.0",
+    "python": "3.12.3",
+    "platform": "Linux-x86_64"
+  },
+  "git": {
+    "commit": "9bc6fe315e7062d70c2ad6b12186f9f5005b04e1",
+    "dirty": false
+  }
+}

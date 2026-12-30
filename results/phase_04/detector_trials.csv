@@ -1,0 +1,837 @@
+condition,detector,filter,constants,tune_ap
+ideal,D1 force ratio,none,-,0.261618
+ideal,D1 force ratio,moving average 10 ms,-,0.248173
+ideal,D1 force ratio,moving average 30 ms,-,0.216386
+ideal,D1 force ratio,exponential 5 ms,-,0.247072
+ideal,D1 force ratio,exponential 15 ms,-,0.216659
+ideal,D1 force ratio,median 10 ms,-,0.249229
+ideal,D1 force ratio,median 30 ms,-,0.219484
+ideal,D1 force ratio,low-pass 40 Hz,-,0.243423
+ideal,D1 force ratio,low-pass 15 Hz,-,0.212932
+ideal,D1 force ratio,Savitzky-Golay 30 ms,-,0.260798
+ideal,D1 force ratio,Savitzky-Golay 60 ms,-,0.26503
+ideal,D2 ratio rate,none,-,0.160677
+ideal,D2 ratio rate,moving average 10 ms,-,0.158934
+ideal,D2 ratio rate,moving average 30 ms,-,0.154767
+ideal,D2 ratio rate,exponential 5 ms,-,0.163321
+ideal,D2 ratio rate,exponential 15 ms,-,0.157385
+ideal,D2 ratio rate,median 10 ms,-,0.155179
+ideal,D2 ratio rate,median 30 ms,-,0.137917
+ideal,D2 ratio rate,low-pass 40 Hz,-,0.15474
+ideal,D2 ratio rate,low-pass 15 Hz,-,0.147662
+ideal,D2 ratio rate,Savitzky-Golay 30 ms,-,0.151167
+ideal,D2 ratio rate,Savitzky-Golay 60 ms,-,0.147906
+ideal,D3 distribution,none,limit_use,0.467658
+ideal,D3 distribution,none,uniformity,0.478085
+ideal,D3 distribution,none,progress,0.0517979
+ideal,D3 distribution,moving average 10 ms,limit_use,0.447894
+ideal,D3 distribution,moving average 10 ms,uniformity,0.453206
+ideal,D3 distribution,moving average 10 ms,progress,0.051063
+ideal,D3 distribution,moving average 30 ms,limit_use,0.399745
+ideal,D3 distribution,moving average 30 ms,uniformity,0.39333
+ideal,D3 distribution,moving average 30 ms,progress,0.0496667
+ideal,D3 distribution,exponential 5 ms,limit_use,0.4518
+ideal,D3 distribution,exponential 5 ms,uniformity,0.456823
+ideal,D3 distribution,exponential 5 ms,progress,0.0511987
+ideal,D3 distribution,exponential 15 ms,limit_use,0.411121
+ideal,D3 distribution,exponential 15 ms,uniformity,0.412314
+ideal,D3 distribution,exponential 15 ms,progress,0.0500139
+ideal,D3 distribution,median 10 ms,limit_use,0.447041
+ideal,D3 distribution,median 10 ms,uniformity,0.452581
+ideal,D3 distribution,median 10 ms,progress,0.0510347
+ideal,D3 distribution,median 30 ms,limit_use,0.393773
+ideal,D3 distribution,median 30 ms,uniformity,0.38761
+ideal,D3 distribution,median 30 ms,progress,0.0494816
+ideal,D3 distribution,low-pass 40 Hz,limit_use,0.438073
+ideal,D3 distribution,low-pass 40 Hz,uniformity,0.441733
+ideal,D3 distribution,low-pass 40 Hz,progress,0.0507208
+ideal,D3 distribution,low-pass 15 Hz,limit_use,0.392288
+ideal,D3 distribution,low-pass 15 Hz,uniformity,0.382645
+ideal,D3 distribution,low-pass 15 Hz,progress,0.0492201
+ideal,D3 distribution,Savitzky-Golay 30 ms,limit_use,0.432163
+ideal,D3 distribution,Savitzky-Golay 30 ms,uniformity,0.453506
+ideal,D3 distribution,Savitzky-Golay 30 ms,progress,0.0511364
+ideal,D3 distribution,Savitzky-Golay 60 ms,limit_use,0.425207
+ideal,D3 distribution,Savitzky-Golay 60 ms,uniformity,0.450792
+ideal,D3 distribution,Savitzky-Golay 60 ms,progress,0.0511139
+ideal,D4 distribution and rate,none,"limit_use, lead 20 ms",0.350592
+ideal,D4 distribution and rate,none,"limit_use, lead 50 ms",0.281787
+ideal,D4 distribution and rate,none,"limit_use, lead 100 ms",0.252998
+ideal,D4 distribution and rate,none,"uniformity, lead 20 ms",0.344965
+ideal,D4 distribution and rate,none,"uniformity, lead 50 ms",0.281246
+ideal,D4 distribution and rate,none,"uniformity, lead 100 ms",0.243818
+ideal,D4 distribution and rate,none,"progress, lead 20 ms",0.0994475
+ideal,D4 distribution and rate,none,"progress, lead 50 ms",0.111972
+ideal,D4 distribution and rate,none,"progress, lead 100 ms",0.124642
+ideal,D4 distribution and rate,moving average 10 ms,"limit_use, lead 20 ms",0.332195
+ideal,D4 distribution and rate,moving average 10 ms,"limit_use, lead 50 ms",0.268563
+ideal,D4 distribution and rate,moving average 10 ms,"limit_use, lead 100 ms",0.242796
+ideal,D4 distribution and rate,moving average 10 ms,"uniformity, lead 20 ms",0.327981
+ideal,D4 distribution and rate,moving average 10 ms,"uniformity, lead 50 ms",0.269215
+ideal,D4 distribution and rate,moving average 10 ms,"uniformity, lead 100 ms",0.235136
+ideal,D4 distribution and rate,moving average 10 ms,"progress, lead 20 ms",0.0942081
+ideal,D4 distribution and rate,moving average 10 ms,"progress, lead 50 ms",0.108407
+ideal,D4 distribution and rate,moving average 10 ms,"progress, lead 100 ms",0.121284
+ideal,D4 distribution and rate,moving average 30 ms,"limit_use, lead 20 ms",0.285201
+ideal,D4 distribution and rate,moving average 30 ms,"limit_use, lead 50 ms",0.232074
+ideal,D4 distribution and rate,moving average 30 ms,"limit_use, lead 100 ms",0.214431
+ideal,D4 distribution and rate,moving average 30 ms,"uniformity, lead 20 ms",0.292816
+ideal,D4 distribution and rate,moving average 30 ms,"uniformity, lead 50 ms",0.241477
+ideal,D4 distribution and rate,moving average 30 ms,"uniformity, lead 100 ms",0.216938
+ideal,D4 distribution and rate,moving average 30 ms,"progress, lead 20 ms",0.0680127
+ideal,D4 distribution and rate,moving average 30 ms,"progress, lead 50 ms",0.0931749
+ideal,D4 distribution and rate,moving average 30 ms,"progress, lead 100 ms",0.10936
+ideal,D4 distribution and rate,exponential 5 ms,"limit_use, lead 20 ms",0.334599
+ideal,D4 distribution and rate,exponential 5 ms,"limit_use, lead 50 ms",0.268651
+ideal,D4 distribution and rate,exponential 5 ms,"limit_use, lead 100 ms",0.24313
+ideal,D4 distribution and rate,exponential 5 ms,"uniformity, lead 20 ms",0.331957
+ideal,D4 distribution and rate,exponential 5 ms,"uniformity, lead 50 ms",0.271087
+ideal,D4 distribution and rate,exponential 5 ms,"uniformity, lead 100 ms",0.238164
+ideal,D4 distribution and rate,exponential 5 ms,"progress, lead 20 ms",0.0945782
+ideal,D4 distribution and rate,exponential 5 ms,"progress, lead 50 ms",0.110431
+ideal,D4 distribution and rate,exponential 5 ms,"progress, lead 100 ms",0.123816
+ideal,D4 distribution and rate,exponential 15 ms,"limit_use, lead 20 ms",0.296578
+ideal,D4 distribution and rate,exponential 15 ms,"limit_use, lead 50 ms",0.239206
+ideal,D4 distribution and rate,exponential 15 ms,"limit_use, lead 100 ms",0.219324
+ideal,D4 distribution and rate,exponential 15 ms,"uniformity, lead 20 ms",0.302147
+ideal,D4 distribution and rate,exponential 15 ms,"uniformity, lead 50 ms",0.254989
+ideal,D4 distribution and rate,exponential 15 ms,"uniformity, lead 100 ms",0.2302
+ideal,D4 distribution and rate,exponential 15 ms,"progress, lead 20 ms",0.0772954
+ideal,D4 distribution and rate,exponential 15 ms,"progress, lead 50 ms",0.104853
+ideal,D4 distribution and rate,exponential 15 ms,"progress, lead 100 ms",0.116186
+ideal,D4 distribution and rate,median 10 ms,"limit_use, lead 20 ms",0.331629
+ideal,D4 distribution and rate,median 10 ms,"limit_use, lead 50 ms",0.266961
+ideal,D4 distribution and rate,median 10 ms,"limit_use, lead 100 ms",0.241376
+ideal,D4 distribution and rate,median 10 ms,"uniformity, lead 20 ms",0.324978
+ideal,D4 distribution and rate,median 10 ms,"uniformity, lead 50 ms",0.267396
+ideal,D4 distribution and rate,median 10 ms,"uniformity, lead 100 ms",0.233433
+ideal,D4 distribution and rate,median 10 ms,"progress, lead 20 ms",0.0933979
+ideal,D4 distribution and rate,median 10 ms,"progress, lead 50 ms",0.105341
+ideal,D4 distribution and rate,median 10 ms,"progress, lead 100 ms",0.117322
+ideal,D4 distribution and rate,median 30 ms,"limit_use, lead 20 ms",0.266258
+ideal,D4 distribution and rate,median 30 ms,"limit_use, lead 50 ms",0.221148
+ideal,D4 distribution and rate,median 30 ms,"limit_use, lead 100 ms",0.204801
+ideal,D4 distribution and rate,median 30 ms,"uniformity, lead 20 ms",0.267775
+ideal,D4 distribution and rate,median 30 ms,"uniformity, lead 50 ms",0.229701
+ideal,D4 distribution and rate,median 30 ms,"uniformity, lead 100 ms",0.204444
+ideal,D4 distribution and rate,median 30 ms,"progress, lead 20 ms",0.0784415
+ideal,D4 distribution and rate,median 30 ms,"progress, lead 50 ms",0.0872681
+ideal,D4 distribution and rate,median 30 ms,"progress, lead 100 ms",0.0973886
+ideal,D4 distribution and rate,low-pass 40 Hz,"limit_use, lead 20 ms",0.323213
+ideal,D4 distribution and rate,low-pass 40 Hz,"limit_use, lead 50 ms",0.260958
+ideal,D4 distribution and rate,low-pass 40 Hz,"limit_use, lead 100 ms",0.236221
+ideal,D4 distribution and rate,low-pass 40 Hz,"uniformity, lead 20 ms",0.31901
+ideal,D4 distribution and rate,low-pass 40 Hz,"uniformity, lead 50 ms",0.261067
+ideal,D4 distribution and rate,low-pass 40 Hz,"uniformity, lead 100 ms",0.229101
+ideal,D4 distribution and rate,low-pass 40 Hz,"progress, lead 20 ms",0.0914741
+ideal,D4 distribution and rate,low-pass 40 Hz,"progress, lead 50 ms",0.105458
+ideal,D4 distribution and rate,low-pass 40 Hz,"progress, lead 100 ms",0.117986
+ideal,D4 distribution and rate,low-pass 15 Hz,"limit_use, lead 20 ms",0.276483
+ideal,D4 distribution and rate,low-pass 15 Hz,"limit_use, lead 50 ms",0.224348
+ideal,D4 distribution and rate,low-pass 15 Hz,"limit_use, lead 100 ms",0.207183
+ideal,D4 distribution and rate,low-pass 15 Hz,"uniformity, lead 20 ms",0.279912
+ideal,D4 distribution and rate,low-pass 15 Hz,"uniformity, lead 50 ms",0.231888
+ideal,D4 distribution and rate,low-pass 15 Hz,"uniformity, lead 100 ms",0.20804
+ideal,D4 distribution and rate,low-pass 15 Hz,"progress, lead 20 ms",0.0654741
+ideal,D4 distribution and rate,low-pass 15 Hz,"progress, lead 50 ms",0.0913659
+ideal,D4 distribution and rate,low-pass 15 Hz,"progress, lead 100 ms",0.105282
+ideal,D4 distribution and rate,Savitzky-Golay 30 ms,"limit_use, lead 20 ms",0.303833
+ideal,D4 distribution and rate,Savitzky-Golay 30 ms,"limit_use, lead 50 ms",0.248892
+ideal,D4 distribution and rate,Savitzky-Golay 30 ms,"limit_use, lead 100 ms",0.222908
+ideal,D4 distribution and rate,Savitzky-Golay 30 ms,"uniformity, lead 20 ms",0.325739
+ideal,D4 distribution and rate,Savitzky-Golay 30 ms,"uniformity, lead 50 ms",0.26253
+ideal,D4 distribution and rate,Savitzky-Golay 30 ms,"uniformity, lead 100 ms",0.226776
+ideal,D4 distribution and rate,Savitzky-Golay 30 ms,"progress, lead 20 ms",0.0989837
+ideal,D4 distribution and rate,Savitzky-Golay 30 ms,"progress, lead 50 ms",0.112924
+ideal,D4 distribution and rate,Savitzky-Golay 30 ms,"progress, lead 100 ms",0.126598
+ideal,D4 distribution and rate,Savitzky-Golay 60 ms,"limit_use, lead 20 ms",0.294027
+ideal,D4 distribution and rate,Savitzky-Golay 60 ms,"limit_use, lead 50 ms",0.242666
+ideal,D4 distribution and rate,Savitzky-Golay 60 ms,"limit_use, lead 100 ms",0.211451
+ideal,D4 distribution and rate,Savitzky-Golay 60 ms,"uniformity, lead 20 ms",0.320417
+ideal,D4 distribution and rate,Savitzky-Golay 60 ms,"uniformity, lead 50 ms",0.245992
+ideal,D4 distribution and rate,Savitzky-Golay 60 ms,"uniformity, lead 100 ms",0.20539
+ideal,D4 distribution and rate,Savitzky-Golay 60 ms,"progress, lead 20 ms",0.0989784
+ideal,D4 distribution and rate,Savitzky-Golay 60 ms,"progress, lead 50 ms",0.113133
+ideal,D4 distribution and rate,Savitzky-Golay 60 ms,"progress, lead 100 ms",0.125706
+ideal,D5 all,none,penalty 0.0001,0.535211
+ideal,D5 all,none,penalty 0.001,0.537261
+ideal,D5 all,none,penalty 0.01,0.529888
+ideal,D5 all,none,penalty 0.1,0.502464
+ideal,D5 all,moving average 10 ms,penalty 0.0001,0.514635
+ideal,D5 all,moving average 10 ms,penalty 0.001,0.516297
+ideal,D5 all,moving average 10 ms,penalty 0.01,0.509325
+ideal,D5 all,moving average 10 ms,penalty 0.1,0.483183
+ideal,D5 all,moving average 30 ms,penalty 0.0001,0.480961
+ideal,D5 all,moving average 30 ms,penalty 0.001,0.483421
+ideal,D5 all,moving average 30 ms,penalty 0.01,0.476912
+ideal,D5 all,moving average 30 ms,penalty 0.1,0.450806
+ideal,D5 all,exponential 5 ms,penalty 0.0001,0.517365
+ideal,D5 all,exponential 5 ms,penalty 0.001,0.519426
+ideal,D5 all,exponential 5 ms,penalty 0.01,0.513151
+ideal,D5 all,exponential 5 ms,penalty 0.1,0.486156
+ideal,D5 all,exponential 15 ms,penalty 0.0001,0.493508
+ideal,D5 all,exponential 15 ms,penalty 0.001,0.496779
+ideal,D5 all,exponential 15 ms,penalty 0.01,0.490178
+ideal,D5 all,exponential 15 ms,penalty 0.1,0.463906
+ideal,D5 all,median 10 ms,penalty 0.0001,0.511777
+ideal,D5 all,median 10 ms,penalty 0.001,0.513267
+ideal,D5 all,median 10 ms,penalty 0.01,0.506243
+ideal,D5 all,median 10 ms,penalty 0.1,0.480544
+ideal,D5 all,median 30 ms,penalty 0.0001,0.446922
+ideal,D5 all,median 30 ms,penalty 0.001,0.448313
+ideal,D5 all,median 30 ms,penalty 0.01,0.442969
+ideal,D5 all,median 30 ms,penalty 0.1,0.418703
+ideal,D5 all,low-pass 40 Hz,penalty 0.0001,0.503507
+ideal,D5 all,low-pass 40 Hz,penalty 0.001,0.505437
+ideal,D5 all,low-pass 40 Hz,penalty 0.01,0.498689
+ideal,D5 all,low-pass 40 Hz,penalty 0.1,0.474001
+ideal,D5 all,low-pass 15 Hz,penalty 0.0001,0.464759
+ideal,D5 all,low-pass 15 Hz,penalty 0.001,0.466926
+ideal,D5 all,low-pass 15 Hz,penalty 0.01,0.459463
+ideal,D5 all,low-pass 15 Hz,penalty 0.1,0.436295
+ideal,D5 all,Savitzky-Golay 30 ms,penalty 0.0001,0.51778
+ideal,D5 all,Savitzky-Golay 30 ms,penalty 0.001,0.518324
+ideal,D5 all,Savitzky-Golay 30 ms,penalty 0.01,0.510875
+ideal,D5 all,Savitzky-Golay 30 ms,penalty 0.1,0.485424
+ideal,D5 all,Savitzky-Golay 60 ms,penalty 0.0001,0.517287
+ideal,D5 all,Savitzky-Golay 60 ms,penalty 0.001,0.517442
+ideal,D5 all,Savitzky-Golay 60 ms,penalty 0.01,0.50979
+ideal,D5 all,Savitzky-Golay 60 ms,penalty 0.1,0.486899
+ideal,D5 aggregate,none,penalty 0.0001,0.29125
+ideal,D5 aggregate,none,penalty 0.001,0.291125
+ideal,D5 aggregate,none,penalty 0.01,0.289816
+ideal,D5 aggregate,none,penalty 0.1,0.26827
+ideal,D5 aggregate,moving average 10 ms,penalty 0.0001,0.278949
+ideal,D5 aggregate,moving average 10 ms,penalty 0.001,0.278778
+ideal,D5 aggregate,moving average 10 ms,penalty 0.01,0.27711
+ideal,D5 aggregate,moving average 10 ms,penalty 0.1,0.25345
+ideal,D5 aggregate,moving average 30 ms,penalty 0.0001,0.278411
+ideal,D5 aggregate,moving average 30 ms,penalty 0.001,0.277162
+ideal,D5 aggregate,moving average 30 ms,penalty 0.01,0.267521
+ideal,D5 aggregate,moving average 30 ms,penalty 0.1,0.229392
+ideal,D5 aggregate,exponential 5 ms,penalty 0.0001,0.284398
+ideal,D5 aggregate,exponential 5 ms,penalty 0.001,0.284243
+ideal,D5 aggregate,exponential 5 ms,penalty 0.01,0.282261
+ideal,D5 aggregate,exponential 5 ms,penalty 0.1,0.257414
+ideal,D5 aggregate,exponential 15 ms,penalty 0.0001,0.285321
+ideal,D5 aggregate,exponential 15 ms,penalty 0.001,0.28461
+ideal,D5 aggregate,exponential 15 ms,penalty 0.01,0.277825
+ideal,D5 aggregate,exponential 15 ms,penalty 0.1,0.243358
+ideal,D5 aggregate,median 10 ms,penalty 0.0001,0.276338
+ideal,D5 aggregate,median 10 ms,penalty 0.001,0.276228
+ideal,D5 aggregate,median 10 ms,penalty 0.01,0.274412
+ideal,D5 aggregate,median 10 ms,penalty 0.1,0.252171
+ideal,D5 aggregate,median 30 ms,penalty 0.0001,0.245429
+ideal,D5 aggregate,median 30 ms,penalty 0.001,0.245031
+ideal,D5 aggregate,median 30 ms,penalty 0.01,0.241645
+ideal,D5 aggregate,median 30 ms,penalty 0.1,0.215979
+ideal,D5 aggregate,low-pass 40 Hz,penalty 0.0001,0.27164
+ideal,D5 aggregate,low-pass 40 Hz,penalty 0.001,0.271569
+ideal,D5 aggregate,low-pass 40 Hz,penalty 0.01,0.269782
+ideal,D5 aggregate,low-pass 40 Hz,penalty 0.1,0.245685
+ideal,D5 aggregate,low-pass 15 Hz,penalty 0.0001,0.269034
+ideal,D5 aggregate,low-pass 15 Hz,penalty 0.001,0.267913
+ideal,D5 aggregate,low-pass 15 Hz,penalty 0.01,0.258764
+ideal,D5 aggregate,low-pass 15 Hz,penalty 0.1,0.220905
+ideal,D5 aggregate,Savitzky-Golay 30 ms,penalty 0.0001,0.275195
+ideal,D5 aggregate,Savitzky-Golay 30 ms,penalty 0.001,0.275
+ideal,D5 aggregate,Savitzky-Golay 30 ms,penalty 0.01,0.273153
+ideal,D5 aggregate,Savitzky-Golay 30 ms,penalty 0.1,0.249411
+ideal,D5 aggregate,Savitzky-Golay 60 ms,penalty 0.0001,0.27501
+ideal,D5 aggregate,Savitzky-Golay 60 ms,penalty 0.001,0.274813
+ideal,D5 aggregate,Savitzky-Golay 60 ms,penalty 0.01,0.272758
+ideal,D5 aggregate,Savitzky-Golay 60 ms,penalty 0.1,0.249569
+ideal,D5 spatial,none,penalty 0.0001,0.512261
+ideal,D5 spatial,none,penalty 0.001,0.514925
+ideal,D5 spatial,none,penalty 0.01,0.509002
+ideal,D5 spatial,none,penalty 0.1,0.497762
+ideal,D5 spatial,moving average 10 ms,penalty 0.0001,0.490561
+ideal,D5 spatial,moving average 10 ms,penalty 0.001,0.493537
+ideal,D5 spatial,moving average 10 ms,penalty 0.01,0.486647
+ideal,D5 spatial,moving average 10 ms,penalty 0.1,0.47473
+ideal,D5 spatial,moving average 30 ms,penalty 0.0001,0.437726
+ideal,D5 spatial,moving average 30 ms,penalty 0.001,0.440829
+ideal,D5 spatial,moving average 30 ms,penalty 0.01,0.430923
+ideal,D5 spatial,moving average 30 ms,penalty 0.1,0.413085
+ideal,D5 spatial,exponential 5 ms,penalty 0.0001,0.491514
+ideal,D5 spatial,exponential 5 ms,penalty 0.001,0.494835
+ideal,D5 spatial,exponential 5 ms,penalty 0.01,0.487817
+ideal,D5 spatial,exponential 5 ms,penalty 0.1,0.47608
+ideal,D5 spatial,exponential 15 ms,penalty 0.0001,0.451454
+ideal,D5 spatial,exponential 15 ms,penalty 0.001,0.454473
+ideal,D5 spatial,exponential 15 ms,penalty 0.01,0.446999
+ideal,D5 spatial,exponential 15 ms,penalty 0.1,0.429322
+ideal,D5 spatial,median 10 ms,penalty 0.0001,0.489391
+ideal,D5 spatial,median 10 ms,penalty 0.001,0.492167
+ideal,D5 spatial,median 10 ms,penalty 0.01,0.485282
+ideal,D5 spatial,median 10 ms,penalty 0.1,0.473937
+ideal,D5 spatial,median 30 ms,penalty 0.0001,0.425007
+ideal,D5 spatial,median 30 ms,penalty 0.001,0.427627
+ideal,D5 spatial,median 30 ms,penalty 0.01,0.41751
+ideal,D5 spatial,median 30 ms,penalty 0.1,0.401008
+ideal,D5 spatial,low-pass 40 Hz,penalty 0.0001,0.480121
+ideal,D5 spatial,low-pass 40 Hz,penalty 0.001,0.482611
+ideal,D5 spatial,low-pass 40 Hz,penalty 0.01,0.475541
+ideal,D5 spatial,low-pass 40 Hz,penalty 0.1,0.462079
+ideal,D5 spatial,low-pass 15 Hz,penalty 0.0001,0.427955
+ideal,D5 spatial,low-pass 15 Hz,penalty 0.001,0.431128
+ideal,D5 spatial,low-pass 15 Hz,penalty 0.01,0.420921
+ideal,D5 spatial,low-pass 15 Hz,penalty 0.1,0.401437
+ideal,D5 spatial,Savitzky-Golay 30 ms,penalty 0.0001,0.497887
+ideal,D5 spatial,Savitzky-Golay 30 ms,penalty 0.001,0.497938
+ideal,D5 spatial,Savitzky-Golay 30 ms,penalty 0.01,0.492776
+ideal,D5 spatial,Savitzky-Golay 30 ms,penalty 0.1,0.47848
+ideal,D5 spatial,Savitzky-Golay 60 ms,penalty 0.0001,0.497765
+ideal,D5 spatial,Savitzky-Golay 60 ms,penalty 0.001,0.498201
+ideal,D5 spatial,Savitzky-Golay 60 ms,penalty 0.01,0.493027
+ideal,D5 spatial,Savitzky-Golay 60 ms,penalty 0.1,0.479326
+ideal,D5 without limit use,none,penalty 0.0001,0.535523
+ideal,D5 without limit use,none,penalty 0.001,0.536072
+ideal,D5 without limit use,none,penalty 0.01,0.52778
+ideal,D5 without limit use,none,penalty 0.1,0.498205
+ideal,D5 without limit use,moving average 10 ms,penalty 0.0001,0.515874
+ideal,D5 without limit use,moving average 10 ms,penalty 0.001,0.516157
+ideal,D5 without limit use,moving average 10 ms,penalty 0.01,0.508124
+ideal,D5 without limit use,moving average 10 ms,penalty 0.1,0.480083
+ideal,D5 without limit use,moving average 30 ms,penalty 0.0001,0.486267
+ideal,D5 without limit use,moving average 30 ms,penalty 0.001,0.486556
+ideal,D5 without limit use,moving average 30 ms,penalty 0.01,0.478045
+ideal,D5 without limit use,moving average 30 ms,penalty 0.1,0.451188
+ideal,D5 without limit use,exponential 5 ms,penalty 0.0001,0.520546
+ideal,D5 without limit use,exponential 5 ms,penalty 0.001,0.520927
+ideal,D5 without limit use,exponential 5 ms,penalty 0.01,0.512772
+ideal,D5 without limit use,exponential 5 ms,penalty 0.1,0.484008
+ideal,D5 without limit use,exponential 15 ms,penalty 0.0001,0.499723
+ideal,D5 without limit use,exponential 15 ms,penalty 0.001,0.500509
+ideal,D5 without limit use,exponential 15 ms,penalty 0.01,0.491423
+ideal,D5 without limit use,exponential 15 ms,penalty 0.1,0.464674
+ideal,D5 without limit use,median 10 ms,penalty 0.0001,0.512303
+ideal,D5 without limit use,median 10 ms,penalty 0.001,0.512505
+ideal,D5 without limit use,median 10 ms,penalty 0.01,0.504697
+ideal,D5 without limit use,median 10 ms,penalty 0.1,0.476942
+ideal,D5 without limit use,median 30 ms,penalty 0.0001,0.449657
+ideal,D5 without limit use,median 30 ms,penalty 0.001,0.450203
+ideal,D5 without limit use,median 30 ms,penalty 0.01,0.442506
+ideal,D5 without limit use,median 30 ms,penalty 0.1,0.41686
+ideal,D5 without limit use,low-pass 40 Hz,penalty 0.0001,0.504307
+ideal,D5 without limit use,low-pass 40 Hz,penalty 0.001,0.504768
+ideal,D5 without limit use,low-pass 40 Hz,penalty 0.01,0.497332
+ideal,D5 without limit use,low-pass 40 Hz,penalty 0.1,0.470967
+ideal,D5 without limit use,low-pass 15 Hz,penalty 0.0001,0.468174
+ideal,D5 without limit use,low-pass 15 Hz,penalty 0.001,0.468463
+ideal,D5 without limit use,low-pass 15 Hz,penalty 0.01,0.459724
+ideal,D5 without limit use,low-pass 15 Hz,penalty 0.1,0.436114
+ideal,D5 without limit use,Savitzky-Golay 30 ms,penalty 0.0001,0.512608
+ideal,D5 without limit use,Savitzky-Golay 30 ms,penalty 0.001,0.513648
+ideal,D5 without limit use,Savitzky-Golay 30 ms,penalty 0.01,0.507215
+ideal,D5 without limit use,Savitzky-Golay 30 ms,penalty 0.1,0.481795
+ideal,D5 without limit use,Savitzky-Golay 60 ms,penalty 0.0001,0.511969
+ideal,D5 without limit use,Savitzky-Golay 60 ms,penalty 0.001,0.512658
+ideal,D5 without limit use,Savitzky-Golay 60 ms,penalty 0.01,0.505412
+ideal,D5 without limit use,Savitzky-Golay 60 ms,penalty 0.1,0.481262
+ideal,D5 without rates,none,penalty 0.0001,0.512108
+ideal,D5 without rates,none,penalty 0.001,0.51524
+ideal,D5 without rates,none,penalty 0.01,0.509213
+ideal,D5 without rates,none,penalty 0.1,0.485067
+ideal,D5 without rates,moving average 10 ms,penalty 0.0001,0.489811
+ideal,D5 without rates,moving average 10 ms,penalty 0.001,0.492897
+ideal,D5 without rates,moving average 10 ms,penalty 0.01,0.487286
+ideal,D5 without rates,moving average 10 ms,penalty 0.1,0.462098
+ideal,D5 without rates,moving average 30 ms,penalty 0.0001,0.435482
+ideal,D5 without rates,moving average 30 ms,penalty 0.001,0.439475
+ideal,D5 without rates,moving average 30 ms,penalty 0.01,0.431465
+ideal,D5 without rates,moving average 30 ms,penalty 0.1,0.402643
+ideal,D5 without rates,exponential 5 ms,penalty 0.0001,0.49085
+ideal,D5 without rates,exponential 5 ms,penalty 0.001,0.493952
+ideal,D5 without rates,exponential 5 ms,penalty 0.01,0.488299
+ideal,D5 without rates,exponential 5 ms,penalty 0.1,0.463126
+ideal,D5 without rates,exponential 15 ms,penalty 0.0001,0.447369
+ideal,D5 without rates,exponential 15 ms,penalty 0.001,0.452415
+ideal,D5 without rates,exponential 15 ms,penalty 0.01,0.447204
+ideal,D5 without rates,exponential 15 ms,penalty 0.1,0.416757
+ideal,D5 without rates,median 10 ms,penalty 0.0001,0.488729
+ideal,D5 without rates,median 10 ms,penalty 0.001,0.491568
+ideal,D5 without rates,median 10 ms,penalty 0.01,0.485732
+ideal,D5 without rates,median 10 ms,penalty 0.1,0.461275
+ideal,D5 without rates,median 30 ms,penalty 0.0001,0.422349
+ideal,D5 without rates,median 30 ms,penalty 0.001,0.425863
+ideal,D5 without rates,median 30 ms,penalty 0.01,0.417533
+ideal,D5 without rates,median 30 ms,penalty 0.1,0.391518
+ideal,D5 without rates,low-pass 40 Hz,penalty 0.0001,0.479022
+ideal,D5 without rates,low-pass 40 Hz,penalty 0.001,0.482134
+ideal,D5 without rates,low-pass 40 Hz,penalty 0.01,0.476241
+ideal,D5 without rates,low-pass 40 Hz,penalty 0.1,0.450643
+ideal,D5 without rates,low-pass 15 Hz,penalty 0.0001,0.42493
+ideal,D5 without rates,low-pass 15 Hz,penalty 0.001,0.428678
+ideal,D5 without rates,low-pass 15 Hz,penalty 0.01,0.42179
+ideal,D5 without rates,low-pass 15 Hz,penalty 0.1,0.391714
+ideal,D5 without rates,Savitzky-Golay 30 ms,penalty 0.0001,0.496678
+ideal,D5 without rates,Savitzky-Golay 30 ms,penalty 0.001,0.498812
+ideal,D5 without rates,Savitzky-Golay 30 ms,penalty 0.01,0.492604
+ideal,D5 without rates,Savitzky-Golay 30 ms,penalty 0.1,0.467319
+ideal,D5 without rates,Savitzky-Golay 60 ms,penalty 0.0001,0.496635
+ideal,D5 without rates,Savitzky-Golay 60 ms,penalty 0.001,0.498893
+ideal,D5 without rates,Savitzky-Golay 60 ms,penalty 0.01,0.492551
+ideal,D5 without rates,Savitzky-Golay 60 ms,penalty 0.1,0.468438
+ideal,control: normal force,none,penalty 0.0001,0.205697
+ideal,control: normal force,none,penalty 0.001,0.205764
+ideal,control: normal force,none,penalty 0.01,0.206344
+ideal,control: normal force,none,penalty 0.1,0.207217
+ideal,control: normal force,moving average 10 ms,penalty 0.0001,0.181669
+ideal,control: normal force,moving average 10 ms,penalty 0.001,0.181722
+ideal,control: normal force,moving average 10 ms,penalty 0.01,0.18199
+ideal,control: normal force,moving average 10 ms,penalty 0.1,0.182064
+ideal,control: normal force,moving average 30 ms,penalty 0.0001,0.143753
+ideal,control: normal force,moving average 30 ms,penalty 0.001,0.143828
+ideal,control: normal force,moving average 30 ms,penalty 0.01,0.144284
+ideal,control: normal force,moving average 30 ms,penalty 0.1,0.144948
+ideal,control: normal force,exponential 5 ms,penalty 0.0001,0.185441
+ideal,control: normal force,exponential 5 ms,penalty 0.001,0.185506
+ideal,control: normal force,exponential 5 ms,penalty 0.01,0.185823
+ideal,control: normal force,exponential 5 ms,penalty 0.1,0.185994
+ideal,control: normal force,exponential 15 ms,penalty 0.0001,0.1605
+ideal,control: normal force,exponential 15 ms,penalty 0.001,0.160509
+ideal,control: normal force,exponential 15 ms,penalty 0.01,0.160773
+ideal,control: normal force,exponential 15 ms,penalty 0.1,0.160452
+ideal,control: normal force,median 10 ms,penalty 0.0001,0.176592
+ideal,control: normal force,median 10 ms,penalty 0.001,0.176628
+ideal,control: normal force,median 10 ms,penalty 0.01,0.176871
+ideal,control: normal force,median 10 ms,penalty 0.1,0.176923
+ideal,control: normal force,median 30 ms,penalty 0.0001,0.117834
+ideal,control: normal force,median 30 ms,penalty 0.001,0.1179
+ideal,control: normal force,median 30 ms,penalty 0.01,0.118304
+ideal,control: normal force,median 30 ms,penalty 0.1,0.118708
+ideal,control: normal force,low-pass 40 Hz,penalty 0.0001,0.169697
+ideal,control: normal force,low-pass 40 Hz,penalty 0.001,0.169802
+ideal,control: normal force,low-pass 40 Hz,penalty 0.01,0.170584
+ideal,control: normal force,low-pass 40 Hz,penalty 0.1,0.170989
+ideal,control: normal force,low-pass 15 Hz,penalty 0.0001,0.13181
+ideal,control: normal force,low-pass 15 Hz,penalty 0.001,0.131856
+ideal,control: normal force,low-pass 15 Hz,penalty 0.01,0.132275
+ideal,control: normal force,low-pass 15 Hz,penalty 0.1,0.133308
+ideal,control: normal force,Savitzky-Golay 30 ms,penalty 0.0001,0.186327
+ideal,control: normal force,Savitzky-Golay 30 ms,penalty 0.001,0.186438
+ideal,control: normal force,Savitzky-Golay 30 ms,penalty 0.01,0.187226
+ideal,control: normal force,Savitzky-Golay 30 ms,penalty 0.1,0.189463
+ideal,control: normal force,Savitzky-Golay 60 ms,penalty 0.0001,0.177521
+ideal,control: normal force,Savitzky-Golay 60 ms,penalty 0.001,0.17746
+ideal,control: normal force,Savitzky-Golay 60 ms,penalty 0.01,0.177456
+ideal,control: normal force,Savitzky-Golay 60 ms,penalty 0.1,0.176708
+moderate,D1 force ratio,none,-,0.200714
+moderate,D1 force ratio,moving average 10 ms,-,0.191461
+moderate,D1 force ratio,moving average 30 ms,-,0.170505
+moderate,D1 force ratio,exponential 5 ms,-,0.190914
+moderate,D1 force ratio,exponential 15 ms,-,0.171717
+moderate,D1 force ratio,median 10 ms,-,0.191497
+moderate,D1 force ratio,median 30 ms,-,0.171877
+moderate,D1 force ratio,low-pass 40 Hz,-,0.18873
+moderate,D1 force ratio,low-pass 15 Hz,-,0.167943
+moderate,D1 force ratio,Savitzky-Golay 30 ms,-,0.199607
+moderate,D1 force ratio,Savitzky-Golay 60 ms,-,0.202422
+moderate,D2 ratio rate,none,-,0.149471
+moderate,D2 ratio rate,moving average 10 ms,-,0.145612
+moderate,D2 ratio rate,moving average 30 ms,-,0.134701
+moderate,D2 ratio rate,exponential 5 ms,-,0.146924
+moderate,D2 ratio rate,exponential 15 ms,-,0.133596
+moderate,D2 ratio rate,median 10 ms,-,0.143524
+moderate,D2 ratio rate,median 30 ms,-,0.131418
+moderate,D2 ratio rate,low-pass 40 Hz,-,0.14281
+moderate,D2 ratio rate,low-pass 15 Hz,-,0.128311
+moderate,D2 ratio rate,Savitzky-Golay 30 ms,-,0.14378
+moderate,D2 ratio rate,Savitzky-Golay 60 ms,-,0.135239
+moderate,D3 distribution,none,limit_use,0.369908
+moderate,D3 distribution,none,uniformity,0.383173
+moderate,D3 distribution,none,progress,0.0563392
+moderate,D3 distribution,moving average 10 ms,limit_use,0.361513
+moderate,D3 distribution,moving average 10 ms,uniformity,0.382308
+moderate,D3 distribution,moving average 10 ms,progress,0.055013
+moderate,D3 distribution,moving average 30 ms,limit_use,0.308013
+moderate,D3 distribution,moving average 30 ms,uniformity,0.335165
+moderate,D3 distribution,moving average 30 ms,progress,0.0532628
+moderate,D3 distribution,exponential 5 ms,limit_use,0.361472
+moderate,D3 distribution,exponential 5 ms,uniformity,0.38501
+moderate,D3 distribution,exponential 5 ms,progress,0.0550947
+moderate,D3 distribution,exponential 15 ms,limit_use,0.315005
+moderate,D3 distribution,exponential 15 ms,uniformity,0.348243
+moderate,D3 distribution,exponential 15 ms,progress,0.0537462
+moderate,D3 distribution,median 10 ms,limit_use,0.346637
+moderate,D3 distribution,median 10 ms,uniformity,0.373256
+moderate,D3 distribution,median 10 ms,progress,0.0550551
+moderate,D3 distribution,median 30 ms,limit_use,0.293276
+moderate,D3 distribution,median 30 ms,uniformity,0.32492
+moderate,D3 distribution,median 30 ms,progress,0.0531231
+moderate,D3 distribution,low-pass 40 Hz,limit_use,0.356738
+moderate,D3 distribution,low-pass 40 Hz,uniformity,0.372742
+moderate,D3 distribution,low-pass 40 Hz,progress,0.0546103
+moderate,D3 distribution,low-pass 15 Hz,limit_use,0.302487
+moderate,D3 distribution,low-pass 15 Hz,uniformity,0.326638
+moderate,D3 distribution,low-pass 15 Hz,progress,0.0529534
+moderate,D3 distribution,Savitzky-Golay 30 ms,limit_use,0.367526
+moderate,D3 distribution,Savitzky-Golay 30 ms,uniformity,0.384482
+moderate,D3 distribution,Savitzky-Golay 30 ms,progress,0.0552507
+moderate,D3 distribution,Savitzky-Golay 60 ms,limit_use,0.355569
+moderate,D3 distribution,Savitzky-Golay 60 ms,uniformity,0.385315
+moderate,D3 distribution,Savitzky-Golay 60 ms,progress,0.055103
+moderate,D4 distribution and rate,none,"limit_use, lead 20 ms",0.237578
+moderate,D4 distribution and rate,none,"limit_use, lead 50 ms",0.208101
+moderate,D4 distribution and rate,none,"limit_use, lead 100 ms",0.190322
+moderate,D4 distribution and rate,none,"uniformity, lead 20 ms",0.25952
+moderate,D4 distribution and rate,none,"uniformity, lead 50 ms",0.211951
+moderate,D4 distribution and rate,none,"uniformity, lead 100 ms",0.172179
+moderate,D4 distribution and rate,none,"progress, lead 20 ms",0.0915691
+moderate,D4 distribution and rate,none,"progress, lead 50 ms",0.0986124
+moderate,D4 distribution and rate,none,"progress, lead 100 ms",0.106608
+moderate,D4 distribution and rate,moving average 10 ms,"limit_use, lead 20 ms",0.232132
+moderate,D4 distribution and rate,moving average 10 ms,"limit_use, lead 50 ms",0.202156
+moderate,D4 distribution and rate,moving average 10 ms,"limit_use, lead 100 ms",0.186641
+moderate,D4 distribution and rate,moving average 10 ms,"uniformity, lead 20 ms",0.251338
+moderate,D4 distribution and rate,moving average 10 ms,"uniformity, lead 50 ms",0.211492
+moderate,D4 distribution and rate,moving average 10 ms,"uniformity, lead 100 ms",0.177515
+moderate,D4 distribution and rate,moving average 10 ms,"progress, lead 20 ms",0.0829907
+moderate,D4 distribution and rate,moving average 10 ms,"progress, lead 50 ms",0.0906318
+moderate,D4 distribution and rate,moving average 10 ms,"progress, lead 100 ms",0.0999237
+moderate,D4 distribution and rate,moving average 30 ms,"limit_use, lead 20 ms",0.204391
+moderate,D4 distribution and rate,moving average 30 ms,"limit_use, lead 50 ms",0.181767
+moderate,D4 distribution and rate,moving average 30 ms,"limit_use, lead 100 ms",0.169807
+moderate,D4 distribution and rate,moving average 30 ms,"uniformity, lead 20 ms",0.234946
+moderate,D4 distribution and rate,moving average 30 ms,"uniformity, lead 50 ms",0.204228
+moderate,D4 distribution and rate,moving average 30 ms,"uniformity, lead 100 ms",0.180705
+moderate,D4 distribution and rate,moving average 30 ms,"progress, lead 20 ms",0.0654384
+moderate,D4 distribution and rate,moving average 30 ms,"progress, lead 50 ms",0.0748109
+moderate,D4 distribution and rate,moving average 30 ms,"progress, lead 100 ms",0.0856683
+moderate,D4 distribution and rate,exponential 5 ms,"limit_use, lead 20 ms",0.232426
+moderate,D4 distribution and rate,exponential 5 ms,"limit_use, lead 50 ms",0.202829
+moderate,D4 distribution and rate,exponential 5 ms,"limit_use, lead 100 ms",0.187314
+moderate,D4 distribution and rate,exponential 5 ms,"uniformity, lead 20 ms",0.254937
+moderate,D4 distribution and rate,exponential 5 ms,"uniformity, lead 50 ms",0.215915
+moderate,D4 distribution and rate,exponential 5 ms,"uniformity, lead 100 ms",0.183569
+moderate,D4 distribution and rate,exponential 5 ms,"progress, lead 20 ms",0.0825545
+moderate,D4 distribution and rate,exponential 5 ms,"progress, lead 50 ms",0.0911213
+moderate,D4 distribution and rate,exponential 5 ms,"progress, lead 100 ms",0.101085
+moderate,D4 distribution and rate,exponential 15 ms,"limit_use, lead 20 ms",0.209747
+moderate,D4 distribution and rate,exponential 15 ms,"limit_use, lead 50 ms",0.185047
+moderate,D4 distribution and rate,exponential 15 ms,"limit_use, lead 100 ms",0.171695
+moderate,D4 distribution and rate,exponential 15 ms,"uniformity, lead 20 ms",0.242289
+moderate,D4 distribution and rate,exponential 15 ms,"uniformity, lead 50 ms",0.212185
+moderate,D4 distribution and rate,exponential 15 ms,"uniformity, lead 100 ms",0.189644
+moderate,D4 distribution and rate,exponential 15 ms,"progress, lead 20 ms",0.0706104
+moderate,D4 distribution and rate,exponential 15 ms,"progress, lead 50 ms",0.0810982
+moderate,D4 distribution and rate,exponential 15 ms,"progress, lead 100 ms",0.0909955
+moderate,D4 distribution and rate,median 10 ms,"limit_use, lead 20 ms",0.225722
+moderate,D4 distribution and rate,median 10 ms,"limit_use, lead 50 ms",0.197329
+moderate,D4 distribution and rate,median 10 ms,"limit_use, lead 100 ms",0.181716
+moderate,D4 distribution and rate,median 10 ms,"uniformity, lead 20 ms",0.246591
+moderate,D4 distribution and rate,median 10 ms,"uniformity, lead 50 ms",0.203121
+moderate,D4 distribution and rate,median 10 ms,"uniformity, lead 100 ms",0.165761
+moderate,D4 distribution and rate,median 10 ms,"progress, lead 20 ms",0.0856127
+moderate,D4 distribution and rate,median 10 ms,"progress, lead 50 ms",0.0917194
+moderate,D4 distribution and rate,median 10 ms,"progress, lead 100 ms",0.0991923
+moderate,D4 distribution and rate,median 30 ms,"limit_use, lead 20 ms",0.19533
+moderate,D4 distribution and rate,median 30 ms,"limit_use, lead 50 ms",0.173082
+moderate,D4 distribution and rate,median 30 ms,"limit_use, lead 100 ms",0.162928
+moderate,D4 distribution and rate,median 30 ms,"uniformity, lead 20 ms",0.216759
+moderate,D4 distribution and rate,median 30 ms,"uniformity, lead 50 ms",0.190172
+moderate,D4 distribution and rate,median 30 ms,"uniformity, lead 100 ms",0.163711
+moderate,D4 distribution and rate,median 30 ms,"progress, lead 20 ms",0.0678806
+moderate,D4 distribution and rate,median 30 ms,"progress, lead 50 ms",0.073964
+moderate,D4 distribution and rate,median 30 ms,"progress, lead 100 ms",0.0842231
+moderate,D4 distribution and rate,low-pass 40 Hz,"limit_use, lead 20 ms",0.227717
+moderate,D4 distribution and rate,low-pass 40 Hz,"limit_use, lead 50 ms",0.198378
+moderate,D4 distribution and rate,low-pass 40 Hz,"limit_use, lead 100 ms",0.18316
+moderate,D4 distribution and rate,low-pass 40 Hz,"uniformity, lead 20 ms",0.244914
+moderate,D4 distribution and rate,low-pass 40 Hz,"uniformity, lead 50 ms",0.206317
+moderate,D4 distribution and rate,low-pass 40 Hz,"uniformity, lead 100 ms",0.173497
+moderate,D4 distribution and rate,low-pass 40 Hz,"progress, lead 20 ms",0.0811022
+moderate,D4 distribution and rate,low-pass 40 Hz,"progress, lead 50 ms",0.0877171
+moderate,D4 distribution and rate,low-pass 40 Hz,"progress, lead 100 ms",0.0966936
+moderate,D4 distribution and rate,low-pass 15 Hz,"limit_use, lead 20 ms",0.197883
+moderate,D4 distribution and rate,low-pass 15 Hz,"limit_use, lead 50 ms",0.174898
+moderate,D4 distribution and rate,low-pass 15 Hz,"limit_use, lead 100 ms",0.163226
+moderate,D4 distribution and rate,low-pass 15 Hz,"uniformity, lead 20 ms",0.227062
+moderate,D4 distribution and rate,low-pass 15 Hz,"uniformity, lead 50 ms",0.197128
+moderate,D4 distribution and rate,low-pass 15 Hz,"uniformity, lead 100 ms",0.174349
+moderate,D4 distribution and rate,low-pass 15 Hz,"progress, lead 20 ms",0.0642339
+moderate,D4 distribution and rate,low-pass 15 Hz,"progress, lead 50 ms",0.0727248
+moderate,D4 distribution and rate,low-pass 15 Hz,"progress, lead 100 ms",0.0832701
+moderate,D4 distribution and rate,Savitzky-Golay 30 ms,"limit_use, lead 20 ms",0.23138
+moderate,D4 distribution and rate,Savitzky-Golay 30 ms,"limit_use, lead 50 ms",0.204877
+moderate,D4 distribution and rate,Savitzky-Golay 30 ms,"limit_use, lead 100 ms",0.188016
+moderate,D4 distribution and rate,Savitzky-Golay 30 ms,"uniformity, lead 20 ms",0.249923
+moderate,D4 distribution and rate,Savitzky-Golay 30 ms,"uniformity, lead 50 ms",0.204784
+moderate,D4 distribution and rate,Savitzky-Golay 30 ms,"uniformity, lead 100 ms",0.169872
+moderate,D4 distribution and rate,Savitzky-Golay 30 ms,"progress, lead 20 ms",0.0868656
+moderate,D4 distribution and rate,Savitzky-Golay 30 ms,"progress, lead 50 ms",0.0932416
+moderate,D4 distribution and rate,Savitzky-Golay 30 ms,"progress, lead 100 ms",0.102386
+moderate,D4 distribution and rate,Savitzky-Golay 60 ms,"limit_use, lead 20 ms",0.225007
+moderate,D4 distribution and rate,Savitzky-Golay 60 ms,"limit_use, lead 50 ms",0.19877
+moderate,D4 distribution and rate,Savitzky-Golay 60 ms,"limit_use, lead 100 ms",0.178971
+moderate,D4 distribution and rate,Savitzky-Golay 60 ms,"uniformity, lead 20 ms",0.248928
+moderate,D4 distribution and rate,Savitzky-Golay 60 ms,"uniformity, lead 50 ms",0.200992
+moderate,D4 distribution and rate,Savitzky-Golay 60 ms,"uniformity, lead 100 ms",0.164007
+moderate,D4 distribution and rate,Savitzky-Golay 60 ms,"progress, lead 20 ms",0.0850762
+moderate,D4 distribution and rate,Savitzky-Golay 60 ms,"progress, lead 50 ms",0.0923263
+moderate,D4 distribution and rate,Savitzky-Golay 60 ms,"progress, lead 100 ms",0.100922
+moderate,D5 all,none,penalty 0.0001,0.435149
+moderate,D5 all,none,penalty 0.001,0.437996
+moderate,D5 all,none,penalty 0.01,0.408101
+moderate,D5 all,none,penalty 0.1,0.349065
+moderate,D5 all,moving average 10 ms,penalty 0.0001,0.406421
+moderate,D5 all,moving average 10 ms,penalty 0.001,0.411039
+moderate,D5 all,moving average 10 ms,penalty 0.01,0.381385
+moderate,D5 all,moving average 10 ms,penalty 0.1,0.32103
+moderate,D5 all,moving average 30 ms,penalty 0.0001,0.395122
+moderate,D5 all,moving average 30 ms,penalty 0.001,0.395445
+moderate,D5 all,moving average 30 ms,penalty 0.01,0.367611
+moderate,D5 all,moving average 30 ms,penalty 0.1,0.302155
+moderate,D5 all,exponential 5 ms,penalty 0.0001,0.430754
+moderate,D5 all,exponential 5 ms,penalty 0.001,0.432891
+moderate,D5 all,exponential 5 ms,penalty 0.01,0.406365
+moderate,D5 all,exponential 5 ms,penalty 0.1,0.345704
+moderate,D5 all,exponential 15 ms,penalty 0.0001,0.398737
+moderate,D5 all,exponential 15 ms,penalty 0.001,0.400365
+moderate,D5 all,exponential 15 ms,penalty 0.01,0.370375
+moderate,D5 all,exponential 15 ms,penalty 0.1,0.309175
+moderate,D5 all,median 10 ms,penalty 0.0001,0.386582
+moderate,D5 all,median 10 ms,penalty 0.001,0.39513
+moderate,D5 all,median 10 ms,penalty 0.01,0.369089
+moderate,D5 all,median 10 ms,penalty 0.1,0.313834
+moderate,D5 all,median 30 ms,penalty 0.0001,0.372134
+moderate,D5 all,median 30 ms,penalty 0.001,0.375836
+moderate,D5 all,median 30 ms,penalty 0.01,0.352786
+moderate,D5 all,median 30 ms,penalty 0.1,0.297569
+moderate,D5 all,low-pass 40 Hz,penalty 0.0001,0.394038
+moderate,D5 all,low-pass 40 Hz,penalty 0.001,0.398562
+moderate,D5 all,low-pass 40 Hz,penalty 0.01,0.368581
+moderate,D5 all,low-pass 40 Hz,penalty 0.1,0.307254
+moderate,D5 all,low-pass 15 Hz,penalty 0.0001,0.386378
+moderate,D5 all,low-pass 15 Hz,penalty 0.001,0.387734
+moderate,D5 all,low-pass 15 Hz,penalty 0.01,0.360821
+moderate,D5 all,low-pass 15 Hz,penalty 0.1,0.301779
+moderate,D5 all,Savitzky-Golay 30 ms,penalty 0.0001,0.426294
+moderate,D5 all,Savitzky-Golay 30 ms,penalty 0.001,0.429677
+moderate,D5 all,Savitzky-Golay 30 ms,penalty 0.01,0.408411
+moderate,D5 all,Savitzky-Golay 30 ms,penalty 0.1,0.360838
+moderate,D5 all,Savitzky-Golay 60 ms,penalty 0.0001,0.421269
+moderate,D5 all,Savitzky-Golay 60 ms,penalty 0.001,0.424851
+moderate,D5 all,Savitzky-Golay 60 ms,penalty 0.01,0.404529
+moderate,D5 all,Savitzky-Golay 60 ms,penalty 0.1,0.357367
+moderate,D5 aggregate,none,penalty 0.0001,0.228069
+moderate,D5 aggregate,none,penalty 0.001,0.227521
+moderate,D5 aggregate,none,penalty 0.01,0.222695
+moderate,D5 aggregate,none,penalty 0.1,0.196344
+moderate,D5 aggregate,moving average 10 ms,penalty 0.0001,0.223273
+moderate,D5 aggregate,moving average 10 ms,penalty 0.001,0.222541
+moderate,D5 aggregate,moving average 10 ms,penalty 0.01,0.21699
+moderate,D5 aggregate,moving average 10 ms,penalty 0.1,0.188385
+moderate,D5 aggregate,moving average 30 ms,penalty 0.0001,0.241777
+moderate,D5 aggregate,moving average 30 ms,penalty 0.001,0.238073
+moderate,D5 aggregate,moving average 30 ms,penalty 0.01,0.217144
+moderate,D5 aggregate,moving average 30 ms,penalty 0.1,0.171121
+moderate,D5 aggregate,exponential 5 ms,penalty 0.0001,0.227893
+moderate,D5 aggregate,exponential 5 ms,penalty 0.001,0.227086
+moderate,D5 aggregate,exponential 5 ms,penalty 0.01,0.221261
+moderate,D5 aggregate,exponential 5 ms,penalty 0.1,0.190733
+moderate,D5 aggregate,exponential 15 ms,penalty 0.0001,0.23994
+moderate,D5 aggregate,exponential 15 ms,penalty 0.001,0.238136
+moderate,D5 aggregate,exponential 15 ms,penalty 0.01,0.223986
+moderate,D5 aggregate,exponential 15 ms,penalty 0.1,0.180153
+moderate,D5 aggregate,median 10 ms,penalty 0.0001,0.220173
+moderate,D5 aggregate,median 10 ms,penalty 0.001,0.219421
+moderate,D5 aggregate,median 10 ms,penalty 0.01,0.214113
+moderate,D5 aggregate,median 10 ms,penalty 0.1,0.186343
+moderate,D5 aggregate,median 30 ms,penalty 0.0001,0.21171
+moderate,D5 aggregate,median 30 ms,penalty 0.001,0.209177
+moderate,D5 aggregate,median 30 ms,penalty 0.01,0.196654
+moderate,D5 aggregate,median 30 ms,penalty 0.1,0.16395
+moderate,D5 aggregate,low-pass 40 Hz,penalty 0.0001,0.221079
+moderate,D5 aggregate,low-pass 40 Hz,penalty 0.001,0.220156
+moderate,D5 aggregate,low-pass 40 Hz,penalty 0.01,0.21352
+moderate,D5 aggregate,low-pass 40 Hz,penalty 0.1,0.183887
+moderate,D5 aggregate,low-pass 15 Hz,penalty 0.0001,0.234936
+moderate,D5 aggregate,low-pass 15 Hz,penalty 0.001,0.231125
+moderate,D5 aggregate,low-pass 15 Hz,penalty 0.01,0.211143
+moderate,D5 aggregate,low-pass 15 Hz,penalty 0.1,0.166099
+moderate,D5 aggregate,Savitzky-Golay 30 ms,penalty 0.0001,0.220448
+moderate,D5 aggregate,Savitzky-Golay 30 ms,penalty 0.001,0.219696
+moderate,D5 aggregate,Savitzky-Golay 30 ms,penalty 0.01,0.214458
+moderate,D5 aggregate,Savitzky-Golay 30 ms,penalty 0.1,0.187784
+moderate,D5 aggregate,Savitzky-Golay 60 ms,penalty 0.0001,0.219308
+moderate,D5 aggregate,Savitzky-Golay 60 ms,penalty 0.001,0.218546
+moderate,D5 aggregate,Savitzky-Golay 60 ms,penalty 0.01,0.213201
+moderate,D5 aggregate,Savitzky-Golay 60 ms,penalty 0.1,0.187487
+moderate,D5 spatial,none,penalty 0.0001,0.430757
+moderate,D5 spatial,none,penalty 0.001,0.430145
+moderate,D5 spatial,none,penalty 0.01,0.393914
+moderate,D5 spatial,none,penalty 0.1,0.310469
+moderate,D5 spatial,moving average 10 ms,penalty 0.0001,0.403344
+moderate,D5 spatial,moving average 10 ms,penalty 0.001,0.400909
+moderate,D5 spatial,moving average 10 ms,penalty 0.01,0.355825
+moderate,D5 spatial,moving average 10 ms,penalty 0.1,0.267806
+moderate,D5 spatial,moving average 30 ms,penalty 0.0001,0.370445
+moderate,D5 spatial,moving average 30 ms,penalty 0.001,0.362403
+moderate,D5 spatial,moving average 30 ms,penalty 0.01,0.331692
+moderate,D5 spatial,moving average 30 ms,penalty 0.1,0.290514
+moderate,D5 spatial,exponential 5 ms,penalty 0.0001,0.412954
+moderate,D5 spatial,exponential 5 ms,penalty 0.001,0.408471
+moderate,D5 spatial,exponential 5 ms,penalty 0.01,0.3767
+moderate,D5 spatial,exponential 5 ms,penalty 0.1,0.323892
+moderate,D5 spatial,exponential 15 ms,penalty 0.0001,0.379275
+moderate,D5 spatial,exponential 15 ms,penalty 0.001,0.371584
+moderate,D5 spatial,exponential 15 ms,penalty 0.01,0.341812
+moderate,D5 spatial,exponential 15 ms,penalty 0.1,0.292834
+moderate,D5 spatial,median 10 ms,penalty 0.0001,0.386392
+moderate,D5 spatial,median 10 ms,penalty 0.001,0.385543
+moderate,D5 spatial,median 10 ms,penalty 0.01,0.349057
+moderate,D5 spatial,median 10 ms,penalty 0.1,0.271016
+moderate,D5 spatial,median 30 ms,penalty 0.0001,0.35672
+moderate,D5 spatial,median 30 ms,penalty 0.001,0.351474
+moderate,D5 spatial,median 30 ms,penalty 0.01,0.331446
+moderate,D5 spatial,median 30 ms,penalty 0.1,0.286844
+moderate,D5 spatial,low-pass 40 Hz,penalty 0.0001,0.392439
+moderate,D5 spatial,low-pass 40 Hz,penalty 0.001,0.392434
+moderate,D5 spatial,low-pass 40 Hz,penalty 0.01,0.344444
+moderate,D5 spatial,low-pass 40 Hz,penalty 0.1,0.251858
+moderate,D5 spatial,low-pass 15 Hz,penalty 0.0001,0.373585
+moderate,D5 spatial,low-pass 15 Hz,penalty 0.001,0.367804
+moderate,D5 spatial,low-pass 15 Hz,penalty 0.01,0.334764
+moderate,D5 spatial,low-pass 15 Hz,penalty 0.1,0.284145
+moderate,D5 spatial,Savitzky-Golay 30 ms,penalty 0.0001,0.439552
+moderate,D5 spatial,Savitzky-Golay 30 ms,penalty 0.001,0.442661
+moderate,D5 spatial,Savitzky-Golay 30 ms,penalty 0.01,0.421374
+moderate,D5 spatial,Savitzky-Golay 30 ms,penalty 0.1,0.351895
+moderate,D5 spatial,Savitzky-Golay 60 ms,penalty 0.0001,0.436984
+moderate,D5 spatial,Savitzky-Golay 60 ms,penalty 0.001,0.439636
+moderate,D5 spatial,Savitzky-Golay 60 ms,penalty 0.01,0.420071
+moderate,D5 spatial,Savitzky-Golay 60 ms,penalty 0.1,0.356886
+moderate,D5 without limit use,none,penalty 0.0001,0.405929
+moderate,D5 without limit use,none,penalty 0.001,0.411155
+moderate,D5 without limit use,none,penalty 0.01,0.390849
+moderate,D5 without limit use,none,penalty 0.1,0.332946
+moderate,D5 without limit use,moving average 10 ms,penalty 0.0001,0.378572
+moderate,D5 without limit use,moving average 10 ms,penalty 0.001,0.384288
+moderate,D5 without limit use,moving average 10 ms,penalty 0.01,0.364948
+moderate,D5 without limit use,moving average 10 ms,penalty 0.1,0.308944
+moderate,D5 without limit use,moving average 30 ms,penalty 0.0001,0.380532
+moderate,D5 without limit use,moving average 30 ms,penalty 0.001,0.381167
+moderate,D5 without limit use,moving average 30 ms,penalty 0.01,0.359102
+moderate,D5 without limit use,moving average 30 ms,penalty 0.1,0.296775
+moderate,D5 without limit use,exponential 5 ms,penalty 0.0001,0.412316
+moderate,D5 without limit use,exponential 5 ms,penalty 0.001,0.414888
+moderate,D5 without limit use,exponential 5 ms,penalty 0.01,0.394812
+moderate,D5 without limit use,exponential 5 ms,penalty 0.1,0.336322
+moderate,D5 without limit use,exponential 15 ms,penalty 0.0001,0.38551
+moderate,D5 without limit use,exponential 15 ms,penalty 0.001,0.387553
+moderate,D5 without limit use,exponential 15 ms,penalty 0.01,0.364686
+moderate,D5 without limit use,exponential 15 ms,penalty 0.1,0.305033
+moderate,D5 without limit use,median 10 ms,penalty 0.0001,0.359055
+moderate,D5 without limit use,median 10 ms,penalty 0.001,0.368043
+moderate,D5 without limit use,median 10 ms,penalty 0.01,0.352889
+moderate,D5 without limit use,median 10 ms,penalty 0.1,0.300969
+moderate,D5 without limit use,median 30 ms,penalty 0.0001,0.358149
+moderate,D5 without limit use,median 30 ms,penalty 0.001,0.362099
+moderate,D5 without limit use,median 30 ms,penalty 0.01,0.346071
+moderate,D5 without limit use,median 30 ms,penalty 0.1,0.293862
+moderate,D5 without limit use,low-pass 40 Hz,penalty 0.0001,0.366295
+moderate,D5 without limit use,low-pass 40 Hz,penalty 0.001,0.371615
+moderate,D5 without limit use,low-pass 40 Hz,penalty 0.01,0.351594
+moderate,D5 without limit use,low-pass 40 Hz,penalty 0.1,0.295226
+moderate,D5 without limit use,low-pass 15 Hz,penalty 0.0001,0.369625
+moderate,D5 without limit use,low-pass 15 Hz,penalty 0.001,0.371629
+moderate,D5 without limit use,low-pass 15 Hz,penalty 0.01,0.35349
+moderate,D5 without limit use,low-pass 15 Hz,penalty 0.1,0.297794
+moderate,D5 without limit use,Savitzky-Golay 30 ms,penalty 0.0001,0.397363
+moderate,D5 without limit use,Savitzky-Golay 30 ms,penalty 0.001,0.401434
+moderate,D5 without limit use,Savitzky-Golay 30 ms,penalty 0.01,0.388806
+moderate,D5 without limit use,Savitzky-Golay 30 ms,penalty 0.1,0.345208
+moderate,D5 without limit use,Savitzky-Golay 60 ms,penalty 0.0001,0.392324
+moderate,D5 without limit use,Savitzky-Golay 60 ms,penalty 0.001,0.396829
+moderate,D5 without limit use,Savitzky-Golay 60 ms,penalty 0.01,0.384307
+moderate,D5 without limit use,Savitzky-Golay 60 ms,penalty 0.1,0.339331
+moderate,D5 without rates,none,penalty 0.0001,0.432012
+moderate,D5 without rates,none,penalty 0.001,0.430936
+moderate,D5 without rates,none,penalty 0.01,0.39131
+moderate,D5 without rates,none,penalty 0.1,0.314249
+moderate,D5 without rates,moving average 10 ms,penalty 0.0001,0.405574
+moderate,D5 without rates,moving average 10 ms,penalty 0.001,0.402764
+moderate,D5 without rates,moving average 10 ms,penalty 0.01,0.351572
+moderate,D5 without rates,moving average 10 ms,penalty 0.1,0.273985
+moderate,D5 without rates,moving average 30 ms,penalty 0.0001,0.373411
+moderate,D5 without rates,moving average 30 ms,penalty 0.001,0.364479
+moderate,D5 without rates,moving average 30 ms,penalty 0.01,0.326765
+moderate,D5 without rates,moving average 30 ms,penalty 0.1,0.277605
+moderate,D5 without rates,exponential 5 ms,penalty 0.0001,0.4149
+moderate,D5 without rates,exponential 5 ms,penalty 0.001,0.409541
+moderate,D5 without rates,exponential 5 ms,penalty 0.01,0.371362
+moderate,D5 without rates,exponential 5 ms,penalty 0.1,0.314015
+moderate,D5 without rates,exponential 15 ms,penalty 0.0001,0.380934
+moderate,D5 without rates,exponential 15 ms,penalty 0.001,0.372014
+moderate,D5 without rates,exponential 15 ms,penalty 0.01,0.334328
+moderate,D5 without rates,exponential 15 ms,penalty 0.1,0.279585
+moderate,D5 without rates,median 10 ms,penalty 0.0001,0.388507
+moderate,D5 without rates,median 10 ms,penalty 0.001,0.387093
+moderate,D5 without rates,median 10 ms,penalty 0.01,0.344834
+moderate,D5 without rates,median 10 ms,penalty 0.1,0.273753
+moderate,D5 without rates,median 30 ms,penalty 0.0001,0.358609
+moderate,D5 without rates,median 30 ms,penalty 0.001,0.352387
+moderate,D5 without rates,median 30 ms,penalty 0.01,0.325141
+moderate,D5 without rates,median 30 ms,penalty 0.1,0.275564
+moderate,D5 without rates,low-pass 40 Hz,penalty 0.0001,0.393963
+moderate,D5 without rates,low-pass 40 Hz,penalty 0.001,0.393665
+moderate,D5 without rates,low-pass 40 Hz,penalty 0.01,0.340589
+moderate,D5 without rates,low-pass 40 Hz,penalty 0.1,0.259603
+moderate,D5 without rates,low-pass 15 Hz,penalty 0.0001,0.377584
+moderate,D5 without rates,low-pass 15 Hz,penalty 0.001,0.370945
+moderate,D5 without rates,low-pass 15 Hz,penalty 0.01,0.329371
+moderate,D5 without rates,low-pass 15 Hz,penalty 0.1,0.272047
+moderate,D5 without rates,Savitzky-Golay 30 ms,penalty 0.0001,0.441094
+moderate,D5 without rates,Savitzky-Golay 30 ms,penalty 0.001,0.443977
+moderate,D5 without rates,Savitzky-Golay 30 ms,penalty 0.01,0.417548
+moderate,D5 without rates,Savitzky-Golay 30 ms,penalty 0.1,0.343487
+moderate,D5 without rates,Savitzky-Golay 60 ms,penalty 0.0001,0.437615
+moderate,D5 without rates,Savitzky-Golay 60 ms,penalty 0.001,0.440277
+moderate,D5 without rates,Savitzky-Golay 60 ms,penalty 0.01,0.416886
+moderate,D5 without rates,Savitzky-Golay 60 ms,penalty 0.1,0.346799
+moderate,control: normal force,none,penalty 0.0001,0.0605119
+moderate,control: normal force,none,penalty 0.001,0.0605495
+moderate,control: normal force,none,penalty 0.01,0.060804
+moderate,control: normal force,none,penalty 0.1,0.0616504
+moderate,control: normal force,moving average 10 ms,penalty 0.0001,0.0629199
+moderate,control: normal force,moving average 10 ms,penalty 0.001,0.0629486
+moderate,control: normal force,moving average 10 ms,penalty 0.01,0.0631759
+moderate,control: normal force,moving average 10 ms,penalty 0.1,0.0636542
+moderate,control: normal force,moving average 30 ms,penalty 0.0001,0.065379
+moderate,control: normal force,moving average 30 ms,penalty 0.001,0.0654086
+moderate,control: normal force,moving average 30 ms,penalty 0.01,0.0656483
+moderate,control: normal force,moving average 30 ms,penalty 0.1,0.0660662
+moderate,control: normal force,exponential 5 ms,penalty 0.0001,0.0628538
+moderate,control: normal force,exponential 5 ms,penalty 0.001,0.0628821
+moderate,control: normal force,exponential 5 ms,penalty 0.01,0.063128
+moderate,control: normal force,exponential 5 ms,penalty 0.1,0.063601
+moderate,control: normal force,exponential 15 ms,penalty 0.0001,0.0651982
+moderate,control: normal force,exponential 15 ms,penalty 0.001,0.0652374
+moderate,control: normal force,exponential 15 ms,penalty 0.01,0.0655843
+moderate,control: normal force,exponential 15 ms,penalty 0.1,0.0666578
+moderate,control: normal force,median 10 ms,penalty 0.0001,0.0606346
+moderate,control: normal force,median 10 ms,penalty 0.001,0.0606505
+moderate,control: normal force,median 10 ms,penalty 0.01,0.0606298
+moderate,control: normal force,median 10 ms,penalty 0.1,0.0609524
+moderate,control: normal force,median 30 ms,penalty 0.0001,0.0604238
+moderate,control: normal force,median 30 ms,penalty 0.001,0.0604313
+moderate,control: normal force,median 30 ms,penalty 0.01,0.0604827
+moderate,control: normal force,median 30 ms,penalty 0.1,0.0605986
+moderate,control: normal force,low-pass 40 Hz,penalty 0.0001,0.0619185
+moderate,control: normal force,low-pass 40 Hz,penalty 0.001,0.0619407
+moderate,control: normal force,low-pass 40 Hz,penalty 0.01,0.0621267
+moderate,control: normal force,low-pass 40 Hz,penalty 0.1,0.0624542
+moderate,control: normal force,low-pass 15 Hz,penalty 0.0001,0.0636163
+moderate,control: normal force,low-pass 15 Hz,penalty 0.001,0.063639
+moderate,control: normal force,low-pass 15 Hz,penalty 0.01,0.0638269
+moderate,control: normal force,low-pass 15 Hz,penalty 0.1,0.064184
+moderate,control: normal force,Savitzky-Golay 30 ms,penalty 0.0001,0.0631305
+moderate,control: normal force,Savitzky-Golay 30 ms,penalty 0.001,0.0631687
+moderate,control: normal force,Savitzky-Golay 30 ms,penalty 0.01,0.0634914
+moderate,control: normal force,Savitzky-Golay 30 ms,penalty 0.1,0.0642114
+moderate,control: normal force,Savitzky-Golay 60 ms,penalty 0.0001,0.064772
+moderate,control: normal force,Savitzky-Golay 60 ms,penalty 0.001,0.0648024
+moderate,control: normal force,Savitzky-Golay 60 ms,penalty 0.01,0.065044
+moderate,control: normal force,Savitzky-Golay 60 ms,penalty 0.1,0.0654976

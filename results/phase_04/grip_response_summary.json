@@ -1,0 +1,14 @@
+{
+  "slowest_90_percent_ms": 16.0,
+  "versions": {
+    "tactile_intelligence": "0.1.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.6.0",
+    "python": "3.12.3",
+    "platform": "Linux-x86_64"
+  },
+  "git": {
+    "commit": "48e4846b4fbf73116f2391e15b71ffc892a794a0",
+    "dirty": false
+  }
+}

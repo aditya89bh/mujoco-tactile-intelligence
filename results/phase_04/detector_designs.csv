@@ -1,0 +1,21 @@
+condition,detector,filter,constants,tune_ap,threshold_strict,threshold_risk,meets_limit_strict,meets_limit_risk
+ideal,D1 force ratio,Savitzky-Golay 60 ms,-,0.26503,0.621961,0.554391,True,True
+ideal,D2 ratio rate,exponential 5 ms,-,0.163321,22.3731,22.3731,True,True
+ideal,D3 distribution,none,uniformity,0.478085,0.92571,0.87438,True,True
+ideal,D4 distribution and rate,none,"limit_use, lead 20 ms",0.350592,1.91789,1.91789,True,True
+ideal,D5 all,none,penalty 0.001,0.537261,0.643312,0.514566,True,True
+ideal,D5 aggregate,none,penalty 0.0001,0.29125,0.973841,0.973841,True,True
+ideal,D5 spatial,none,penalty 0.001,0.514925,0.455462,0.229114,True,True
+ideal,D5 without limit use,none,penalty 0.001,0.536072,0.61882,0.505171,True,True
+ideal,D5 without rates,none,penalty 0.001,0.51524,0.459092,0.198858,True,True
+ideal,control: normal force,none,penalty 0.1,0.207217,0.950561,0.950561,True,True
+moderate,D1 force ratio,Savitzky-Golay 60 ms,-,0.202422,0.624748,0.568116,True,True
+moderate,D2 ratio rate,none,-,0.149471,24.8072,24.8072,True,True
+moderate,D3 distribution,Savitzky-Golay 60 ms,uniformity,0.385315,0.897521,0.831037,True,True
+moderate,D4 distribution and rate,none,"uniformity, lead 20 ms",0.25952,1.84237,1.84237,True,True
+moderate,D5 all,none,penalty 0.001,0.437996,0.686609,0.523969,True,True
+moderate,D5 aggregate,moving average 30 ms,penalty 0.0001,0.241777,0.804224,0.804224,True,True
+moderate,D5 spatial,Savitzky-Golay 30 ms,penalty 0.001,0.442661,0.475276,0.475276,True,True
+moderate,D5 without limit use,exponential 5 ms,penalty 0.001,0.414888,0.766959,0.766959,True,True
+moderate,D5 without rates,Savitzky-Golay 30 ms,penalty 0.001,0.443977,0.473987,0.422385,True,True
+moderate,control: normal force,exponential 15 ms,penalty 0.1,0.0666578,0.432868,0.432868,True,True

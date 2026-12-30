@@ -1,0 +1,19 @@
+condition,shape,score,taxel_samples,sliding_share,auroc,pr_auc,precision_at_0.9,recall_at_0.9
+ideal,cuboid,shear / normal,105864,0.0628731,0.808175,0.306688,,
+ideal,cuboid,share of estimated limit,105864,0.0628731,0.809728,0.499454,0.459591,0.736478
+ideal,cylinder,shear / normal,93184,0.0861414,0.782957,0.277958,,
+ideal,cylinder,share of estimated limit,93184,0.0861414,0.840124,0.515898,0.529428,0.723932
+ideal,sphere,shear / normal,79076,0.0766604,0.763609,0.285518,,
+ideal,sphere,share of estimated limit,79076,0.0766604,0.784226,0.357099,0.484828,0.47971
+moderate,cuboid,shear / normal,104511,0.0620987,0.776537,0.197135,,
+moderate,cuboid,share of estimated limit,104511,0.0620987,0.774011,0.245,0.2591,0.39923
+moderate,cylinder,shear / normal,91531,0.083316,0.765371,0.222806,,
+moderate,cylinder,share of estimated limit,91531,0.083316,0.798104,0.276171,0.313198,0.444663
+moderate,sphere,shear / normal,78578,0.0754028,0.744704,0.244466,,
+moderate,sphere,share of estimated limit,78578,0.0754028,0.745412,0.243912,0.294555,0.367932
+high,cuboid,shear / normal,101595,0.0590383,0.725852,0.13807,,
+high,cuboid,share of estimated limit,101595,0.0590383,0.650224,0.135409,0.179787,0.236079
+high,cylinder,shear / normal,90402,0.0832504,0.735088,0.182356,,
+high,cylinder,share of estimated limit,90402,0.0832504,0.710472,0.183862,0.212713,0.273452
+high,sphere,shear / normal,76895,0.0732687,0.71165,0.188451,,
+high,sphere,share of estimated limit,76895,0.0732687,0.689509,0.177088,0.20759,0.289315

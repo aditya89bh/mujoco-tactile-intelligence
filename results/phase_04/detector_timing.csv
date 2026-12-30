@@ -1,0 +1,6 @@
+detector,median_us,p99_us
+"D3, no filter",557.244,876.464
+"D3, exponential",574.876,1142.35
+"D3, median 30 ms",638.284,1325.67
+"D5, exponential",593.345,1095.11
+"D1 alone, exponential",11.7845,33.3912
