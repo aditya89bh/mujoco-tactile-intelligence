@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from tactile_intelligence.cli import main
 from tactile_intelligence.config import SensorErrorConfig
 from tactile_intelligence.detection.evaluation import EventClass, Truth
 from tactile_intelligence.detection.features import FEATURES
@@ -175,3 +176,14 @@ def test_listed_false_alarms_match_the_reported_rate() -> None:
     far = sum(r["near_limit"] == "False" for r in listed)
     ratio = float(reported["unjustified_per_min"]) / float(reported["false_per_min"])
     assert far / len(listed) == pytest.approx(ratio, abs=1e-4)
+
+
+def test_the_command_line_option_gives_the_taxels_errors(tmp_path: Path) -> None:
+    noise = []
+    for i, extra in enumerate(([], ["--moderate-errors"])):
+        path = tmp_path / f"{i}.npz"
+        main(["tactile", "configs/tactile/stable.toml", "--record", str(path), *extra])
+        with np.load(path) as trace:
+            force = trace["obs/tactile_normal_n"]
+        noise.append(float(np.abs(np.diff(force[-400:-300, 0], axis=0)).max()))
+    assert noise[0] < 0.002 < noise[1]

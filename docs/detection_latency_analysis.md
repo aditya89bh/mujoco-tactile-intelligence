@@ -72,8 +72,8 @@ Validation set, moderate errors, counts in about four minutes of scored time:
 | All | 17 | 47 | 12 | 30 |
 
 - **Lift-off is the largest avoidable source** at the risk thresholds: the load arrives within tens of milliseconds and every rate is large.
-- Of the 13 later ones of D3 at the strict threshold, 11 are on spheres, mostly under load cycles: the skin keeps the pattern of an earlier peak.
-- 5 of the 9 later ones of D5 at the risk threshold are stable grasps of spheres.
+- Of the 13 later ones of D3 at the strict threshold, 11 are on spheres, 5 of them under load cycles, where the skin keeps the pattern of an earlier peak.
+- All 9 later ones of D5 at the risk threshold come from **two episodes** in which the alarm flickers, one of them a stable grasp of a sphere.
 
 This analysis was made after the validation. No detector was changed. The obvious remedies (a separate rule for lift-off,
 a feature that forgets a peak) need a **new** validation set.

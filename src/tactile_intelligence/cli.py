@@ -9,7 +9,7 @@ import json
 from collections.abc import Sequence
 from pathlib import Path
 
-from tactile_intelligence.config import load_config, load_manipulation
+from tactile_intelligence.config import TactileConfig, load_config, load_manipulation
 from tactile_intelligence.experiments.episode import run_episode
 from tactile_intelligence.experiments.manipulation import run_manipulation
 from tactile_intelligence.experiments.provenance import save_run
@@ -120,6 +120,11 @@ def _tactile(options: argparse.Namespace) -> None:
     from tactile_intelligence.experiments.tactile_episodes import record_episode
 
     config = load_config(options.config)
+    if options.moderate_errors:
+        from tactile_intelligence.studies.tactile_calibration import IMPERFECT
+
+        tactile = dataclasses.replace(config.tactile or TactileConfig(), errors=IMPERFECT)
+        config = dataclasses.replace(config, tactile=tactile)
     if options.video:
         from tactile_intelligence.tactile_media import render_video
 
