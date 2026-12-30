@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import dataclasses
 import itertools
+import json
 from collections.abc import Callable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
@@ -55,6 +56,14 @@ DESIGN_CONDITIONS = ("ideal", "moderate")
 PENALTIES = (1e-4, 1e-3, 1e-2, 1e-1)
 LEADS_S = (0.02, 0.05, 0.1)
 SHAPES = ("cuboid", "cylinder", "sphere")
+REQUIRED_LEADS_MS = (0, 20, 50, 100, 200, 300)
+# Shown as examples: the first validation episode of each kind, whatever it looks like.
+EXAMPLES = (
+    ("overload", "cuboid"),
+    ("overload", "sphere"),
+    ("step", "cylinder"),
+    ("marginal", "sphere"),
+)
 SHIFTS = [s for s in SlipSet if s.startswith("shift-")]
 
 DISTRIBUTED = (*AGGREGATE, *SPATIAL, *SPATIOTEMPORAL)
@@ -404,8 +413,68 @@ def _validation(
     write_csv(output / "detector_validation.csv", rows)
     write_csv(output / "detector_by_shape.csv", by_shape)
     write_csv(output / "detector_leads.csv", leads)
+    write_csv(output / "detector_margins.csv", _margins(scored_by))
     write_csv(output / "detector_curves.csv", curves)
+    write_csv(output / "detector_timelines.csv", _timelines(entries))
     _comparison(output, scored_by, areas)
+
+
+def _margins(scored_by: dict[tuple[str, str, str], Scored]) -> list[Row]:
+    """Share of events whose first warning leaves at least so much time before gross slip."""
+    rows: list[Row] = []
+    for (condition, name, point), scored in scored_by.items():
+        lead = 1000 * np.array([e.lead_s for e in scored.episodes])
+        events = np.array([t.slips for t in scored.truths], dtype=np.float64)
+        warnable = np.array([t.warnable for t in scored.truths], dtype=np.float64)
+        weights = resample_weights(len(events))
+        for required in REQUIRED_LEADS_MS:
+            # Leads are whole samples; the small term absorbs rounding.
+            enough = np.nan_to_num(lead, nan=-np.inf) >= required - 1e-6
+            low, high = interval(weights @ (enough * events) / (weights @ events))
+            rows.append(
+                {
+                    "condition": condition,
+                    "detector": name,
+                    "point": point,
+                    "required_ms": required,
+                    "all_events": float((enough * events).sum() / events.sum()),
+                    "all_events_low": low,
+                    "all_events_high": high,
+                    "warnable_events": float((enough * warnable).sum() / warnable.sum()),
+                }
+            )
+    return rows
+
+
+def _timelines(
+    entries: list[tuple[str, str, FeatureSet, FloatArray, dict[str, float]]],
+) -> list[Row]:
+    """Scores over time as shares of the strict threshold, every 4 ms."""
+    shown = ("D1 force ratio", "D3 distribution", "D5 aggregate", "D5 all")
+    rows: list[Row] = []
+    for condition, name, part, scores, limits in entries:
+        if condition != "moderate" or name not in shown:
+            continue
+        for wanted in EXAMPLES:
+            index = list(zip(part.loadings, part.shapes, strict=True)).index(wanted)
+            truth = part.truths[index]
+            for step in range(0, scores.shape[1], 2):
+                time = part.first_s + 0.002 * step
+                rows.append(
+                    {
+                        "episode": part.names[index],
+                        "loading": wanted[0],
+                        "shape": wanted[1],
+                        "detector": name,
+                        "time_s": time,
+                        "score_over_threshold": float(scores[index, step] / limits["strict"]),
+                        "risk_over_strict": limits.get("risk", np.nan) / limits["strict"],
+                        "near_limit": truth.is_near_limit(time),
+                        "gross_s": truth.gross_s,
+                        "failure_s": truth.failure_s,
+                    }
+                )
+    return rows
 
 
 def _lead_rows(about: Row, scored: Scored, part: FeatureSet) -> list[Row]:
@@ -576,3 +645,19 @@ def save_designs(path: Path, designs: Mapping[tuple[str, str], dict[str, Detecto
             for (condition, name), d in designs.items()
         },
     )
+
+
+def load_designs(path: Path, condition: str, point: str = "strict") -> dict[str, DetectorDesign]:
+    """Detectors written by ``save_designs``, by name."""
+    kinds: dict[str, Callable[..., Scorer]] = {
+        k.__name__: k for k in (ForceRatio, RatioRate, ShearDistribution, Logistic)
+    }
+    found = {}
+    for key, value in json.loads(path.read_text()).items():
+        if not key.startswith(f"{condition} | "):
+            continue
+        settings = {k: tuple(v) if isinstance(v, list) else v for k, v in value["scorer"].items()}
+        found[key.split(" | ")[1]] = DetectorDesign(
+            kinds[value["kind"]](**settings), value["filter_name"], value["thresholds"][point]
+        )
+    return found

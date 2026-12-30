@@ -28,6 +28,11 @@ STUDIES = {
     "arm-tactile": ("phase_03", "arm_tactile"),
     "labelled-episodes": ("phase_03", "labelled_episodes"),
     "slip-observability": ("phase_03", "slip_observability"),
+    "slip-recording": ("phase_04", "slip_recording"),
+    "slip-diagnosis": ("phase_04", "slip_diagnosis"),
+    "slip-truth": ("phase_04", "slip_truth"),
+    "signal-processing": ("phase_04", "signal_processing"),
+    "slip-detection": ("phase_04", "slip_detection"),
 }
 
 

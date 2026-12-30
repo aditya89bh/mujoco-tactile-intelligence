@@ -70,7 +70,11 @@ from tactile_intelligence.interfaces import (
     TactileSource,
 )
 from tactile_intelligence.simulation.taxels import taxel_grid
-from tactile_intelligence.studies.slip_detection import LOGISTIC_INPUTS
+from tactile_intelligence.studies.slip_detection import (
+    LOGISTIC_INPUTS,
+    load_designs,
+    save_designs,
+)
 
 NAN = float("nan")
 PLACES = taxel_grid(8, GripperConfig().pad_half_size_m[1:])
@@ -536,3 +540,30 @@ def test_a_logistic_score_is_a_probability() -> None:
     scores = model.score(np.stack([feature_row(ratio=r) for r in (-1.0, 0.0, 1.0)]))
     assert np.isfinite(scores).all()
     assert scores[0] < 1e-9 < scores[1] == 0.5 < scores[2]
+
+
+def test_designs_survive_a_round_trip(tmp_path: Path) -> None:
+    fitted = Logistic(("ratio", "progress"), (0.1, 0.2), (1.0, 2.0), (0.3, 0.4), -1.0)
+    strict = DetectorDesign(fitted, "median 10 ms", 0.9)
+    risk = dataclasses.replace(strict, threshold=0.7)
+    save_designs(tmp_path / "d.json", {("moderate", "D5 all"): {"strict": strict, "risk": risk}})
+    assert load_designs(tmp_path / "d.json", "moderate") == {"D5 all": strict}
+    assert load_designs(tmp_path / "d.json", "moderate", "risk") == {"D5 all": risk}
+    assert load_designs(tmp_path / "d.json", "ideal") == {}
+
+
+def test_local_share_of_the_limit_marks_the_sliding_edge() -> None:
+    extractor = FeatureExtractor(PLACES)
+    valid = np.ones((1, 2, 64), dtype=np.bool_)
+    grasp, partly = pressed(shift=0.0), pressed(shift=0.5)
+    extractor.observe(np.zeros((1, 2, 64, 3)), valid, unloaded=True)
+    extractor.observe(np.stack([grasp, grasp])[None], valid)
+    extractor.start()
+    for _ in range(3):
+        extractor.update(np.stack([partly, partly])[None], valid)
+    assert extractor.local_limit_use is not None
+    share = extractor.local_limit_use[0, 0]
+    slides = (partly[:, 0] > 0.05) & (partly[:, 0] < 0.45)
+    rests = partly[:, 0] > 0.55
+    assert share[slides].min() > share[rests].max()
+    assert share[slides].min() > 0.95
