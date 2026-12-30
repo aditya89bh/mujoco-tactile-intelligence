@@ -13,6 +13,7 @@ Controllers must never receive these values.
 
 from __future__ import annotations
 
+from collections.abc import Collection
 from dataclasses import dataclass
 
 import mujoco
@@ -50,9 +51,9 @@ class ContactSample:
 
 
 def object_contacts(
-    model: mujoco.MjModel, data: mujoco.MjData, object_geom: int
+    model: mujoco.MjModel, data: mujoco.MjData, object_geoms: Collection[int]
 ) -> list[ContactSample]:
-    """Return every active contact on the object.
+    """Return every active contact on the object, which may have several geoms.
 
     Values belong to the last force computation. After ``mj_step`` that is the
     state before integration, one timestep behind ``data.time``.
@@ -62,7 +63,8 @@ def object_contacts(
     for index in range(data.ncon):
         contact = data.contact[index]
         first, second = int(contact.geom1), int(contact.geom2)
-        if object_geom not in (first, second) or contact.efc_address < 0:
+        touching = first in object_geoms or second in object_geoms
+        if not touching or contact.efc_address < 0:
             continue
         mujoco.mj_contactForce(model, data, index, wrench)
         frame = np.array(contact.frame, dtype=np.float64).reshape(3, 3)
@@ -70,15 +72,15 @@ def object_contacts(
         # on geom2. If the object is geom1, use the reaction and turn the frame
         # by half a turn about its second tangent so that it stays right-handed.
         # Components along the normal and first tangent then keep their values.
-        if object_geom == first:
+        if first in object_geoms:
             tangential = -(frame[1] * wrench[1] + frame[2] * wrench[2])
             frame = frame * np.array([[-1.0], [-1.0], [1.0]])
-            other = second
+            own, other = first, second
         else:
             tangential = frame[1] * wrench[1] + frame[2] * wrench[2]
-            other = first
+            own, other = second, first
         position = np.array(contact.pos, dtype=np.float64)
-        relative = _point_velocity(model, data, object_geom, position) - _point_velocity(
+        relative = _point_velocity(model, data, own, position) - _point_velocity(
             model, data, other, position
         )
         normal_velocity = float(relative @ frame[0])

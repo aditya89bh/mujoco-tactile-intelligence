@@ -17,7 +17,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Literal
 
-ObjectShape = Literal["cuboid", "cylinder", "sphere"]
+ObjectShape = Literal["cuboid", "cylinder", "sphere", "compound"]
+PartShape = Literal["cuboid", "cylinder", "sphere"]
 DisturbanceShape = Literal["step", "half_sine"]
 ControllerKind = Literal["c0_fixed", "c1_force"]
 FrictionCone = Literal["elliptic", "pyramidal"]
@@ -90,21 +91,18 @@ class ContactConfig:
 
 
 @dataclass(frozen=True)
-class ObjectConfig:
-    """A rigid test object.
+class PartConfig:
+    """One rigid primitive of a compound object, posed in the object frame.
 
-    ``size_m`` is (width along the closing axis, depth, height) for a cuboid,
-    (diameter, height) for an upright cylinder and (diameter,) for a sphere.
-    ``friction`` is the pad-object sliding coefficient; the object's value takes
-    priority, so it is exactly the coefficient the contact uses.
-    ``inertia_kg_m2`` overrides the uniform-density principal moments.
+    ``size_m`` follows ``ObjectConfig``. ``axis`` is the direction of a cylinder's
+    height. ``mass_fraction`` is the part's share of the object's mass.
     """
 
-    shape: ObjectShape = "cuboid"
-    size_m: tuple[float, ...] = (0.05, 0.05, 0.08)
-    mass_kg: float = 0.3
-    friction: float = 0.5
-    inertia_kg_m2: Vector3 | None = None
+    shape: PartShape
+    size_m: tuple[float, ...]
+    position_m: Vector3
+    mass_fraction: float
+    axis: Literal["x", "y", "z"] = "z"
 
     def __post_init__(self) -> None:
         expected = {"cuboid": 3, "cylinder": 2, "sphere": 1}[self.shape]
@@ -114,7 +112,51 @@ class ObjectConfig:
         _require(
             all(math.isfinite(s) and s > 0 for s in self.size_m), "size_m must all be positive"
         )
+        _require_non_negative(self, "mass_fraction")
+        _require(self.axis == "z" or self.shape == "cylinder", "only cylinders take an axis")
+
+
+@dataclass(frozen=True)
+class ObjectConfig:
+    """A rigid test object.
+
+    ``size_m`` is (width along the closing axis, depth, height) for a cuboid,
+    (diameter, height) for an upright cylinder and (diameter,) for a sphere.
+    ``friction`` is the pad-object sliding coefficient; the object's value takes
+    priority, so it is exactly the coefficient the contact uses.
+    ``inertia_kg_m2`` overrides the uniform-density principal moments.
+
+    A compound object is a rigid union of ``parts``; its ``size_m`` is the bounding
+    box (closing axis, depth, height) centred on the object frame. The gripper closes
+    on the frame's origin unless the task asks for an offset.
+    ``centre_of_mass_shift_m`` moves the centre of mass, as ballast would, and
+    leaves the moments about it unchanged.
+    """
+
+    shape: ObjectShape = "cuboid"
+    size_m: tuple[float, ...] = (0.05, 0.05, 0.08)
+    mass_kg: float = 0.3
+    friction: float = 0.5
+    inertia_kg_m2: Vector3 | None = None
+    parts: tuple[PartConfig, ...] = ()
+    centre_of_mass_shift_m: Vector3 = (0.0, 0.0, 0.0)
+
+    def __post_init__(self) -> None:
+        expected = {"cuboid": 3, "cylinder": 2, "sphere": 1, "compound": 3}[self.shape]
+        _require(
+            len(self.size_m) == expected, f"{self.shape} needs {expected} dimensions in size_m"
+        )
+        _require(
+            all(math.isfinite(s) and s > 0 for s in self.size_m), "size_m must all be positive"
+        )
         _require_positive(self, "mass_kg", "friction")
+        _require(
+            bool(self.parts) == (self.shape == "compound"),
+            "a compound object needs parts, and only a compound object has them",
+        )
+        if self.parts:
+            total = sum(part.mass_fraction for part in self.parts)
+            _require(abs(total - 1) < 1e-9, f"mass fractions must sum to 1, got {total}")
         if self.inertia_kg_m2 is not None:
             a, b, c = sorted(self.inertia_kg_m2)
             _require(a > 0, "inertia_kg_m2 must be positive")
@@ -272,9 +314,17 @@ class ExperimentConfig:
 
     @property
     def digest(self) -> str:
-        """SHA-256 of the canonical configuration, excluding its name."""
+        """SHA-256 of the canonical configuration, excluding its name.
+
+        Fields added after Phase 01 count only when they are used, so the digests of
+        existing configurations do not change.
+        """
         content = self.to_dict()
         del content["name"]
+        if not self.object.parts:
+            del content["object"]["parts"]
+        if self.object.centre_of_mass_shift_m == (0.0, 0.0, 0.0):
+            del content["object"]["centre_of_mass_shift_m"]
         canonical = json.dumps(content, sort_keys=True, separators=(",", ":"))
         return hashlib.sha256(canonical.encode()).hexdigest()
 

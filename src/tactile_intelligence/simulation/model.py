@@ -14,9 +14,11 @@ from __future__ import annotations
 
 import mujoco
 
-from tactile_intelligence.config import ExperimentConfig, Vector3
-from tactile_intelligence.interfaces import Finger
-from tactile_intelligence.simulation.objects import principal_inertia
+from tactile_intelligence.config import ExperimentConfig, PartShape, Vector3
+from tactile_intelligence.interfaces import Finger, FloatArray
+from tactile_intelligence.simulation.objects import mass_properties, principal_inertia
+
+Quaternion = tuple[float, float, float, float]
 
 OBJECT = "object"
 SUPPORT = "support"
@@ -26,6 +28,13 @@ LIFT_ACTUATOR = "lift_servo"
 GRIP_ACTUATOR = "grip_effort"
 GRIP_TENDON = "grip"
 SUPPORT_FRICTION = 0.5
+
+# Rotations that turn a cylinder's height from z to the given axis.
+_AXIS_QUATERNIONS: dict[str, Quaternion] = {
+    "x": (0.5**0.5, 0.0, 0.5**0.5, 0.0),
+    "y": (0.5**0.5, 0.5**0.5, 0.0, 0.0),
+    "z": (1.0, 0.0, 0.0, 0.0),
+}
 
 _STEEL = (0.45, 0.48, 0.52, 1.0)
 _DARK = (0.16, 0.17, 0.19, 1.0)
@@ -50,9 +59,9 @@ def build_spec(config: ExperimentConfig) -> mujoco.MjSpec:
     """Return an editable MuJoCo specification of the rig."""
     spec = mujoco.MjSpec()
     spec.modelname = "gripper_bench"
-    _set_options(spec, config)
+    set_options(spec, config)
     _add_scene(spec)
-    _add_object(spec, config)
+    add_object(spec, config, (0.0, 0.0, config.object.height_m / 2))
     _add_gripper(spec, config)
     return spec
 
@@ -61,7 +70,7 @@ def build_model(config: ExperimentConfig) -> mujoco.MjModel:
     return build_spec(config).compile()
 
 
-def _set_options(spec: mujoco.MjSpec, config: ExperimentConfig) -> None:
+def set_options(spec: mujoco.MjSpec, config: ExperimentConfig) -> None:
     solver = config.solver
     spec.option.timestep = solver.timestep_s
     spec.option.gravity = [0, 0, -solver.gravity_m_s2]
@@ -121,29 +130,64 @@ def _add_scene(spec: mujoco.MjSpec) -> None:
     )
 
 
-def _add_object(spec: mujoco.MjSpec, config: ExperimentConfig) -> None:
-    obj, contact = config.object, config.contact
-    body = spec.worldbody.add_body(name=OBJECT, pos=[0, 0, obj.height_m / 2])
+def object_geom_name(index: int) -> str:
+    return OBJECT if index == 0 else f"{OBJECT}_{index}"
+
+
+def add_object(
+    spec: mujoco.MjSpec,
+    config: ExperimentConfig,
+    position: Vector3,
+    quaternion: Quaternion = (1.0, 0.0, 0.0, 0.0),
+) -> mujoco.MjsBody:
+    """Add the free object. Its geoms are named by ``object_geom_name``."""
+    obj = config.object
+    body = spec.worldbody.add_body(name=OBJECT, pos=position, quat=quaternion)
     body.add_freejoint()
-    _set_inertial(body, obj.mass_kg, principal_inertia(obj))
-    half = [s / 2 for s in obj.size_m]
+    centre, inertia = mass_properties(obj)
+    if obj.parts:
+        _set_full_inertial(body, obj.mass_kg, inertia, centre)
+        for index, part in enumerate(obj.parts):
+            geom = _object_geom(body, config, index, part.shape, part.size_m)
+            geom.pos = part.position_m
+            geom.quat = _AXIS_QUATERNIONS[part.axis]
+    else:
+        _set_inertial(body, obj.mass_kg, principal_inertia(obj), obj.centre_of_mass_shift_m)
+        assert obj.shape != "compound"
+        _object_geom(body, config, 0, obj.shape, obj.size_m)
+    return body
+
+
+def _object_geom(
+    body: mujoco.MjsBody,
+    config: ExperimentConfig,
+    index: int,
+    shape: PartShape,
+    size_m: tuple[float, ...],
+) -> mujoco.MjsGeom:
+    contact = config.contact
+    half = [s / 2 for s in size_m]
     geom_type, size = {
         "cuboid": (mujoco.mjtGeom.mjGEOM_BOX, half),
         "cylinder": (mujoco.mjtGeom.mjGEOM_CYLINDER, [*half, 0]),
         "sphere": (mujoco.mjtGeom.mjGEOM_SPHERE, [*half, 0, 0]),
-    }[obj.shape]
-    body.add_geom(
-        name=OBJECT,
+    }[shape]
+    return body.add_geom(
+        name=object_geom_name(index),
         type=geom_type,
         size=size,
         rgba=_OBJECT,
         contype=1,
         conaffinity=0,
         condim=4,
-        # Against a pad the object's parameters win , so the configured friction
+        # Against a pad the object's parameters win, so the configured friction
         # is the contact's friction and not a maximum of two values.
         priority=1,
-        friction=[obj.friction, contact.torsional_friction_m, contact.rolling_friction_m],
+        friction=[
+            config.object.friction,
+            contact.torsional_friction_m,
+            contact.rolling_friction_m,
+        ],
         solref=[contact.time_constant_s, contact.damping_ratio],
         solimp=[
             contact.impedance_min,
@@ -163,9 +207,29 @@ def _add_gripper(spec: mujoco.MjSpec, config: ExperimentConfig) -> None:
     _visual_box(carriage, [grip.max_opening_m / 2 + 0.03, 0.025, 0.02], [0, 0, 0.10], _DARK)
     _visual_box(carriage, [0.02, 0.02, 0.06], [0, 0, 0.18], _STEEL)
 
+    for finger in Finger:
+        body = add_finger(carriage, finger, config)
+        half_x, half_y, _ = grip.pad_half_size_m
+        x = -finger_direction(finger) * (2 * half_x + 0.006)
+        _visual_box(body, [0.006, half_y, 0.05], [x, 0, 0.04], _STEEL)
+    add_grip_drive(spec, config)
+
+    moving_mass = grip.carriage_mass_kg + 2 * (grip.finger_mass_kg + grip.pad_mass_kg)
+    stiffness = grip.carriage_stiffness_n_m
+    damping = 2 * (stiffness * moving_mass) ** 0.5
+    lift = spec.add_actuator(
+        name=LIFT_ACTUATOR, target=LIFT_JOINT, trntype=mujoco.mjtTrn.mjTRN_JOINT
+    )
+    lift.biastype = mujoco.mjtBias.mjBIAS_AFFINE
+    lift.gainprm[0] = stiffness
+    lift.biasprm[:3] = [0, -stiffness, -damping]
+
+
+def add_grip_drive(spec: mujoco.MjSpec, config: ExperimentConfig) -> None:
+    """Couple the fingers, drive them with one effort and add the load cells."""
+    grip = config.gripper
     tendon = spec.add_tendon(name=GRIP_TENDON)
     for finger in Finger:
-        _add_finger(carriage, finger, config)
         tendon.wrap_joint(finger_name(finger), 1.0)
 
     for finger in Finger:
@@ -197,20 +261,18 @@ def _add_gripper(spec: mujoco.MjSpec, config: ExperimentConfig) -> None:
     )
     effort.gainprm[0] = grip.effort_gain
 
-    moving_mass = grip.carriage_mass_kg + 2 * (grip.finger_mass_kg + grip.pad_mass_kg)
-    stiffness = grip.carriage_stiffness_n_m
-    damping = 2 * (stiffness * moving_mass) ** 0.5
-    lift = spec.add_actuator(
-        name=LIFT_ACTUATOR, target=LIFT_JOINT, trntype=mujoco.mjtTrn.mjTRN_JOINT
-    )
-    lift.biastype = mujoco.mjtBias.mjBIAS_AFFINE
-    lift.gainprm[0] = stiffness
-    lift.biasprm[:3] = [0, -stiffness, -damping]
+
+def finger_direction(finger: Finger) -> int:
+    """Sign of the finger's closing direction along the gripper's x axis."""
+    return 1 if finger is Finger.LEFT else -1
 
 
-def _add_finger(carriage: mujoco.MjsBody, finger: Finger, config: ExperimentConfig) -> None:
+def add_finger(
+    carriage: mujoco.MjsBody, finger: Finger, config: ExperimentConfig
+) -> mujoco.MjsBody:
+    """Add one instrumented finger to a body whose frame is the gripper frame."""
     grip = config.gripper
-    inward = 1 if finger is Finger.LEFT else -1
+    inward = finger_direction(finger)
     half_x, half_y, half_z = grip.pad_half_size_m
     travel = config.object.grasp_width_m / 2 + grip.approach_clearance_m
     # The body origin is the centre of the pad's contact face.
@@ -225,7 +287,6 @@ def _add_finger(carriage: mujoco.MjsBody, finger: Finger, config: ExperimentConf
         damping=[grip.finger_damping_n_s_m, 0, 0],
         frictionloss=grip.friction_loss_n,
     )
-    _visual_box(body, [0.006, half_y, 0.05], [-inward * (2 * half_x + 0.006), 0, 0.04], _STEEL)
 
     # Pad axes: x inward (towards the object), z up.
     quaternion = [1, 0, 0, 0] if inward == 1 else [0, 0, 0, 1]
@@ -241,6 +302,7 @@ def _add_finger(carriage: mujoco.MjsBody, finger: Finger, config: ExperimentConf
         conaffinity=1,
     )
     pad.add_site(name=load_cell_name(finger), pos=[-2 * half_x, 0, 0], size=[0.002, 0, 0])
+    return body
 
 
 def _set_inertial(
@@ -253,6 +315,16 @@ def _set_inertial(
     # into it, which moves the centre of mass away from the geometry.
     body.ipos = centre
     body.iquat = [1, 0, 0, 0]
+
+
+def _set_full_inertial(
+    body: mujoco.MjsBody, mass: float, inertia: FloatArray, centre: FloatArray
+) -> None:
+    body.explicitinertial = True
+    body.mass = mass
+    (xx, xy, xz), (_, yy, yz), (_, _, zz) = inertia.tolist()
+    body.fullinertia = [xx, yy, zz, xy, xz, yz]
+    body.ipos = centre
 
 
 def _visual_box(
