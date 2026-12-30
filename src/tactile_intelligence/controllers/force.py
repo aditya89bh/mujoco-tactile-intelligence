@@ -19,9 +19,14 @@ class ForceController:
     """PI regulation of the mean fingertip normal force with feedforward.
 
     The fingers approach with low effort until both load cells report contact.
-    The setpoint then ramps at a limited rate from the measured force to the
-    target. The integrator stops while the effort is saturated in the direction of
-    the error (anti-windup). Losing contact on either finger restarts the approach.
+    The setpoint then rises from the measured force to the target at a limited rate
+    and tapers exponentially into it. Losing contact on either finger restarts the
+    approach.
+
+    The taper matters. During a ramp the integrator absorbs the drive's viscous lag,
+    and an abrupt stop releases it as 10-40 % overshoot. Holding the integrator
+    during the ramp instead left the drive's gain error uncorrected. The integrator
+    stops while the effort is saturated in the direction of the error (anti-windup).
     """
 
     def __init__(self, config: ControllerConfig, max_effort_n: float) -> None:
@@ -53,7 +58,8 @@ class ForceController:
         config = self._config
         step = config.force_rate_n_s * config.period_s
         change = target_n - self._setpoint_n
-        self._setpoint_n += min(step, max(-step, change))
+        tapered = change * min(1.0, config.period_s / config.setpoint_taper_s)
+        self._setpoint_n += min(step, max(-step, tapered))
 
         error = self._setpoint_n - measured_n
         integral = self._integral_n + config.ki_per_s * config.period_s * error

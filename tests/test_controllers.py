@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import ast
+import itertools
 from pathlib import Path
 
 import pytest
@@ -38,12 +39,25 @@ def test_c1_approaches_gently_until_both_fingers_touch() -> None:
 
 
 def test_c1_ramps_the_setpoint_at_the_configured_rate() -> None:
-    config = ControllerConfig(kind="c1_force", kp=0.0, ki_per_s=0.0, force_rate_n_s=100.0)
+    config = ControllerConfig(
+        kind="c1_force", kp=0.0, ki_per_s=0.0, force_rate_n_s=100.0, setpoint_taper_s=0.002
+    )
     controller = ForceController(config, 60.0)
     efforts = [controller.update(seen(2.0), GRIP) for _ in range(60)]
     assert efforts[0] == pytest.approx(2.2)
     assert efforts[9] == pytest.approx(4.0)
     assert efforts[-1] == pytest.approx(10.0)
+
+
+def test_c1_setpoint_tapers_into_the_target() -> None:
+    config = ControllerConfig(kind="c1_force", kp=0.0, ki_per_s=0.0, setpoint_taper_s=0.05)
+    controller = ForceController(config, 60.0)
+    efforts = [controller.update(seen(2.0), GRIP) for _ in range(300)]
+    steps = [b - a for a, b in itertools.pairwise(efforts)]
+    assert max(steps) == pytest.approx(0.2)
+    assert all(b <= a + 1e-12 for a, b in itertools.pairwise(steps))
+    assert efforts[-1] == pytest.approx(10.0, abs=1e-3)
+    assert max(efforts) <= 10.0
 
 
 @pytest.mark.parametrize(("gain", "friction"), [(0.7, 0.3), (1.0, 0.0), (1.3, -0.3)])

@@ -213,18 +213,19 @@ class ControllerConfig:
     kind: ControllerKind = "c0_fixed"
     target_force_n: float = 10.0
     period_s: float = 0.002
-    # C1 only.
-    kp: float = 0.4
+    # C1 only. Gains selected by studies/tuning.py on the tuning split.
+    kp: float = 0.2
     ki_per_s: float = 20.0
     approach_effort_n: float = 4.0
     contact_threshold_n: float = 0.5
-    force_rate_n_s: float = 100.0
+    force_rate_n_s: float = 200.0
+    setpoint_taper_s: float = 0.045
 
     def __post_init__(self) -> None:
         _require_positive(
             self, "target_force_n", "period_s", "approach_effort_n", "contact_threshold_n"
         )
-        _require_positive(self, "force_rate_n_s")
+        _require_positive(self, "force_rate_n_s", "setpoint_taper_s")
         _require_non_negative(self, "kp", "ki_per_s")
 
 
