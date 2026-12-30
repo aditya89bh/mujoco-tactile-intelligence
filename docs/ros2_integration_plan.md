@@ -39,7 +39,8 @@ two are compared, not merged.
 | `tactile_bringup` | Launch files and launch tests |
 
 Existing broadcasters cover joint states and fingertip force-torque data. A custom
-broadcaster is needed only for taxel arrays.
+broadcaster is needed only for taxel arrays. Its messages are drafted in
+[tactile_ros2_interface.md](tactile_ros2_interface.md).
 
 ## Order of work
 
