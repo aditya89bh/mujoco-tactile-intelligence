@@ -63,7 +63,7 @@ Commit counts are planning estimates, not quotas.
 | --- | --- | --- | --- |
 | 01 (done) | Repository, gripper bench, C0 and C1 | 25 | Friction limits match theory; paired baselines |
 | 02 (done) | Industrial tactile laboratory with a Franka Panda | 25 | Bench results reproduced on the arm |
-| 03 | Tactile sensing and contact physics | 35 | Taxel array validated against contact truth |
+| 03 (done) | Tactile sensing and contact physics | 35 | Taxel array validated on the bench; one check on the arm failed |
 | 04 | Slip detection and signal processing | 30 | Detectors scored on labelled episodes |
 | 05 | Adaptive controllers C2-C4 and the oracle | 35 | Tuned on the tuning split only |
 | 06 | Warehouse sorting station | 30 | Repeated sorting cycles |
@@ -78,6 +78,8 @@ Commit counts are planning estimates, not quotas.
 
 - **Gross slip**: the object moved more than 1 mm in the gripper's pad plane.
 - **Slip risk**: friction utilisation, the tangential force over the friction limit.
-- **Incipient slip**: part of a contact patch slides while the rest sticks. The
-  present contact model has no patch mechanics, so this project makes no incipient
-  slip claims unless Phase 03 adds and validates such a model.
+- **Partial (incipient) slip**: part of a contact patch slides while the rest sticks. It
+  exists only with the compliant fingertip. Rigid pads have no patch mechanics, so no
+  claim about it may rest on them. Labels: [slip_ground_truth.md](slip_ground_truth.md).
+- **Gross slip (label)**: all loaded taxels of both fingertips slide at the same time. It
+  precedes the 1 mm of the first entry, which remains the outcome measure.

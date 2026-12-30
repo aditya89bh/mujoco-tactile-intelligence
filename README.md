@@ -5,16 +5,18 @@ objects without dropping or over-squeezing them? This repository studies that qu
 in [MuJoCo](https://mujoco.org), with strong conventional baselines and negative
 results included.
 
-> **Status: Phase 02 of 12, simulation only.** There is a validated gripper bench, a
-> Franka Panda in an industrial laboratory cell and two baseline controllers. Slip
-> detection, tactile arrays, adaptive control, two further stations and ROS 2 are planned,
-> not implemented. Nothing here has been compared with hardware.
+> **Status: Phase 03 of 12, simulation only.** There is a validated gripper bench, a
+> Franka Panda in an industrial laboratory cell, two baseline controllers and a compliant
+> tactile fingertip that is validated on the bench but not on the arm. Slip detection,
+> adaptive control, two further stations and ROS 2 are planned, not implemented. Nothing
+> here has been compared with hardware.
 
 ![Panda in the tactile laboratory](docs/media/laboratory_overview.png)
 
 Videos: [pick and place](docs/media/pick_and_place.mp4) ·
 [push resisted](docs/media/disturbance_held.mp4) ·
-[push, drop and recovery](docs/media/disturbance_drop.mp4)
+[push, drop and recovery](docs/media/disturbance_drop.mp4) ·
+[partial to gross slip](docs/media/tactile_gross_slip.mp4)
 
 ## Findings so far
 
@@ -30,8 +32,16 @@ Videos: [pick and place](docs/media/pick_and_place.mp4) ·
 4. **Contact settings can fake slip signals.** A stiff pad chatters while an object
    slides, and a pad of many rigid points reports sliding contacts under an object that
    does not move.
+5. **An 8 x 8 taxel array on springs represents partial slip**: edge first, then inwards, gross
+   slip at the friction limit. It passed 13 gates on the bench and failed one of eight checks on
+   the arm (off-centre grips), so rigid pads stay the default there.
+6. **Distributed sensing helps where friction is unknown, but not everywhere.** Ideal taxels
+   separate partial from gross slip almost completely on a flat object and hardly on a ball.
 
-Details: [Phase 02 report](docs/phase_02_report.md),
+![Partial slip: what the sensor reports and what the simulator knows](docs/figures/slip_progression.png)
+
+Details: [Phase 03 report](docs/phase_03_report.md),
+[Phase 02 report](docs/phase_02_report.md),
 [Phase 01 report](docs/phase_01_report.md).
 
 ## Quick start
@@ -65,6 +75,12 @@ uv run tactile-bench lab configs/laboratory/pick_and_place.toml
 uv run tactile-bench lab configs/laboratory/pick_and_place.toml --video lab.mp4
 ```
 
+Watch the pressure maps of a tactile fingertip live, or save them as a video with `--video`:
+
+```bash
+uv run tactile-bench tactile configs/tactile/gross_slip.toml --view
+```
+
 macOS needs MuJoCo's own launcher for the viewer:
 
 ```bash
@@ -91,7 +107,13 @@ scripts/check.sh
 | [Arm physics](docs/dynamic_physics_validation.md) | Validation under motion, the contact correction |
 | [Baseline protocol](docs/baseline_evaluation_protocol.md) | Rules fixed before the C0/C1 benchmark |
 | [Incipient slip](docs/incipient_slip_feasibility.md) | Which contact models could support it |
-| Reports: [01](docs/phase_01_report.md), [02](docs/phase_02_report.md) | Results, limitations, open questions |
+| [Tactile literature](docs/tactile_sensor_research.md) | Verified references, models, measured against assumed values |
+| [Taxel fingertip](docs/taxel_array_design.md), [its validation](docs/tactile_physics_validation.md) | Design, rejected designs, sensitivity; gates and results |
+| [Brush model](docs/contact_patch_model.md) | Reference for partial slip |
+| [Calibration](docs/sensor_calibration.md), [sensor errors](docs/sensor_noise_model.md) | What the simulated sensor reports, and how it can go wrong |
+| [Slip labels](docs/slip_ground_truth.md) | Definitions, independence, labelled episodes |
+| [Tactile ROS 2 interface](docs/tactile_ros2_interface.md) | Proposed messages, not implemented |
+| Reports: [01](docs/phase_01_report.md), [02](docs/phase_02_report.md), [03](docs/phase_03_report.md) | Results, limitations, open questions |
 
 ## Licence
 
