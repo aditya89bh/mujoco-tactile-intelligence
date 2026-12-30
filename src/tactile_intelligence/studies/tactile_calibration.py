@@ -176,9 +176,10 @@ def _latency(errors: SensorErrorConfig) -> float:
 
     crossings = []
     for case in (SensorErrorConfig(), errors):
-        frames = sensed(config, press, 0.35, case)
+        frames = sensed(config, press, 0.6, case)
         force = np.array([f.normal_n.sum() for f in frames])
-        middle = 0.5 * (force[190] + force[-1])
+        # Averages, because the skin still rings a little on both levels.
+        middle = 0.5 * float(force[100:190].mean() + force[-200:].mean())
         late = 190 + int(np.flatnonzero(force[190:] >= middle)[0])
         share = (middle - force[late - 1]) / (force[late] - force[late - 1])
         crossings.append((late - 1 + share) * config.solver.timestep_s)

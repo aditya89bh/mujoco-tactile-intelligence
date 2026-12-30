@@ -263,7 +263,13 @@ def resolution(rows: Rows, output: Path) -> None:
     ):
         values = [float(r[column]) for r in rows]
         bars = axes.bar([f"{r['taxels']} x {r['taxels']}" for r in rows], values, 0.55, color=BLUE)
-        axes.bar_label(bars, [f"{v:.3g}" for v in values], fontsize=8, color=INK, padding=2)
+        axes.bar_label(
+            bars,
+            [f"{v:.0f}" if v > 100 else f"{v:.2g}" for v in values],
+            fontsize=8,
+            color=INK,
+            padding=2,
+        )
         axes.set_ylim(0, 1.18 * max(values))
         style(axes, title, "", "")
     save(figure, output)
@@ -298,8 +304,13 @@ def observability(rows: Rows, output: Path) -> None:
         axes.set_xlim(0.45, 1.02)
         style(axes, title, "separation (0.5 = none, 1 = complete)", "")
     panels[0].set_yticks(range(len(measures))[::-1], labels=list(measures.values()))
-    legend(panels[0], loc="lower right")
-    save(figure, output)
+    figure.legend(
+        *panels[0].get_legend_handles_labels(), loc="outside lower center", ncols=2,
+        frameon=False, fontsize=8,
+    )  # fmt: skip
+    figure.subplots_adjust(bottom=0.27, left=0.24, right=0.98)
+    figure.savefig(output, dpi=150, facecolor="white", metadata={"Software": None})
+    plt.close(figure)
 
 
 def run(results: Path, output: Path) -> None:
