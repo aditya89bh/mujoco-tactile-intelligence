@@ -81,10 +81,29 @@ def _set_options(spec: mujoco.MjSpec, config: ExperimentConfig) -> None:
 
 
 def _add_scene(spec: mujoco.MjSpec) -> None:
+    spec.add_texture(
+        name="sky",
+        type=mujoco.mjtTexture.mjTEXTURE_SKYBOX,
+        builtin=mujoco.mjtBuiltin.mjBUILTIN_GRADIENT,
+        rgb1=[0.93, 0.94, 0.95],
+        rgb2=[0.70, 0.73, 0.77],
+        width=256,
+        height=1536,
+    )
+    # Contact markers sized for a 20 mm pad.
+    spec.visual.scale.contactwidth = 0.03
+    spec.visual.scale.contactheight = 0.01
+    spec.visual.scale.forcewidth = 0.015
+    spec.visual.quality.shadowsize = 4096
     world = spec.worldbody
     world.add_light(pos=[0.3, -0.5, 1.0], dir=[-0.3, 0.5, -1.0], diffuse=[0.8, 0.8, 0.8])
     world.add_light(pos=[-0.5, -0.4, 0.8], dir=[0.5, 0.4, -0.8], diffuse=[0.35, 0.35, 0.4])
-    world.add_camera(name="front", pos=[0.0, -0.55, 0.16], xyaxes=[1, 0, 0, 0, 0.15, 1], fovy=40)
+    world.add_camera(
+        name="front",
+        pos=[0.22, -0.50, 0.22],
+        xyaxes=[0.915, 0.403, 0, -0.10, 0.226, 0.969],
+        fovy=36,
+    )
     world.add_geom(
         name=SUPPORT,
         type=mujoco.mjtGeom.mjGEOM_BOX,
