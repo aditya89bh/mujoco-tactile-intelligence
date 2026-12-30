@@ -18,6 +18,7 @@ STUDIES = {
     "tuning": ("phase_01", "tuning"),
     "baseline": ("phase_01", "baseline"),
     "arm-physics": ("phase_02", "arm_physics"),
+    "arm-benchmark": ("phase_02", "arm_benchmark"),
 }
 
 

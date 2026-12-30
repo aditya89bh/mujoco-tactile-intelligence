@@ -29,6 +29,16 @@ def mcnemar_exact(first_only: int, second_only: int) -> float:
     return min(1.0, 2 * tail)
 
 
+def holm(p_values: Sequence[float]) -> list[float]:
+    """Holm's step-down adjustment for a family of tests, in the given order."""
+    order = sorted(range(len(p_values)), key=lambda i: p_values[i])
+    adjusted, running = [0.0] * len(p_values), 0.0
+    for rank, index in enumerate(order):
+        running = max(running, (len(p_values) - rank) * p_values[index])
+        adjusted[index] = min(1.0, running)
+    return adjusted
+
+
 def paired_bootstrap(
     differences: Sequence[float], *, seed: int = 0, resamples: int = 10_000
 ) -> tuple[float, float, float]:
