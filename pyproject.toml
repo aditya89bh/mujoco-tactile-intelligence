@@ -15,6 +15,9 @@ dependencies = ["mujoco", "numpy"]
 [project.optional-dependencies]
 plots = ["matplotlib"]
 
+[project.scripts]
+tactile-bench = "tactile_intelligence.cli:main"
+
 [dependency-groups]
 dev = ["mypy", "pytest", "pytest-cov", "pytest-xdist", "ruff", "matplotlib"]
 
