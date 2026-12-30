@@ -70,3 +70,109 @@ If a check fails, rigid pads stay the default in the Panda cell and the failure 
 
 They test whether the fingertip solves its own model correctly: independent springs with
 Coulomb friction. They do not test whether a real elastomer behaves that way.
+
+# Results
+
+Commands: `tactile-bench study tactile-gates` and `arm-tactile`. Tables in `results/phase_03`.
+
+## Bench: design 6 passes every gate
+
+| Gate | Criterion | Rigid pads of Phase 01 | Design 6 |
+| --- | --- | --- | --- |
+| G1 friction limit, 27 cases | 0.93-1.05 | 0.947-0.984 | 0.966-1.022 |
+| G2 slide-away on the rig | 0.98-1.02 | | 0.998 |
+| G3 force balance | 1 % | | 0.0002 % |
+| G4 drift in the hold | 10 µm in 1 s | below 3.5 µm in 2 s | 2.6 µm (0.1 kg sphere); otherwise below 0.02 µm |
+| G5 creep at 90 % | 10 µm/s | cannot be tested | below 0.001 µm/s |
+| G6 ripple while sliding | 5 % | 1.5 % | 3.8 % (0.1 kg sphere); boxes and cylinders below 1 % |
+| G7 stability | no warnings, 1 % energy | | none, 0 % |
+| G8 0.5 against 1 ms | 0.02 / 0.03 | | 0.006 / 0.000 |
+| G9 sliding share against brush | 0.05, falls 0.05 | no partial slip | 0.004, 0 |
+| G10 all taxels slide | 0.97-1.02 | | 1.000 |
+| G11 readings | 1 % | | below 0.0001 % |
+| G12 shift after unloading | 15 % | no shift | 7.3 % |
+| G13 loop work | not negative | | 22 % of the stored energy dissipated |
+
+![Taxel validation](figures/taxel_validation.png)
+
+Five designs failed before it. They are listed with their failures in
+[the design document](taxel_array_design.md#designs-that-were-tried).
+
+## Changes to the measurement, none to a criterion
+
+- **G6.** The criterion says "while sliding at 3-100 mm/s". Phase 01's script counted samples
+  only after the object had left the table. That worked because rigid pads lift an object at
+  95 % of the friction limit: their grip force rises when they slide. The compliant fingertips
+  do not do this, so the object correctly stays on the table while they slide over it, and
+  high speeds were never sampled. The new protocol lifts faster and counts these samples. It
+  also stops after 4 mm of travel, because a ball beyond that leaves the curved tip and loses
+  grip force for a geometric reason. **Under the original protocol design 6 passes as well**
+  (at most 0.4 % ripple), but only bins up to 30 mm/s fill. Both are in `gate_sliding.csv`.
+- **G2** is measured by bisecting a held load, as the criterion is worded, not read off a ramp.
+- **G8** compares the mean difference of the sliding share over the ramp.
+- **The rig was corrected** after design 3 passed it and failed in the gripper: see
+  [the design document](taxel_array_design.md#what-had-to-be-solved). Designs 1 to 3 were judged
+  on the old rig; each also failed on the bench, which was not affected.
+
+## Does the grip force still rise during slip?
+
+Change of the grip force while the object slides, 5 % below the friction limit:
+
+| Sliding speed | Rigid, box and cylinder | Taxels, box and cylinder | Rigid, sphere | Taxels, sphere |
+| --- | --- | --- | --- | --- |
+| 3-10 mm/s | +4 to +9 % | +0.1 to +1.0 % | +4 to +6 % | -0.3 to +0.4 % |
+| 10-30 mm/s | +9 to +18 % | +0.5 to +1.7 % | +7 to +12 % | +0.4 to +0.6 % |
+| 30-60 mm/s | +12 to +24 % | +0.5 to +2.2 % | +10 to +18 % | -1.1 to -0.6 % |
+| 60-100 mm/s | +14 to +23 % | +0.8 to +2.7 % | +11 to +20 % | -8 to -3 % |
+
+In the violent case of Phase 02 (8 N extra pull at 6 N grip) the rise is 2.5 % instead of 37 %.
+
+**The artefact is reduced about tenfold on flat and cylindrical objects, not removed.** On a
+light ball the grip force *falls* by 8 % at 60-100 mm/s, because the ball moves off the
+crown of the tip. Neither may be used as a slip signal.
+
+## Arm: one check fails
+
+| Check | Criterion | Taxels | Rigid pads |
+| --- | --- | --- | --- |
+| A1 friction limit, 9 cases | 0.93-1.07 | 0.995-1.024 | 0.96-1.01 (Phase 02) |
+| **A2 off-centre limits, 4 cases** | 0.90-1.10 | **outside the tested 0.75-1.25** | 0.96-0.98 |
+| A3 displacement in fast motion | 100 µm | 53 µm | 3 to 22 µm |
+| A3 drift afterwards | 10 µm/s | 0.04 µm/s | 0.02 µm/s |
+| A4 force residual | 1 % | 1e-14 | 1e-14 |
+| A5 taxel sum, held / moving | 1 % / 2 % | 0.1 % / 0.2 % | |
+| A6 ripple while sliding | 5 % | 0.4 % | |
+| A7 0.5 against 1 ms | 20 µm | 0.1 µm | |
+| A8 warnings, non-finite | none | none | |
+
+**A2 failed, so rigid pads remain the default in the Panda cell** and the fingertip is not
+approved there. The criterion is unchanged and nothing was tuned.
+
+What is known about the failure:
+
+- The object pivots about the closing axis. With the pads 6 mm beside the centre of mass, the
+  predicted 6.9 N lets it turn by 18°. 1.3 times that force stops it at 3.0°, just over the
+  permitted 2.9° (0.05 rad); 1.5 times the force keeps it at 1.9°. At 14 mm the picture is the same.
+- **Part of it was a mistake in the prediction.** It asked when the patch gives way and forgot
+  that a compliant patch turns before that. The brush model itself reaches 2.9° at 1.09 to 1.15
+  times the predicted force.
+- **The rest is lift-off.** The load arrives within 40 ms, the object overshoots, and the edge that slid
+  does not slide back: 2.9° where the brush model gives 1.6° for a slowly applied load.
+- **The patch itself behaves.** If force and moment rise slowly on a held object, gross slip comes
+  at 1.01, 1.04, 1.08, 1.09 and 1.09 of the brush model for levers of 0, 3, 6, 10 and 14 mm
+  (`slow_moment.csv`). This test was added after the failure, to find its cause. It does not
+  replace A2.
+
+A valid check needs a prediction with elastic rotation and lift-off dynamics, fixed before it is
+run. That is a decision for the start of the next phase that uses the arm.
+
+**The correction for rotating joints is still needed, and more so.** Without it the object creeps by
+4.5 to 8.1 mm during the five motions, against 1 to 2 mm on rigid pads. With it, 53 µm of
+elastic shift remain, almost all of it from lifting the weight.
+
+All nine library objects were carried through a combined move with a 4 N push at 30 N grip, on both
+kinds of pads. On taxels the bottle turned by 49 mrad and the unbalanced housing by 35 mrad: close to the
+50 mrad limit, for the reason above. On rigid pads all stayed below 0.3 mrad.
+
+Cost: 4.7 to 6.6 s of wall time per simulated second against 1.0 to 1.5 s for rigid pads, four
+processes at once.

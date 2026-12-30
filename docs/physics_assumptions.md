@@ -25,11 +25,11 @@ that balance.
 | --- | --- |
 | Rigid objects, flat pads | No object deformation. The compliant objects of Phase 07 need a new model |
 | One Coulomb coefficient | Static and sliding friction are equal, so there is no stick-slip and no force drop at breakaway |
-| Point contacts | No partial slip inside a patch: incipient slip does not exist in this model ([alternatives](incipient_slip_feasibility.md)) |
-| No tangential compliance | A held object does not shift under load, unlike one held by elastomer pads |
+| Point contacts | No partial slip inside a patch: incipient slip does not exist in the rigid pads. The [taxel fingertip](#the-compliant-fingertip) has it |
+| No tangential compliance (rigid pads) | A held object does not shift under load, unlike one held by elastomer pads |
 | Torsional friction 5 mm | A fixed effective patch radius. A real patch grows with force |
 | Compliance in the contact, not the pad body | Compression is penetration between rigid shapes |
-| Ideal load cells | No noise, drift, bandwidth or saturation until Phases 03 and 09 |
+| Ideal sensors by default | Errors are optional and assumed, see [the error model](sensor_noise_model.md) |
 | Friction does not depend on speed, wear, humidity or temperature | Results do not transfer to a material |
 
 ## Solver settings
@@ -80,6 +80,32 @@ Two artefacts remain:
 - Joint damping is integrated explicitly (`euler_explicit`).
 
 Evidence: [dynamic physics validation](dynamic_physics_validation.md).
+
+## The compliant fingertip
+
+Optional; without a `[fingertip]` table nothing on this page changes. With it:
+
+| Changed setting | Value | Reason |
+| --- | --- | --- |
+| Pads | 8 x 8 taxels on springs instead of a rigid box | Partial slip needs a patch that can deform |
+| Contact pairs taxel-object | own impedance, time constant 3 ms, friction 60 ms | Lightly loaded taxels otherwise lose contact while sliding |
+| `noslip_tolerance` | 0 | The default stops early; sticking taxels then creep |
+| Joint damping | explicit, on the bench too | As on the arm |
+
+| Assumption | Consequence |
+| --- | --- |
+| Independent springs | No lateral load transfer. Coupled taxels slip earlier at the edge and are not validated ([sensitivity](taxel_array_design.md#sensitivity)) |
+| Stiffness 1.6e8 N/m³ | A thin, stiff elastomer. Shift before gross slip is 0.2 to 0.6 mm |
+| Added inertia of 0.32 kg | Not physical. It resists motion relative to the pad only |
+
+The normal-force artefact described above is reduced from up to 40 % to a few per cent, but not
+removed. The rule stands: it must not be used as a slip cue. Derivations and evidence:
+[taxel array design](taxel_array_design.md),
+[validation](tactile_physics_validation.md).
+
+**Never compare a contact on a fixed body with one in a mechanism.** MuJoCo includes added
+joint inertia in a contact's stiffness only if the body has a moving ancestor. The same
+settings were 160 times stiffer on a fixed rig.
 
 ## A condition of the noslip solver
 
