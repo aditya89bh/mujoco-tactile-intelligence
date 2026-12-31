@@ -26,10 +26,10 @@ configs/laboratory/*.toml ─► ManipulationConfig ─► plan_task ─► moni
 | `interfaces` | `Observation`, `GripRequest`, `GripController` | no |
 | `simulation` | Model building, contact extraction, disturbances | yes |
 | `sensors` | Simulator signals to observations; tactile fingertip and its error stages | yes |
-| `controllers` | C0 and C1 | **no** (tested) |
+| `controllers` | C0, C1, the adaptive laws above C1, and what the skin says about the load | **no**, nor any truth (tested) |
 | `robot` | Panda model, kinematics, trajectories, joint control | yes |
 | `environments` | `GraspEnvironment`: the bench and the Panda cell; the fingertip rig | yes |
-| `experiments` | Sequence, episode, manipulation tasks, trace, metrics, splits, statistics | no |
+| `experiments` | Sequence, episode, manipulation tasks, adaptive scenarios and episodes, trace, metrics, splits, statistics | no |
 | `analysis` | Friction limits, brush contact patch, tactile estimates, slip labels, closed forms and a dynamic reference for turning objects | no |
 | `detection` | Causal filters, slip features, detectors, alarm; event scoring | **no**, nor any truth (tested) |
 | `studies` | Studies and figures | only `incipient_slip` and `rig_experiments` |
@@ -96,4 +96,5 @@ recording are the same code for both. `GraspProbe` holds what they share.
 | Taxels on springs, not a flexible body | Flex does not work with the noslip solver ([feasibility](incipient_slip_feasibility.md)) |
 | Contact pairs for taxels | Only pairs can regularise friction differently from the normal direction |
 | Slip labels from motion, readings from springs | A detector must not be scored against its own input |
+| Adaptive laws only move the set-point of C1 | All controllers then share one loop, one delay and one set of limits, so differences come from the signal ([design](adaptive_controller_design.md)) |
 | No C++ yet | Nothing so far needs it. It arrives with the `ros2_control` plugins |

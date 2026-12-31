@@ -2,7 +2,7 @@
 
 Research on tactile slip detection and grip-force control in MuJoCo. Work goes one
 phase at a time and stops for review at each phase boundary. The current state is in
-`docs/phase_04b_report.md`; the roadmap is in `docs/research_plan.md`.
+`docs/phase_05_report.md`; the roadmap is in `docs/research_plan.md`.
 
 ## Rules
 
@@ -20,6 +20,8 @@ phase at a time and stops for review at each phase boundary. The current state i
 - `detection/` runs on observations only and must not import truth; a test checks it. Rules for
   scoring detectors are in `docs/detector_evaluation_protocol.md`. Its validation set has been
   seen, and so has `turn-validate`: develop on train and tune, and record a new set for the next claim.
+- Adaptive scenarios (`experiments/adaptive_scenarios.py`): pilot, tuning and development sets are used up.
+  New claims need new scenarios. `controllers/` must not import MuJoCo or privileged types.
 - Outcome `held` ignores the angle. Off-centre studies must check 0.05 rad as well.
 - The compliant fingertip failed arm check A2 and gate T12. Rigid pads stay the arm's default.
 - Decoration (`simulation/decoration.py`) must never affect the physics; a test checks it.

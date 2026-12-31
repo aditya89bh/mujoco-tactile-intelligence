@@ -36,10 +36,10 @@ the noslip solver.
 | --- | --- | --- | --- |
 | C0 | Fixed effort | none | 01 (done) |
 | C1 | Closed-loop force (PI) | normal force | 01 (done) |
-| C2 | Reactive slip feedback | slip detector | 05 |
-| C3 | Adaptive tactile feedback | shear and normal force | 05 |
-| C4 | Multi-signal adaptive | several tactile signals | 05 |
-| Oracle | Privileged reference | ground truth | 05 |
+| C2 | Reactive slip feedback | slip detector | 05 (done) |
+| C3 | Adaptive tactile feedback | shear and normal force | 05 (done) |
+| C4 | Multi-signal adaptive | several tactile signals | 05 (as C3 distributed and its two ablations) |
+| Oracle | Privileged reference | ground truth | 05 (done) |
 
 Reinforcement learning is out of scope.
 
@@ -55,6 +55,10 @@ These are stated before the work so that they can fail.
 - **H3.** The advantage of C2 disappears once sensing and drive latency together
   exceed the time an object needs to slide 1 mm.
 
+**After Phase 05.** H1 holds, but the gain is small (+3.6 points at the middle force) and turns into a loss
+at high force. H2 was answered in Phase 04. H3 found no advantage of C2 to lose: at the tested delay its
+warnings came too late, and shorter delays were not tested with it.
+
 ## Phases
 
 Commit counts are planning estimates, not quotas.
@@ -66,7 +70,7 @@ Commit counts are planning estimates, not quotas.
 | 03 (done) | Tactile sensing and contact physics | 35 | Taxel array validated on the bench; one check on the arm failed |
 | 04A (done) | Slip detection and signal processing | 30 with 04B | Detectors scored on labelled episodes; none met the target |
 | 04B (done) | Off-centre grasps on the compliant fingertip | | Cause of the failed arm check known; fingertip still not approved there |
-| 05 | Adaptive controllers C2-C4 and the oracle, on the bench ([proposal](phase_05_experimental_protocol.md)) | 35 | Tuned on the tuning split only |
+| 05 (done) | Adaptive controllers C2-C4 and the oracle, on the bench ([report](phase_05_report.md)) | 35 | Small gain of C3 over C1; none from the taxel pattern or from slip warnings |
 | 06 | Warehouse sorting station | 30 | Repeated sorting cycles |
 | 07 | Delicate object handling station | 30 | Force-limited handling |
 | 08 | ROS 2 Jazzy integration | 45 | Launch tests pass on Ubuntu 24.04 |
