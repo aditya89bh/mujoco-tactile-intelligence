@@ -296,3 +296,25 @@ def test_an_event_controller_replays_exactly_as_its_yoke(name: str) -> None:
     yoke = "Yoked to " + name
     replay = run_adaptive(config, build(yoke, 5.0, config, laws, designs, event.steps))
     np.testing.assert_allclose(replay.series["force_n"], event.series["force_n"], atol=1e-9)
+
+
+def test_the_separate_cell_changes_totals_as_its_errors_say() -> None:
+    from tactile_intelligence.sensors.wrench import WrenchCell, WrenchErrors
+
+    turning = sliding(10.0, 0.5, True)
+    ideal = seen(10.0, frames(10.0, turning))
+    exact = WrenchCell(WrenchErrors(0, 0, 0, 0, 0, 0), 1)(ideal).tactile
+    assert exact is not None
+    np.testing.assert_allclose(exact[0].shear_n, turning, atol=1e-15)
+
+    def moment(frame: TactileFrame) -> float:
+        y, z = frame.positions_m.T
+        return float((y * frame.shear_n[:, 1] - z * frame.shear_n[:, 0]).sum())
+
+    noisy = WrenchCell(WrenchErrors(0, 0, 0, 0.05, 0, 2e-4), 1)
+    totals = [f for _ in range(2000) if (f := noisy(ideal).tactile) is not None]
+    normal = np.array([t[0].total.normal_n for t in totals])
+    moments = np.array([moment(t[0]) for t in totals])
+    assert normal.std() == pytest.approx(0.05, rel=0.1)
+    assert moments.mean() == pytest.approx(moment(ideal.tactile[0]), abs=2e-5)  # type: ignore[index]
+    assert moments.std() == pytest.approx(2e-4, rel=0.1)
