@@ -1,0 +1,14 @@
+{
+  "cases": 18,
+  "versions": {
+    "tactile_intelligence": "0.1.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.6.0",
+    "python": "3.12.3",
+    "platform": "Linux-x86_64"
+  },
+  "git": {
+    "commit": "d35a9c352dafaae5c5ad52f5f2480d5a57f8fe0e",
+    "dirty": false
+  }
+}

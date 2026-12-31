@@ -29,3 +29,57 @@ position with a *symmetric* matrix (its curvature); turning produces the *antisy
 and any smooth surface, and leaves the turning visible.
 
 **Primary comparison:** R2 against aggregate forces and moment, moderate errors, validation set: difference in precision-recall AUC and in warnings in time.
+
+---
+
+# Results
+
+## What a moment looks like to the fingertip
+
+Demonstrations with one grip (10 N), one friction (0.5) and one patch, loaded in proportion up to 1.3 times the limit: as a force, as a moment, and as both.
+`turn_series.csv`, `turn_snapshots.csv`, `turn_stages.csv`. Ideal taxels.
+
+![Patches](figures/turn_patches.png)
+
+![Progression](figures/turn_progression.png)
+
+Cuboid, at 50 % and 95 % of the friction in use:
+
+| Quantity | | Force | Both | Moment |
+| --- | --- | --- | --- | --- |
+| Total shear force (N) | observed | 2.5 → 4.8 | 2.2 → 3.4 | **0.5 → 0.5** |
+| Contact moment (mN m) | observed | 0 | 7.5 → 12.7 | 12.5 → 19.8 |
+| Mean stretch of the skin (µm) | observed | 79 → 149 | 79 → 148 | 78 → 149 |
+| Centre of pressure, loaded taxels | observed | unchanged | unchanged | unchanged |
+| Pressure left against right | observed | unchanged | unchanged | unchanged |
+| Uniformity (04A) | observed | 0.50 → 0.92 | 0.70 → 0.64 | **0 → 0** |
+| Estimated mobilised friction (R1) | observed | 0.50 → 0.95 | 0.50 → 0.81 | 0.50 → 0.94 |
+| Share of taxels sliding | truth | 0.39 → 0.88 | 0.44 → 0.88 | 0.50 → 0.97 |
+| Turn (mrad) | truth | 0 | 14 → 83 | 25 → 149 |
+| Displacement (mm) | truth | 0.10 → 0.27 | 0.10 → 0.41 | 0.03 → 0.10 |
+
+- **Turning leaves the pressure alone.** Centre of pressure, contact area and asymmetry say nothing about a flat object. Everything is in the pattern of the shear.
+- **The features of Phase 04A are blind to a pure moment**, because they project the shear on its mean direction. The total force is blind as well.
+- **Under force and moment together the old uniformity is misleading**: it falls while slip approaches.
+- **Slip starts at the edge in all three cases**, but the last sticking point moves *towards the side where force and moment cancel* if both act.
+- Mobilised friction without a direction repairs this for force or moment alone. For both it stays 0.15 too low near the limit: the patch then turns about a point
+  off its centre, and the estimate of friction from the edge suffers.
+- The moment itself is measured well: 0.1-0.2 % error for slow loads with ideal taxels, about 2 % for sudden ones, 4-11 % with moderate errors.
+
+### Different warning times
+
+Same grasps, single runs, milliseconds:
+
+| Shape | Load | 80 % of friction → gross slip | 80 % of friction → object lost (0.05 rad or 1 mm) | Turn at gross slip |
+| --- | --- | --- | --- | --- |
+| Cuboid, slow | Force | 274 | 304 | 0 |
+| | Both | 210 | 80 | 194 mrad |
+| | Moment | 180 | **-88** | 249 mrad |
+| Sphere, slow | Force | 392 | 414 | 0 |
+| | Moment | 278 | **-266** | 366 mrad |
+| Cuboid, sudden | Force | 2 | 8 | 0 |
+| | Moment | 16 | 0 | 153 mrad |
+
+**The order is reversed.** A pulled object slips first and is lost shortly afterwards. A turned object passes 0.05 rad 0.1-0.5 s *before* gross slip, even before
+80 % of the friction is in use. **For turning, a warning of gross slip comes too late by construction.** What has to be watched is the angle, and it follows from
+the moment and the compliance of the skin, not from the approach to a limit.

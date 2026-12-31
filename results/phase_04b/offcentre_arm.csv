@@ -1,0 +1,23 @@
+case,pads,bias_corrected,grip_n,largest_turn_mrad,final_turn_mrad,largest_shift_um,outcome,reference_turn_mrad,bench_turn_mrad
+"pads 0 mm beside, 1.2 x static",taxels,True,4.10895,0.168996,0.0693187,176.401,held,8.87724e-16,0.0
+"pads 0 mm beside, 1.5 x static",taxels,True,5.13619,0.220476,0.0774423,130.646,held,2.06034e-15,2.10734e-05
+"pads 3 mm beside, 1.2 x static",taxels,True,5.90662,49.3333,46.0555,337.993,held,49.0013,48.813
+"pads 3 mm beside, 1.5 x static",taxels,True,7.38327,22.9803,19.8176,189.335,held,24.9631,22.8084
+"pads 6 mm beside, 1.2 x static",taxels,True,8.22793,71.2567,67.3508,622.1,held,69.9699,74.9795
+"pads 6 mm beside, 1.5 x static",taxels,True,10.2849,33.6136,30.5097,314.945,held,32.0885,35.4916
+"pads 10 mm beside, 1.2 x static",taxels,True,11.3939,73.1095,70.5334,894.542,held,72.1094,74.9495
+"pads 10 mm beside, 1.5 x static",taxels,True,14.2424,36.1072,32.6654,458.66,held,35.3523,38.5483
+"pads 14 mm beside, 1.2 x static",taxels,True,14.3823,82.3898,78.88,1305.98,slipped,80.7211,85.5358
+"pads 14 mm beside, 1.5 x static",taxels,True,17.9779,43.7589,38.5446,699.542,held,42.3944,44.1828
+centre of mass 6 mm off,taxels,True,8.22793,72.6248,68.7365,199.747,held,70.9715,74.9795
+"pads 6 mm beside, correction off",taxels,False,8.22793,71.3997,69.8141,1227.16,slipped,69.9699,74.9795
+"pads 6 mm beside, 0.5 ms",taxels,True,8.22793,71.8686,68.105,627.241,held,69.9699,74.9795
+pads 6 mm beside,rigid,True,8.22793,0.000165954,3.86654e-05,0.579601,held,,
+"pads 10 mm above, pitch 45 deg",taxels,True,10.0,19.8314,19.7951,256.612,held,19.9605,
+"pads 10 mm above, pitch 45 deg",taxels,False,10.0,8.88341,8.8151,4770.24,slipped,19.9613,
+"pads 10 mm below, pitch 45 deg",taxels,True,10.0,23.0645,22.4125,291.568,held,23.028,
+"pads 10 mm below, pitch 45 deg",taxels,False,10.0,60.2636,59.5966,5358.0,slipped,23.0283,
+"pads 6 mm beside, roll 45 deg",taxels,True,10.0,24.0825,19.8277,231.521,held,24.7181,
+"pads 6 mm beside, roll 45 deg",taxels,False,10.0,39.4485,39.373,4674.76,slipped,24.7181,
+"bar, pitch 45 deg",taxels,True,22.98,126.496,57.5198,248.921,held,129.375,
+"bar, pitch 45 deg",taxels,False,22.98,179.483,126.715,4868.87,slipped,129.449,
