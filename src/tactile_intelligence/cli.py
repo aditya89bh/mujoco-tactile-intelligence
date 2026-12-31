@@ -36,6 +36,8 @@ STUDIES = {
     "slip-detection": ("phase_04", "slip_detection"),
     "grip-response": ("phase_04", "grip_response"),
     "false-alarms": ("phase_04", "false_alarms"),
+    "off-centre": ("phase_04b", "offcentre"),
+    "fingertip-designs": ("phase_04b", "rotation_gates"),
 }
 
 

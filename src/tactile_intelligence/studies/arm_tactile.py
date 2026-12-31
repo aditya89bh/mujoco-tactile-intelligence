@@ -7,6 +7,7 @@ Phase 02 study, with the fingertip in place of the rigid pads.
 from __future__ import annotations
 
 import dataclasses
+import functools
 import itertools
 import time
 from pathlib import Path
@@ -52,7 +53,7 @@ SKIN = FingertipConfig()
 MASS_KG, FORCE_N = 0.3, 15.0
 
 
-def tactile_limit_cases() -> list[LimitCase]:
+def tactile_limit_cases(skin: FingertipConfig = SKIN) -> list[LimitCase]:
     """Part of the Phase 02 cases: one per shape and per kind of load."""
     grid = {"cuboid 0.3 kg 0.5", "cylinder 0.8 kg 0.3", "sphere 0.1 kg 0.8"}
     labels = grid | {
@@ -66,7 +67,7 @@ def tactile_limit_cases() -> list[LimitCase]:
         "centre of mass 6 mm off",
     }
     return [
-        dataclasses.replace(case, fingertip=SKIN) for case in limit_cases() if case.label in labels
+        dataclasses.replace(case, fingertip=skin) for case in limit_cases() if case.label in labels
     ]
 
 
@@ -76,6 +77,7 @@ class CarryCase:
     compliant: bool = True
     correct: bool = True
     timestep_s: float = 0.001
+    skin: FingertipConfig = SKIN
 
 
 def carry(case: CarryCase) -> Row:
@@ -86,7 +88,7 @@ def carry(case: CarryCase) -> Row:
         FORCE_N,
         solver=SolverConfig(timestep_s=case.timestep_s),
         correct=case.correct,
-        fingertip=SKIN if case.compliant else None,
+        fingertip=case.skin if case.compliant else None,
     )
     cell = PandaCell(config)
     readings: list[tuple[float, float]] = []
@@ -136,7 +138,7 @@ def carry(case: CarryCase) -> Row:
     return row
 
 
-def slide(case: tuple[bool, float, float, float]) -> list[Row]:
+def slide(case: tuple[bool, float, float, float], skin: FingertipConfig = SKIN) -> list[Row]:
     """Grip force while an extra pull drags the object out of a held grasp."""
     compliant, force, pull, mass = case
     config = _config(
@@ -144,7 +146,7 @@ def slide(case: tuple[bool, float, float, float]) -> list[Row]:
         (BENCH_LIFT, MotionConfig("hold", 0.5)),
         force,
         disturbances=(DisturbanceConfig(0.1, 0.25, (0.0, 0.0, -pull), shape="step"),),
-        fingertip=SKIN if compliant else None,
+        fingertip=skin if compliant else None,
     )
     trace = run_manipulation(config).trace
     if trace is None:
@@ -298,16 +300,32 @@ def evaluate(limits: list[Row], carries: list[Row], slides: list[Row]) -> list[R
     ]
 
 
+CARRY_MOTIONS = (
+    "along closing axis 0.24 m in 0.8 s",
+    "across 0.12 m in 0.6 s",
+    "pitch 45 deg in 0.8 s",
+    "roll 45 deg in 0.8 s",
+    "turn 50 deg in 0.8 s",
+)
+SLIDES = ((6.0, 3.5, 0.3), (6.0, 8.0, 0.3), (12.0, 10.0, 0.5))
+
+
+def check_design(
+    skin: FingertipConfig, limits: list[Row], workers: int | None = None
+) -> list[Row]:
+    """A1 to A8 for another fingertip, given its limits. No comparison with rigid pads."""
+    cases = [CarryCase(n, skin=skin) for n in CARRY_MOTIONS]
+    cases += [CarryCase(n, timestep_s=0.0005, skin=skin) for n in CARRY_MOTIONS[:3]]
+    carries = parallel_map(carry, cases, workers)
+    pulls = [(True, *case) for case in SLIDES]
+    found = parallel_map(functools.partial(slide, skin=skin), pulls, workers)
+    return evaluate(limits, carries, [row for rows in found for row in rows])
+
+
 def run(output: Path, workers: int | None = None) -> None:
     limits = parallel_map(measure_limit, tactile_limit_cases(), workers)
     write_csv(output / "arm_tactile_limits.csv", limits)
-    names = (
-        "along closing axis 0.24 m in 0.8 s",
-        "across 0.12 m in 0.6 s",
-        "pitch 45 deg in 0.8 s",
-        "roll 45 deg in 0.8 s",
-        "turn 50 deg in 0.8 s",
-    )
+    names = CARRY_MOTIONS
     cases = [CarryCase(n) for n in names]
     cases += [CarryCase(n, timestep_s=0.0005) for n in names[:3]]
     cases += [CarryCase(n, correct=False) for n in names]
@@ -317,7 +335,7 @@ def run(output: Path, workers: int | None = None) -> None:
     pulls = [
         (compliant, force, pull, mass)
         for compliant in (True, False)
-        for force, pull, mass in ((6.0, 3.5, 0.3), (6.0, 8.0, 0.3), (12.0, 10.0, 0.5))
+        for force, pull, mass in SLIDES
     ]
     slides = [row for rows in parallel_map(slide, pulls, workers) for row in rows]
     write_csv(output / "arm_tactile_sliding.csv", slides)
