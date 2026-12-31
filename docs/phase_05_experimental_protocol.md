@@ -192,3 +192,19 @@ cores. The pilot measures it.
 10. **Tuning stopped with an error after its last trial.** Two groups of runs shared one key, and the power calculation missed rows. The trial table, from which the laws are chosen, was not affected
     and is used as it was (commit `0851f95`). C1 and the chosen laws run again, on unchanged simulation code, for exposure levels and power.
 11. The comparison is stored controller by controller, so that a stop does not cost the whole run. Its results are looked at only when all parts are there.
+
+## Frozen, 2026-12-31, before the development set is opened
+
+`results/phase_05/frozen.json` holds everything the comparison uses.
+
+| | Value |
+|---|---|
+| C3, both signals | base 10 N, floor 10 N, release 0.5 s, no lead |
+| C2, both signals | step of 25 % of the base, fading with 0.5 s |
+| Exposure where C1 keeps 50 / 70 / 90 % | 7.49 / **10.89** / 19.24 N |
+| Smallest difference found with 80 % power | P1 3.8, P2 2.4, P3 1.7 points |
+
+- **Tuning gives no reason to expect a large gain.** Mean advantage over C1: C3 aggregate +2.0 points, C3 distributed +0.3, C2 aggregate 0.0, C2 distributed -1.6. Written down here so
+  that the outcome cannot be told as a surprise later.
+- With a floor of 10 N, C3 has no value at the lowest level (7.49 N). At the middle level it lies just above its floor, so there it differs from C1 only when the load asks for more.
+- The power is high because paired controllers keep nearly the same objects at that level.

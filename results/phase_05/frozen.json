@@ -1,0 +1,177 @@
+{
+  "load_law": {
+    "base_n": 10.0,
+    "floor_n": 10.0,
+    "release_s": 0.5,
+    "lead_s": 0.0
+  },
+  "step_law": {
+    "share": 0.25,
+    "decay_s": 0.5,
+    "repeat_s": 0.1
+  },
+  "scores": {
+    "load": {
+      "base_n=6 floor_n=6 release_s=0.5 lead_s=0": -0.02241415,
+      "base_n=6 floor_n=3 release_s=0.5 lead_s=0": -0.036581050000000004,
+      "base_n=10 floor_n=10 release_s=0.5 lead_s=0": 0.011514139999999999,
+      "base_n=10 floor_n=3 release_s=0.5 lead_s=0": -0.0040102
+    },
+    "step": {
+      "share=0.25 decay_s=0.5 repeat_s=0.1": -0.007813808700000001,
+      "share=0.25 decay_s=inf repeat_s=0.1": -0.01422517,
+      "share=0.5 decay_s=0.5 repeat_s=0.1": -0.015994805,
+      "share=0.5 decay_s=inf repeat_s=0.1": -0.027557275
+    }
+  },
+  "settings": {
+    "C0 fixed effort": [
+      4.0,
+      6.0,
+      9.0,
+      13.0,
+      18.0,
+      26.0,
+      38.0
+    ],
+    "C1 fixed force": [
+      4.0,
+      6.0,
+      9.0,
+      13.0,
+      18.0,
+      26.0,
+      38.0
+    ],
+    "C2 distributed": [
+      4.0,
+      6.0,
+      9.0,
+      13.0,
+      18.0,
+      26.0,
+      38.0
+    ],
+    "Yoked to C2 distributed": [
+      4.0,
+      6.0,
+      9.0,
+      13.0,
+      18.0,
+      26.0,
+      38.0
+    ],
+    "C2 aggregate": [
+      4.0,
+      6.0,
+      9.0,
+      13.0,
+      18.0,
+      26.0,
+      38.0
+    ],
+    "Yoked to C2 aggregate": [
+      4.0,
+      6.0,
+      9.0,
+      13.0,
+      18.0,
+      26.0,
+      38.0
+    ],
+    "C3 aggregate": [
+      0.45,
+      0.6,
+      0.8,
+      1.1,
+      1.5,
+      2.0,
+      2.8
+    ],
+    "C3 demand from taxels": [
+      0.45,
+      0.6,
+      0.8,
+      1.1,
+      1.5,
+      2.0,
+      2.8
+    ],
+    "C3 distributed": [
+      0.2,
+      0.26,
+      0.34,
+      0.44,
+      0.57,
+      0.75,
+      0.95
+    ],
+    "C3 friction from taxels": [
+      0.2,
+      0.26,
+      0.34,
+      0.44,
+      0.57,
+      0.75,
+      0.95
+    ],
+    "Oracle": [
+      0.8,
+      1.0,
+      1.25,
+      1.5,
+      1.8,
+      2.2,
+      3.0
+    ]
+  },
+  "exposure_levels_n": {
+    "0.5": 7.489801439961321,
+    "0.7": 10.887635167944143,
+    "0.9": 19.239475676089548
+  },
+  "power": {
+    "P1": {
+      "standard_error": 0.011713070769247082,
+      "power": 0.9999999995963638,
+      "detectable": 0.03789882388516275
+    },
+    "P2": {
+      "standard_error": 0.007418841224463885,
+      "power": 1.0,
+      "detectable": 0.024004410332442248
+    },
+    "P3": {
+      "standard_error": 0.005140394087317111,
+      "power": 1.0,
+      "detectable": 0.016632264420962415
+    }
+  },
+  "margin": 0.1,
+  "success": "kept_0.05",
+  "primary": {
+    "P1": [
+      "C3 aggregate",
+      "C1 fixed force"
+    ],
+    "P2": [
+      "C3 distributed",
+      "C3 aggregate"
+    ],
+    "P3": [
+      "C2 distributed",
+      "Yoked to C2 distributed"
+    ]
+  },
+  "versions": {
+    "tactile_intelligence": "0.1.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.6.0",
+    "python": "3.12.3",
+    "platform": "Linux-x86_64"
+  },
+  "git": {
+    "commit": "3669be163378ddde5aa812c348f41e49144360c3",
+    "dirty": false
+  }
+}
