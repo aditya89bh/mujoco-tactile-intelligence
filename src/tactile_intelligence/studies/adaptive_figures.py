@@ -303,6 +303,46 @@ def examples(rows: Rows, output: Path) -> None:
     save(figure, output)
 
 
+def limits(rows: Rows, frozen_level: float, output: Path) -> None:
+    """What the oracle knows, taken away or given one part at a time. Exploratory."""
+    # In the order of what each case knows; the fixed force is the reference in both panels.
+    groups = (
+        (
+            "True load, friction and lever, but later",
+            (
+                ("need 0.2 s ahead", AQUA, MARKERS[2], "-"),
+                ("need now", BLUE, MARKERS[0], "-"),
+                ("need 50 ms late", ORANGE, MARKERS[1], "-"),
+            ),
+        ),
+        (
+            "Tactile control that is told the friction",
+            (
+                ("C3 aggregate, friction known", BLUE, MARKERS[0], "-"),
+                ("C3 aggregate, friction known, floor 3 N", ORANGE, MARKERS[1], "-"),
+            ),
+        ),
+    )
+    figure, panels = plt.subplots(1, 2, figsize=(11.0, 4.6), sharey=True)
+    for axes, (title, cases) in zip(panels, groups, strict=True):
+        axes.axvline(frozen_level, color=GRID, linewidth=6, zorder=0)
+        for name, colour, marker, line in ((C1, *LOOKS[C1]), *cases):
+            chosen = sorted(
+                (r for r in rows if r["controller"] == name),
+                key=lambda r: float(r["exposure_n"]),
+            )
+            axes.plot(
+                [float(r["exposure_n"]) for r in chosen],
+                [100 * float(r["success"]) for r in chosen],
+                color=colour, marker=marker, linestyle=line, linewidth=2, markersize=6, label=name,
+            )  # fmt: skip
+        style(axes, title, EXPOSURE, "objects kept in place (%)" if axes is panels[0] else "")
+        axes.set_xlim(0, 41)
+        axes.set_ylim(0, 100)
+        _below(axes, columns=2)
+    save(figure, output)
+
+
 def run(results: Path, output: Path) -> None:
     summary = json.loads((results / "comparison_summary.json").read_text())
     frozen = json.loads((results / "frozen.json").read_text())
@@ -320,3 +360,4 @@ def run(results: Path, output: Path) -> None:
         output / "adaptive_stability.png",
     )
     examples(read(results / "examples.csv"), output / "adaptive_examples.png")
+    limits(read(results / "limits.csv"), levels["0.7"], output / "adaptive_limits.png")

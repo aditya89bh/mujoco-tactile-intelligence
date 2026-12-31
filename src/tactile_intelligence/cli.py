@@ -53,6 +53,7 @@ STUDIES = {
     "adaptive-sensors": ("phase_05", "adaptive_sensors"),
     "adaptive-limits": ("phase_05", "adaptive_limits"),
     "adaptive-latency": ("phase_05", "adaptive_latency"),
+    "adaptive-robustness": ("phase_05", "adaptive_robustness"),
     "adaptive-examples": ("phase_05", "adaptive_examples"),
 }
 

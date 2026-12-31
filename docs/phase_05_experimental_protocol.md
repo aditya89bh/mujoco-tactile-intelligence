@@ -222,3 +222,5 @@ cores. The pilot measures it.
     are smaller by 4 % at most, while **C0 gains up to 3.7 points over all others from it.** The primary results keep all 270 scenarios.
 14. **An exploratory study is added** (`study adaptive-limits`), to learn why the oracle is so much better. It takes away its foresight, or gives a tactile controller the true friction and
     a lower floor. It runs on the used-up tuning scenarios, supports no claim of the comparison and changes no controller.
+15. **A check of two choices of the analysis is added** (`study adaptive-robustness`): exposure that ends with a drop instead of carrying the set-point forward, and the scenarios without the ten
+    balls of point 13. The planned reading stays the result.
