@@ -1,0 +1,72 @@
+{
+  "gates": {
+    "G1 ripple": {
+      "value": 0.003315815250528827,
+      "limit": 0.02,
+      "passed": true
+    },
+    "G2 overshoot": {
+      "value": 0.14628632092981886,
+      "limit": 0.25,
+      "passed": true
+    },
+    "G3 growth": {
+      "value": 0.0007059972798819369,
+      "limit": 0.01,
+      "passed": true
+    },
+    "G4 saturation": {
+      "cases": 32,
+      "reached_ceiling": 20,
+      "failed": 0,
+      "passed": true
+    },
+    "G5 rate": {
+      "value": 200.00000000000105,
+      "limit": 200.02,
+      "passed": true
+    },
+    "G6 more grip lowers use": {
+      "cases": 78,
+      "failed": 0,
+      "passed": true
+    },
+    "G7 faults": {
+      "cases": 48,
+      "passed": true
+    },
+    "rejected: lead of 50 ms": {
+      "overshoot": 0.3499154921617289,
+      "limit": 0.25
+    }
+  },
+  "alarms": {
+    "R2 rotational": {
+      "constant": 0.0,
+      "slow rise by half": 0.0,
+      "step up by a quarter": 0.0,
+      "steps up, 5 x 10 %": 0.0,
+      "slow fall by a third": 0.0,
+      "rise and fall, 2 Hz": 0.0
+    },
+    "forces and moment": {
+      "constant": 0.0,
+      "slow rise by half": 0.0,
+      "step up by a quarter": 0.0,
+      "steps up, 5 x 10 %": 0.0,
+      "slow fall by a third": 0.0,
+      "rise and fall, 2 Hz": 0.0
+    }
+  },
+  "versions": {
+    "tactile_intelligence": "0.1.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.6.0",
+    "python": "3.12.3",
+    "platform": "Linux-x86_64"
+  },
+  "git": {
+    "commit": "9483398e0ac778db6f56cba31536aff78460ef30",
+    "dirty": false
+  }
+}

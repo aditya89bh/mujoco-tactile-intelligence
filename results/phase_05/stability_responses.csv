@@ -1,0 +1,386 @@
+controller,target,base_n,floor_n,lead_s,shape,load,delay_ms,ripple,growth,overshoot,final_n,kept,dropped,largest_setpoint_n,setpoint_rate_n_s,warnings
+C1 fixed force,10.0,6.0,3.0,0.0,cuboid,none,10.0,4.64294e-09,-2.93719e-09,0.0,10.004,True,False,10.0,0.0,0
+C1 fixed force,10.0,6.0,3.0,0.0,cuboid,step of shear,10.0,6.49282e-10,-2.37416e-10,0.0,10.004,True,False,10.0,0.0,0
+C1 fixed force,10.0,6.0,3.0,0.0,cuboid,step of moment,10.0,6.73691e-10,-2.46338e-10,0.0,10.004,True,False,10.0,0.0,0
+C1 fixed force,10.0,6.0,3.0,0.0,cylinder,none,10.0,0.000570756,0.000570161,0.0,9.89493,True,False,10.0,0.0,0
+C1 fixed force,10.0,6.0,3.0,0.0,cylinder,step of shear,10.0,8.47858e-10,-2.16345e-10,0.0,9.97421,True,False,10.0,0.0,0
+C1 fixed force,10.0,6.0,3.0,0.0,cylinder,step of moment,10.0,7.22745e-08,-5.41567e-08,0.0,9.98095,True,False,10.0,0.0,0
+C1 fixed force,10.0,6.0,3.0,0.0,sphere,none,10.0,0.000665523,0.000664345,0.0,9.89636,True,False,10.0,0.0,0
+C1 fixed force,10.0,6.0,3.0,0.0,sphere,step of shear,10.0,1.15102e-08,-2.42766e-09,0.0,10.0007,True,False,10.0,0.0,0
+C1 fixed force,10.0,6.0,3.0,0.0,sphere,step of moment,10.0,2.34928e-08,-1.88414e-08,0.0,9.99852,False,False,10.0,0.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cuboid,none,0.0,0.000542222,-0.000533174,0.0,17.0943,True,False,17.9918,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cuboid,none,5.0,0.00055903,-0.00054916,0.0,17.6042,True,False,18.4562,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cuboid,none,10.0,0.00055236,-0.000123956,0.0,17.0536,True,False,17.7093,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cuboid,none,20.0,0.000574692,-0.000176962,0.0,16.5833,True,False,17.183,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cuboid,none,30.0,0.000422224,-0.000395374,0.0,16.7909,True,False,17.1471,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cuboid,none,50.0,2.30661e-05,-1.32016e-05,0.0,16.0159,True,False,16.2889,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cuboid,step of shear,0.0,0.000382308,-0.000375558,0.00749961,30.2458,True,False,30.4439,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cuboid,step of shear,5.0,1.2256e-05,8.89962e-06,0.00176078,30.7677,True,False,30.8292,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cuboid,step of shear,10.0,0.000447633,0.000445505,0.00742465,30.145,True,False,30.3849,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cuboid,step of shear,20.0,4.29633e-06,2.14725e-06,0.00262087,29.8681,True,False,29.9965,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cuboid,step of shear,30.0,1.21534e-05,-4.02358e-07,0.00107953,30.2294,True,False,30.2621,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cuboid,step of shear,50.0,1.92666e-05,-9.74527e-06,0.000238144,30.1105,True,False,30.1572,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cuboid,step of moment,0.0,0.000498758,0.000483859,0.00713573,23.3738,True,False,23.6295,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cuboid,step of moment,5.0,0.000533258,-6.55418e-06,0.00161419,23.535,True,False,23.5948,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cuboid,step of moment,10.0,0.000540086,1.47027e-05,0.0296757,22.5821,True,False,23.4846,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cuboid,step of moment,20.0,0.000424011,-0.000405528,0.0323772,22.2842,True,False,23.4099,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cuboid,step of moment,30.0,0.000611528,-0.000603974,0.0315932,21.8251,True,False,22.8084,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cuboid,step of moment,50.0,0.000608737,-6.15462e-05,0.0337042,21.636,True,False,22.7301,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cylinder,none,0.0,0.000520343,-0.000299069,0.0,17.3739,True,False,18.0523,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cylinder,none,5.0,0.000473268,-0.000466589,0.0,17.8467,True,False,18.5798,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cylinder,none,10.0,0.000555627,-6.25634e-05,0.0,17.2076,True,False,17.8417,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cylinder,none,20.0,1.96732e-05,-1.41275e-05,0.0,16.6915,True,False,17.2468,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cylinder,none,30.0,0.000521531,0.000161248,0.0,16.9238,True,False,17.4288,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cylinder,none,50.0,1.51698e-05,-8.35184e-06,0.0,16.6534,True,False,16.9676,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cylinder,step of shear,0.0,1.19532e-05,-2.71274e-06,0.000845326,31.7832,True,False,32.2428,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cylinder,step of shear,5.0,2.18521e-05,-1.56041e-06,0.000919167,32.2578,True,False,32.7417,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cylinder,step of shear,10.0,9.79717e-06,-5.85396e-06,0.000930085,31.736,True,False,32.2044,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cylinder,step of shear,20.0,6.29106e-06,-7.51436e-07,0.00125861,31.27,True,False,31.712,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cylinder,step of shear,30.0,4.24858e-05,-4.12561e-05,0.000773774,31.7527,True,False,32.1885,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cylinder,step of shear,50.0,5.60334e-05,-5.4941e-05,0.000722401,31.635,True,False,32.0622,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cylinder,step of moment,0.0,0.000469396,-0.000445525,0.0376146,22.6702,True,False,24.1333,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cylinder,step of moment,5.0,0.000715281,6.80707e-05,0.0373394,22.6401,True,False,24.077,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cylinder,step of moment,10.0,0.000723566,-9.76376e-05,0.0404051,22.434,True,False,23.9709,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cylinder,step of moment,20.0,0.00072431,2.79883e-06,0.0372454,22.1762,True,False,23.5932,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cylinder,step of moment,30.0,0.000736783,4.89318e-06,0.0382237,21.6853,True,False,23.0638,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cylinder,step of moment,50.0,0.000717666,-0.000258579,0.0372818,21.6116,True,False,23.0136,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,sphere,none,0.0,0.000650666,-0.000571095,0.0,17.917,True,False,19.4874,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,sphere,none,5.0,0.000661531,-0.000651989,0.0,18.3855,True,False,19.8207,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,sphere,none,10.0,0.000661605,-0.000630004,0.0,17.7706,True,False,19.1767,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,sphere,none,20.0,0.000666489,-2.44841e-05,0.0,17.0987,True,False,18.5743,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,sphere,none,30.0,0.000665758,-0.000639965,0.0,17.4774,True,False,18.7771,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,sphere,none,50.0,0.000667971,2.34242e-06,0.0,17.1626,True,False,18.2393,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,sphere,step of shear,0.0,3.93119e-05,-5.15006e-07,0.00140547,35.1786,True,False,36.5214,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,sphere,step of shear,5.0,3.68382e-05,8.3657e-06,0.000610079,35.7794,True,False,37.0726,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,sphere,step of shear,10.0,8.71726e-05,-6.67255e-05,0.000797245,35.0721,True,False,36.4375,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,sphere,step of shear,20.0,6.56941e-05,-3.92938e-05,0.000287518,34.4665,True,False,35.7003,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,sphere,step of shear,30.0,8.05872e-05,-7.30417e-05,0.00118577,34.9717,True,False,36.2445,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,sphere,step of shear,50.0,0.000108065,-8.85547e-05,0.000661571,34.8244,True,False,36.07,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,sphere,step of moment,0.0,2.08688e-05,1.29291e-05,0.00200278,23.3213,True,False,24.018,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,sphere,step of moment,5.0,1.12496e-05,-3.43164e-06,0.00196269,23.3317,True,False,23.9873,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,sphere,step of moment,10.0,9.59526e-05,-8.29267e-05,0.00155325,23.16,True,False,23.7594,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,sphere,step of moment,20.0,1.74656e-05,5.52088e-06,0.0015623,23.1195,True,False,23.755,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,sphere,step of moment,30.0,9.17008e-06,-2.03367e-06,0.00147165,22.6138,True,False,23.2568,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,sphere,step of moment,50.0,1.83562e-05,-1.36987e-05,0.00189223,22.7544,True,False,23.3281,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.0,cuboid,none,0.0,0.000991405,-0.000979023,0.0,7.18348,True,False,7.96838,170.181,0
+C3 aggregate,1.0,6.0,3.0,0.0,cuboid,none,5.0,0.0010927,-0.000326208,0.0,7.40429,True,False,8.20713,139.147,0
+C3 aggregate,1.0,6.0,3.0,0.0,cuboid,none,10.0,0.00115123,-0.00114384,0.0,7.19358,True,False,7.9116,172.34,0
+C3 aggregate,1.0,6.0,3.0,0.0,cuboid,none,20.0,0.0011829,-0.00117471,0.0,7.01169,True,False,7.63559,168.755,0
+C3 aggregate,1.0,6.0,3.0,0.0,cuboid,none,30.0,0.00116124,-0.00115485,0.0,7.10979,True,False,7.675,172.893,0
+C3 aggregate,1.0,6.0,3.0,0.0,cuboid,none,50.0,0.000819716,-0.000816288,0.0,7.12525,True,False,7.57463,172.856,0
+C3 aggregate,1.0,6.0,3.0,0.0,cuboid,step of shear,0.0,1.27634e-05,-3.37278e-06,0.000748446,13.5555,True,False,13.5927,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.0,cuboid,step of shear,5.0,4.50998e-06,3.3037e-06,0.00114339,13.8019,True,False,13.8554,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.0,cuboid,step of shear,10.0,0.000760749,0.000753802,0.0111011,13.4809,True,False,13.5752,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.0,cuboid,step of shear,20.0,5.27502e-06,-8.25197e-07,0.00101833,13.385,True,False,13.4332,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.0,cuboid,step of shear,30.0,7.5528e-06,-1.69285e-06,0.00110187,13.5042,True,False,13.5477,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.0,cuboid,step of shear,50.0,4.52292e-06,-1.5459e-06,0.000735008,13.3899,True,False,13.4397,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.0,cuboid,step of moment,0.0,0.00113363,-0.000196638,0.0942609,11.1489,True,False,12.5128,176.526,0
+C3 aggregate,1.0,6.0,3.0,0.0,cuboid,step of moment,5.0,0.00135714,-0.000372088,0.10463,10.9065,True,False,12.3585,188.383,0
+C3 aggregate,1.0,6.0,3.0,0.0,cuboid,step of moment,10.0,0.00109573,-9.87238e-05,0.114133,10.929,True,False,12.488,172.34,0
+C3 aggregate,1.0,6.0,3.0,0.0,cuboid,step of moment,20.0,0.00140352,-0.000406298,0.120999,11.0109,True,False,12.6966,179.316,0
+C3 aggregate,1.0,6.0,3.0,0.0,cuboid,step of moment,30.0,0.00140406,-0.00038498,0.110771,10.4874,True,False,12.0167,172.893,0
+C3 aggregate,1.0,6.0,3.0,0.0,cuboid,step of moment,50.0,0.00145686,-0.00040819,0.111146,10.5285,True,False,12.0699,172.856,0
+C3 aggregate,1.0,6.0,3.0,0.0,cylinder,none,0.0,0.00077623,-3.52215e-06,0.0,7.1397,True,False,7.85233,160.486,0
+C3 aggregate,1.0,6.0,3.0,0.0,cylinder,none,5.0,0.00107029,-0.00106224,0.0,7.447,True,False,8.09481,137.935,0
+C3 aggregate,1.0,6.0,3.0,0.0,cylinder,none,10.0,0.00109777,-0.000333987,0.0,7.17364,True,False,7.85853,160.929,0
+C3 aggregate,1.0,6.0,3.0,0.0,cylinder,none,20.0,0.000799346,-1.02488e-05,0.0,6.96175,True,False,7.652,156.66,0
+C3 aggregate,1.0,6.0,3.0,0.0,cylinder,none,30.0,0.0011166,-0.0011119,0.0,7.13291,True,False,7.76657,162.458,0
+C3 aggregate,1.0,6.0,3.0,0.0,cylinder,none,50.0,0.00111333,-0.00110474,0.0,7.17208,True,False,7.78396,164.395,0
+C3 aggregate,1.0,6.0,3.0,0.0,cylinder,step of shear,0.0,7.54693e-06,1.01376e-06,0.0020638,14.2405,True,False,14.3492,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.0,cylinder,step of shear,5.0,8.08392e-06,5.56047e-06,0.00167437,14.4338,True,False,14.5308,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.0,cylinder,step of shear,10.0,5.40586e-06,1.11722e-06,0.0014727,14.178,True,False,14.284,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.0,cylinder,step of shear,20.0,4.28061e-06,2.921e-06,0.0024188,14.0049,True,False,14.1357,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.0,cylinder,step of shear,30.0,8.12584e-06,-1.35253e-06,0.00253407,14.0844,True,False,14.1904,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.0,cylinder,step of shear,50.0,0.000868669,0.000865033,0.00634003,13.8877,True,False,14.0326,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.0,cylinder,step of moment,0.0,0.00134098,-0.000340773,0.125296,11.3362,True,False,13.1759,160.486,0
+C3 aggregate,1.0,6.0,3.0,0.0,cylinder,step of moment,5.0,0.00132015,-0.000428281,0.109198,11.1811,True,False,12.7554,180.815,0
+C3 aggregate,1.0,6.0,3.0,0.0,cylinder,step of moment,10.0,0.0012862,-0.000382813,0.103991,11.2572,True,False,12.8178,160.929,0
+C3 aggregate,1.0,6.0,3.0,0.0,cylinder,step of moment,20.0,0.00133239,-0.000446145,0.109205,11.3407,True,False,12.9781,160.968,0
+C3 aggregate,1.0,6.0,3.0,0.0,cylinder,step of moment,30.0,0.00127132,-0.000210869,0.104755,10.8795,True,False,12.3612,162.458,0
+C3 aggregate,1.0,6.0,3.0,0.0,cylinder,step of moment,50.0,0.00133404,-0.000265949,0.10786,10.8796,True,False,12.3698,164.395,0
+C3 aggregate,1.0,6.0,3.0,0.0,sphere,none,0.0,0.000769791,-0.000762676,0.0,7.22432,True,False,7.87461,139.888,0
+C3 aggregate,1.0,6.0,3.0,0.0,sphere,none,5.0,0.00106251,-0.00105685,0.0,7.45299,True,False,8.09158,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.0,sphere,none,10.0,0.000797227,-0.000790682,0.0,7.24506,True,False,7.89142,143.712,0
+C3 aggregate,1.0,6.0,3.0,0.0,sphere,none,20.0,0.000775502,-3.07378e-05,0.0,7.03557,True,False,7.69057,139.339,0
+C3 aggregate,1.0,6.0,3.0,0.0,sphere,none,30.0,0.000768212,-0.00076242,0.0,7.1966,True,False,7.81102,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.0,sphere,none,50.0,0.00100241,-0.000998912,0.0,7.12235,True,False,7.71524,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.0,sphere,step of shear,0.0,5.28422e-06,3.31429e-08,0.00205232,14.1835,True,False,14.336,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.0,sphere,step of shear,5.0,0.000179794,-0.000175217,0.00103739,14.3386,True,False,14.4836,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.0,sphere,step of shear,10.0,5.78257e-06,1.65813e-06,0.00115647,14.1157,True,False,14.2963,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.0,sphere,step of shear,20.0,4.30737e-06,-1.08008e-06,0.00134243,14.0051,True,False,14.1878,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.0,sphere,step of shear,30.0,3.92907e-06,-1.46349e-06,0.00205732,14.1893,True,False,14.3629,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.0,sphere,step of shear,50.0,5.06001e-06,2.90924e-06,0.00165338,14.1475,True,False,14.3417,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.0,sphere,step of moment,0.0,0.00125399,-0.000241788,0.12338,11.5435,False,False,13.5025,191.166,0
+C3 aggregate,1.0,6.0,3.0,0.0,sphere,step of moment,5.0,0.00130186,-0.000414531,0.11589,11.3215,False,False,13.1269,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.0,sphere,step of moment,10.0,0.00133979,-0.000340065,0.116652,11.3825,False,False,13.2016,187.643,0
+C3 aggregate,1.0,6.0,3.0,0.0,sphere,step of moment,20.0,0.00128462,-4.99599e-05,0.119252,11.4362,False,False,13.2662,198.374,0
+C3 aggregate,1.0,6.0,3.0,0.0,sphere,step of moment,30.0,0.00129985,-0.000407646,0.112657,11.0026,False,False,12.7015,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.0,sphere,step of moment,50.0,0.00129698,-0.000414614,0.111905,11.0631,False,False,12.7549,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cuboid,none,0.0,0.000374029,3.00641e-06,0.0,17.1305,True,False,17.1872,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cuboid,none,5.0,1.04138e-05,1.96456e-06,0.0,16.2928,True,False,16.3411,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cuboid,none,10.0,1.48495e-05,7.03335e-06,0.0,16.9412,True,False,17.033,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cuboid,none,20.0,0.000456717,-8.81766e-06,0.0,14.449,True,False,14.4316,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cuboid,none,30.0,1.32418e-05,-4.11632e-06,0.0,12.7514,True,False,12.7734,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cuboid,none,50.0,1.85955e-05,8.83299e-06,0.0,12.2097,True,False,12.2592,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cuboid,step of shear,0.0,1.01678e-05,3.88109e-06,0.000215281,25.5881,True,False,25.6497,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cuboid,step of shear,5.0,1.72396e-05,1.41004e-05,0.000412761,24.6657,True,False,24.7317,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cuboid,step of shear,10.0,1.61013e-05,3.65161e-06,0.000495512,25.9445,True,False,25.9929,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cuboid,step of shear,20.0,1.71629e-05,5.43248e-07,0.00282471,20.5036,True,False,20.5379,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cuboid,step of shear,30.0,6.67742e-06,-3.4461e-06,0.000191121,17.9052,True,False,17.9469,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cuboid,step of shear,50.0,0.000596814,0.000590265,0.00691767,17.8593,True,False,17.9445,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cuboid,step of moment,0.0,0.000188035,0.000171772,0.00338212,23.1883,True,False,23.4098,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cuboid,step of moment,5.0,0.000523348,0.000514872,0.00635878,21.7065,True,False,22.031,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cuboid,step of moment,10.0,0.000498692,-0.000480327,0.00586699,22.9075,True,False,23.175,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cuboid,step of moment,20.0,0.00061503,-0.000612087,0.0290775,18.9992,True,False,19.7391,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cuboid,step of moment,30.0,0.000662935,-0.000662068,0.0268262,16.366,True,False,16.9702,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cuboid,step of moment,50.0,0.000624742,0.000192365,0.0281968,15.5096,True,False,16.1273,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cylinder,none,0.0,0.000594574,0.000588167,0.0,15.634,True,False,15.8832,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cylinder,none,5.0,0.000603725,-0.000221737,0.0,12.8576,True,False,13.0263,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cylinder,none,10.0,0.000711886,0.000705997,0.0,11.9108,True,False,12.0418,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cylinder,none,20.0,0.000675574,0.000660036,0.0,11.7835,True,False,11.9015,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cylinder,none,30.0,0.000583511,-0.000577402,0.0,10.1412,True,False,10.3284,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cylinder,none,50.0,7.39908e-06,5.03595e-06,0.0,10.437,True,False,10.554,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cylinder,step of shear,0.0,9.67891e-05,8.88186e-05,0.000470197,26.9431,True,False,27.2823,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cylinder,step of shear,5.0,5.86202e-06,-6.46148e-07,0.000607875,22.512,True,False,22.7321,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cylinder,step of shear,10.0,0.000181508,0.000173461,7.46709e-05,23.1245,True,False,23.3447,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cylinder,step of shear,20.0,6.16577e-06,2.74738e-06,0.000920698,21.3156,True,False,21.5407,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cylinder,step of shear,30.0,0.000337523,-0.000332904,0.000849638,17.8761,True,False,17.9979,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cylinder,step of shear,50.0,8.50917e-05,-7.58742e-05,0.000478173,18.4446,True,False,18.5954,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cylinder,step of moment,0.0,1.19294e-05,1.02598e-05,0.00144189,20.7137,True,False,20.9349,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cylinder,step of moment,5.0,7.79355e-06,6.67493e-06,0.000226634,20.0543,True,False,20.2501,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cylinder,step of moment,10.0,6.52e-06,-1.77977e-06,0.000514013,18.7483,True,False,18.9028,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cylinder,step of moment,20.0,5.8782e-06,5.82402e-07,0.000228269,17.8645,True,False,18.0207,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cylinder,step of moment,30.0,0.00109868,-2.39955e-05,0.0835495,14.0117,True,False,15.7087,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cylinder,step of moment,50.0,0.000868128,-0.000862774,0.0436576,14.9579,True,False,16.1255,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,sphere,none,0.0,0.000705286,-0.000678641,0.0,22.8267,True,False,24.0567,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,sphere,none,5.0,0.000647429,-0.000611974,0.0,20.9879,True,False,22.3264,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,sphere,none,10.0,0.000627094,-0.000619811,0.0,19.8314,True,False,20.8884,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,sphere,none,20.0,0.000648267,-0.000592415,0.0,18.2172,True,False,19.0598,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,sphere,none,30.0,0.000644107,-0.000592891,0.0,17.7306,True,False,18.543,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,sphere,none,50.0,0.000681277,-0.000636278,0.0,17.4044,True,False,17.9021,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,sphere,step of shear,0.0,2.30999e-08,-2.14813e-08,3.19817e-05,38.5967,True,False,40.0,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,sphere,step of shear,5.0,2.52456e-08,-2.29152e-08,3.35045e-05,38.5646,True,False,40.0,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,sphere,step of shear,10.0,5.27781e-05,-1.63463e-06,0.000569927,37.4375,True,False,38.8547,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,sphere,step of shear,20.0,4.99833e-05,-3.62278e-06,9.49927e-05,34.0194,True,False,35.2477,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,sphere,step of shear,30.0,5.5675e-05,3.55799e-05,0.000237711,33.6074,True,False,34.7595,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,sphere,step of shear,50.0,6.39099e-05,-8.35922e-06,0.000767232,33.3423,True,False,34.5027,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,sphere,step of moment,0.0,1.13763e-05,-5.40856e-06,0.00252284,34.9811,True,False,36.3084,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,sphere,step of moment,5.0,9.4046e-06,-3.93359e-06,0.00301169,29.6746,True,False,30.7308,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,sphere,step of moment,10.0,1.9095e-05,-1.11279e-06,0.000869202,28.8974,True,False,29.8167,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,sphere,step of moment,20.0,4.30284e-05,-8.7345e-06,0.000584202,26.1228,True,False,26.8519,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,sphere,step of moment,30.0,3.58326e-05,-2.59344e-05,0.00109535,25.2525,True,False,25.9308,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,sphere,step of moment,50.0,2.94634e-05,-1.80089e-05,0.000861648,25.2846,True,False,25.9443,200.0,0
+C3 distributed,0.6,6.0,3.0,0.0,cuboid,none,0.0,0.00280393,7.99328e-05,0.0,3.77143,True,False,5.98252,8.68046,0
+C3 distributed,0.6,6.0,3.0,0.0,cuboid,none,5.0,0.00290663,-9.07218e-05,0.0,3.90998,True,False,6.10056,163.183,0
+C3 distributed,0.6,6.0,3.0,0.0,cuboid,none,10.0,0.00141121,-0.000417554,0.0,5.78953,True,False,6.6568,200.0,0
+C3 distributed,0.6,6.0,3.0,0.0,cuboid,none,20.0,0.00268149,0.000420111,0.0,4.09978,True,False,5.98102,170.282,0
+C3 distributed,0.6,6.0,3.0,0.0,cuboid,none,30.0,0.00313714,0.000298726,0.0,3.66336,True,False,5.98181,113.171,0
+C3 distributed,0.6,6.0,3.0,0.0,cuboid,none,50.0,0.00277211,0.000381522,0.0,4.08185,True,False,5.98291,182.964,0
+C3 distributed,0.6,6.0,3.0,0.0,cuboid,step of shear,0.0,0.00112615,-0.00110433,0.00387495,7.98712,False,False,7.94788,190.175,0
+C3 distributed,0.6,6.0,3.0,0.0,cuboid,step of shear,5.0,4.29991e-06,9.37309e-07,0.00330102,8.00591,True,False,8.01227,196.508,0
+C3 distributed,0.6,6.0,3.0,0.0,cuboid,step of shear,10.0,0.00113246,0.00112467,0.012766,8.75526,True,False,8.8017,200.0,0
+C3 distributed,0.6,6.0,3.0,0.0,cuboid,step of shear,20.0,5.29285e-06,-2.97711e-06,0.003533,7.8705,False,False,7.86818,198.985,0
+C3 distributed,0.6,6.0,3.0,0.0,cuboid,step of shear,30.0,6.60541e-06,-5.75176e-06,7.78125e-05,7.89759,False,False,7.91154,192.015,0
+C3 distributed,0.6,6.0,3.0,0.0,cuboid,step of shear,50.0,8.31394e-06,5.13755e-06,0.00376353,8.02523,False,False,8.02272,200.0,0
+C3 distributed,0.6,6.0,3.0,0.0,cuboid,step of moment,0.0,0.00117566,-0.00116674,0.0180741,8.15583,False,False,8.31422,60.9189,0
+C3 distributed,0.6,6.0,3.0,0.0,cuboid,step of moment,5.0,1.07676e-05,7.33118e-06,0.00202987,7.91041,False,False,7.98402,163.183,0
+C3 distributed,0.6,6.0,3.0,0.0,cuboid,step of moment,10.0,0.00139705,-0.00139207,0.0219765,6.80127,False,False,7.04976,200.0,0
+C3 distributed,0.6,6.0,3.0,0.0,cuboid,step of moment,20.0,0.00112718,8.64542e-06,0.0292726,7.77186,False,False,7.99625,170.282,0
+C3 distributed,0.6,6.0,3.0,0.0,cuboid,step of moment,30.0,1.58765e-05,1.27584e-05,0.00471904,7.8064,False,False,7.80911,113.171,0
+C3 distributed,0.6,6.0,3.0,0.0,cuboid,step of moment,50.0,0.0011212,0.00111849,0.00793418,7.9645,False,False,7.9747,182.964,0
+C3 distributed,0.6,6.0,3.0,0.0,cylinder,none,0.0,0.00287073,0.00022572,0.0,4.01608,True,False,5.98259,21.691,0
+C3 distributed,0.6,6.0,3.0,0.0,cylinder,none,5.0,0.00331582,-0.000455649,0.0,3.60448,True,False,5.98323,8.44514,0
+C3 distributed,0.6,6.0,3.0,0.0,cylinder,none,10.0,0.00300637,-0.000464006,0.0,3.56528,True,False,5.98253,8.75881,0
+C3 distributed,0.6,6.0,3.0,0.0,cylinder,none,20.0,0.00284719,-0.000444311,0.0,3.87067,True,False,5.98242,8.74651,0
+C3 distributed,0.6,6.0,3.0,0.0,cylinder,none,30.0,0.00292155,-0.000739397,0.0,3.66928,True,False,5.98287,8.56912,0
+C3 distributed,0.6,6.0,3.0,0.0,cylinder,none,50.0,0.00302945,-0.000170432,0.0,3.45444,True,False,5.98278,8.5295,0
+C3 distributed,0.6,6.0,3.0,0.0,cylinder,step of shear,0.0,4.30831e-06,-8.69904e-07,0.00170909,8.32144,True,False,8.33018,200.0,0
+C3 distributed,0.6,6.0,3.0,0.0,cylinder,step of shear,5.0,5.4092e-06,3.29376e-06,0.0037436,7.48612,False,False,7.4797,170.109,0
+C3 distributed,0.6,6.0,3.0,0.0,cylinder,step of shear,10.0,5.52924e-06,-9.86361e-07,0.00304216,7.32883,False,False,7.33204,163.358,0
+C3 distributed,0.6,6.0,3.0,0.0,cylinder,step of shear,20.0,5.7488e-06,-2.19008e-06,5.59523e-05,7.88354,False,False,7.90312,184.423,0
+C3 distributed,0.6,6.0,3.0,0.0,cylinder,step of shear,30.0,0.0012069,-0.00120229,0.0175382,7.48218,False,False,7.59798,161.038,0
+C3 distributed,0.6,6.0,3.0,0.0,cylinder,step of shear,50.0,0.00164084,-0.00164004,0.029088,7.36812,False,False,7.57624,150.865,0
+C3 distributed,0.6,6.0,3.0,0.0,cylinder,step of moment,0.0,0.00118733,-4.8899e-05,0.0887369,7.47223,False,False,8.23992,65.5119,0
+C3 distributed,0.6,6.0,3.0,0.0,cylinder,step of moment,5.0,0.00121259,-7.35114e-05,0.083277,7.53154,False,False,8.32277,52.5049,0
+C3 distributed,0.6,6.0,3.0,0.0,cylinder,step of moment,10.0,0.00159778,-0.000315647,0.0832626,7.53202,False,False,8.31415,54.7689,0
+C3 distributed,0.6,6.0,3.0,0.0,cylinder,step of moment,20.0,0.00158837,-0.000418526,0.0861341,7.72318,False,False,8.5116,63.5823,0
+C3 distributed,0.6,6.0,3.0,0.0,cylinder,step of moment,30.0,0.00165049,-0.000442148,0.0855994,7.61179,False,False,8.40998,61.1283,0
+C3 distributed,0.6,6.0,3.0,0.0,cylinder,step of moment,50.0,0.00184934,-0.000697295,0.0877641,7.44111,False,False,8.16558,58.2801,0
+C3 distributed,0.6,6.0,3.0,0.0,sphere,none,0.0,0.000742195,-0.000184189,0.0,7.35967,True,False,7.76727,200.0,0
+C3 distributed,0.6,6.0,3.0,0.0,sphere,none,5.0,0.000766309,-2.61601e-05,0.0,7.10975,True,False,7.60675,200.0,0
+C3 distributed,0.6,6.0,3.0,0.0,sphere,none,10.0,0.00076073,-0.000755046,0.0,7.01073,True,False,7.414,200.0,0
+C3 distributed,0.6,6.0,3.0,0.0,sphere,none,20.0,0.00079948,-0.00079586,0.0,6.79242,True,False,7.19971,200.0,0
+C3 distributed,0.6,6.0,3.0,0.0,sphere,none,30.0,0.00109759,-0.00109473,0.0,6.75016,True,False,7.25961,200.0,0
+C3 distributed,0.6,6.0,3.0,0.0,sphere,none,50.0,0.00113501,-0.000345108,0.0,6.49939,True,False,7.29357,200.0,0
+C3 distributed,0.6,6.0,3.0,0.0,sphere,step of shear,0.0,4.31532e-06,-3.97929e-06,0.00112347,11.3041,True,False,11.3518,200.0,0
+C3 distributed,0.6,6.0,3.0,0.0,sphere,step of shear,5.0,7.01108e-05,6.39576e-05,0.000488882,10.7342,True,False,10.7413,200.0,0
+C3 distributed,0.6,6.0,3.0,0.0,sphere,step of shear,10.0,2.64424e-06,-1.19001e-06,0.000786,10.4336,True,False,10.4737,200.0,0
+C3 distributed,0.6,6.0,3.0,0.0,sphere,step of shear,20.0,0.000518146,0.000513495,0.000269118,10.3421,True,False,10.348,200.0,0
+C3 distributed,0.6,6.0,3.0,0.0,sphere,step of shear,30.0,4.17509e-06,-3.5833e-06,0.000163271,10.1646,True,False,10.2082,200.0,0
+C3 distributed,0.6,6.0,3.0,0.0,sphere,step of shear,50.0,0.000335487,-0.000334099,0.000663812,10.0175,True,False,10.0341,200.0,0
+C3 distributed,0.6,6.0,3.0,0.0,sphere,step of moment,0.0,0.000728445,-0.000723738,0.0143709,7.97651,False,False,8.15497,200.0,0
+C3 distributed,0.6,6.0,3.0,0.0,sphere,step of moment,5.0,0.000168478,-0.000137364,0.0136513,8.20939,False,False,8.36168,200.0,0
+C3 distributed,0.6,6.0,3.0,0.0,sphere,step of moment,10.0,0.00100048,-0.000996422,0.0142532,8.09478,False,False,8.23049,200.0,0
+C3 distributed,0.6,6.0,3.0,0.0,sphere,step of moment,20.0,0.00096932,-0.000968877,0.0250504,8.0449,False,False,8.26934,200.0,0
+C3 distributed,0.6,6.0,3.0,0.0,sphere,step of moment,30.0,0.00110683,-0.00109278,0.0374272,7.85452,False,False,8.25056,200.0,0
+C3 distributed,0.6,6.0,3.0,0.0,sphere,step of moment,50.0,0.00100579,-3.12348e-05,0.0489902,7.8192,False,False,8.31007,200.0,0
+C3 aggregate,0.5,6.0,6.0,0.0,cylinder,none,10.0,0.000249248,-0.000237869,0.0,17.2582,True,False,17.873,200.0,0
+C3 aggregate,0.5,6.0,6.0,0.0,cylinder,step of shear,10.0,1.64765e-05,-1.14764e-05,0.000608112,31.7537,True,False,32.2164,200.0,0
+C3 aggregate,0.5,6.0,6.0,0.0,cylinder,ramp of shear,10.0,0.000360662,-5.42655e-05,0.0,36.8803,True,False,40.0,200.0,0
+C3 aggregate,0.5,6.0,6.0,0.0,cylinder,step of moment,10.0,0.000756366,-0.000741054,0.0389747,22.4152,True,False,23.9139,200.0,0
+C3 aggregate,0.5,6.0,6.0,0.0,cylinder,ramp of moment,10.0,0.00080049,-0.00040543,0.0,24.0752,True,False,25.8453,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cylinder,none,10.0,0.000555627,-6.25634e-05,0.0,17.2076,True,False,17.8417,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cylinder,step of shear,10.0,9.79717e-06,-5.85396e-06,0.000930085,31.736,True,False,32.2044,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cylinder,ramp of shear,10.0,0.000346125,-4.37594e-05,0.0,36.8771,True,False,40.0,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cylinder,step of moment,10.0,0.000723566,-9.76376e-05,0.0404051,22.434,True,False,23.9709,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.0,cylinder,ramp of moment,10.0,0.000804158,-0.000354173,0.0,24.0789,True,False,25.8403,200.0,0
+C3 aggregate,0.5,10.0,10.0,0.0,cylinder,none,10.0,1.87202e-05,-1.09057e-05,0.0,16.6944,True,False,17.2121,200.0,0
+C3 aggregate,0.5,10.0,10.0,0.0,cylinder,step of shear,10.0,1.46503e-05,-1.17869e-05,0.000623594,31.7088,True,False,32.1618,200.0,0
+C3 aggregate,0.5,10.0,10.0,0.0,cylinder,ramp of shear,10.0,0.000309249,-3.14204e-05,0.0,36.8099,True,False,40.0,200.0,0
+C3 aggregate,0.5,10.0,10.0,0.0,cylinder,step of moment,10.0,0.000718356,-1.21902e-05,0.036059,22.2031,True,False,23.5626,200.0,0
+C3 aggregate,0.5,10.0,10.0,0.0,cylinder,ramp of moment,10.0,0.000728336,-0.000258559,0.0,24.0965,True,False,25.9388,200.0,0
+C3 aggregate,0.5,10.0,3.0,0.0,cylinder,none,10.0,0.000551808,2.78028e-05,0.0,16.6853,True,False,17.1924,200.0,0
+C3 aggregate,0.5,10.0,3.0,0.0,cylinder,step of shear,10.0,1.35232e-05,-1.04241e-05,0.000851075,31.7146,True,False,32.1767,200.0,0
+C3 aggregate,0.5,10.0,3.0,0.0,cylinder,ramp of shear,10.0,0.000328056,-5.89936e-05,0.0,36.8062,True,False,40.0,200.0,0
+C3 aggregate,0.5,10.0,3.0,0.0,cylinder,step of moment,10.0,0.000722145,-1.25291e-05,0.0331311,22.2443,True,False,23.5642,200.0,0
+C3 aggregate,0.5,10.0,3.0,0.0,cylinder,ramp of moment,10.0,0.00078694,-0.000326124,0.0,24.089,True,False,25.9278,200.0,0
+C3 aggregate,0.5,6.0,6.0,0.05,cylinder,none,10.0,0.000877695,0.000184469,0.0,18.3615,True,False,19.9684,200.0,0
+C3 aggregate,0.5,6.0,6.0,0.05,cylinder,step of shear,10.0,0.000280584,0.000243451,0.00834015,32.7188,True,False,33.5789,200.0,0
+C3 aggregate,0.5,6.0,6.0,0.05,cylinder,ramp of shear,10.0,0.00142455,-0.000787866,0.0,38.7945,True,False,40.0,200.0,0
+C3 aggregate,0.5,6.0,6.0,0.05,cylinder,step of moment,10.0,0.000991967,0.000259373,0.0767051,23.6162,True,False,26.371,200.0,0
+C3 aggregate,0.5,6.0,6.0,0.05,cylinder,ramp of moment,10.0,0.0013501,3.44594e-05,0.0,25.4438,True,False,27.0676,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.05,cylinder,none,10.0,0.000888161,0.000382479,0.0,18.3692,True,False,19.9087,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.05,cylinder,step of shear,10.0,0.000759145,0.000694722,0.00731579,32.704,True,False,33.5803,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.05,cylinder,ramp of shear,10.0,0.00141286,-0.000751163,0.0,38.7875,True,False,40.0,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.05,cylinder,step of moment,10.0,0.00103878,-0.000279446,0.0777157,23.6358,True,False,26.4263,200.0,0
+C3 aggregate,0.5,6.0,3.0,0.05,cylinder,ramp of moment,10.0,0.00135427,0.000138768,0.0,25.3722,True,False,27.1482,200.0,0
+C3 aggregate,0.5,10.0,10.0,0.05,cylinder,none,10.0,0.000873494,0.000143294,0.0,17.9464,True,False,19.547,200.0,0
+C3 aggregate,0.5,10.0,10.0,0.05,cylinder,step of shear,10.0,0.00032569,0.000319658,0.00865577,32.487,True,False,33.2983,200.0,0
+C3 aggregate,0.5,10.0,10.0,0.05,cylinder,ramp of shear,10.0,0.00120298,-0.000368937,0.0,38.7916,True,False,40.0,200.0,0
+C3 aggregate,0.5,10.0,10.0,0.05,cylinder,step of moment,10.0,0.000985854,0.000395084,0.0727731,23.5092,True,False,26.1353,200.0,0
+C3 aggregate,0.5,10.0,10.0,0.05,cylinder,ramp of moment,10.0,0.00123097,0.000164211,0.0,25.3809,True,False,26.9813,200.0,0
+C3 aggregate,0.5,10.0,3.0,0.05,cylinder,none,10.0,0.000874689,0.000115276,0.0,17.9473,True,False,19.4092,200.0,0
+C3 aggregate,0.5,10.0,3.0,0.05,cylinder,step of shear,10.0,0.000226955,0.00021381,0.00919556,32.5323,True,False,33.3819,200.0,0
+C3 aggregate,0.5,10.0,3.0,0.05,cylinder,ramp of shear,10.0,0.00110934,-0.000265404,0.0,38.788,True,False,40.0,200.0,0
+C3 aggregate,0.5,10.0,3.0,0.05,cylinder,step of moment,10.0,0.000758997,-3.40883e-05,0.0739598,23.4909,True,False,26.1638,200.0,0
+C3 aggregate,0.5,10.0,3.0,0.05,cylinder,ramp of moment,10.0,0.0013128,-6.48358e-05,0.0,25.344,True,False,27.0693,200.0,0
+C3 aggregate,1.0,6.0,6.0,0.0,cylinder,none,10.0,0.00111153,-0.00110714,0.0,7.18145,True,False,7.85392,85.7532,0
+C3 aggregate,1.0,6.0,6.0,0.0,cylinder,step of shear,10.0,0.000866272,0.000859251,0.00839971,14.1428,True,False,14.3096,200.0,0
+C3 aggregate,1.0,6.0,6.0,0.0,cylinder,ramp of shear,10.0,0.000868598,-0.000163553,0.0,15.6775,True,False,17.1004,85.7532,0
+C3 aggregate,1.0,6.0,6.0,0.0,cylinder,step of moment,10.0,0.00123782,-0.000342003,0.108387,11.2638,True,False,12.8807,161.931,0
+C3 aggregate,1.0,6.0,6.0,0.0,cylinder,ramp of moment,10.0,0.00132475,-0.000364169,0.0,12.2749,True,False,13.1197,85.7532,0
+C3 aggregate,1.0,6.0,3.0,0.0,cylinder,none,10.0,0.00109777,-0.000333987,0.0,7.17364,True,False,7.85853,160.929,0
+C3 aggregate,1.0,6.0,3.0,0.0,cylinder,step of shear,10.0,5.40586e-06,1.11722e-06,0.0014727,14.178,True,False,14.284,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.0,cylinder,ramp of shear,10.0,0.000931827,-0.000188205,0.0,15.6821,True,False,17.1018,160.929,0
+C3 aggregate,1.0,6.0,3.0,0.0,cylinder,step of moment,10.0,0.0012862,-0.000382813,0.103991,11.2572,True,False,12.8178,160.929,0
+C3 aggregate,1.0,6.0,3.0,0.0,cylinder,ramp of moment,10.0,0.00130483,-0.000322779,0.0,12.2783,True,False,13.1257,160.929,0
+C3 aggregate,1.0,10.0,10.0,0.0,cylinder,none,10.0,0.000570756,0.000570161,0.0,9.89493,True,False,10.0,0.0,0
+C3 aggregate,1.0,10.0,10.0,0.0,cylinder,step of shear,10.0,7.04024e-06,6.08744e-06,0.00290502,13.8054,True,False,13.9274,200.0,0
+C3 aggregate,1.0,10.0,10.0,0.0,cylinder,ramp of shear,10.0,0.000885333,-0.000114043,0.0,15.6583,True,False,17.0517,53.5941,0
+C3 aggregate,1.0,10.0,10.0,0.0,cylinder,step of moment,10.0,0.00131413,-0.000349062,0.146286,11.3151,True,False,13.4544,200.0,0
+C3 aggregate,1.0,10.0,10.0,0.0,cylinder,ramp of moment,10.0,0.00133509,-0.00037988,0.0,12.2962,True,False,13.1477,59.59,0
+C3 aggregate,1.0,10.0,3.0,0.0,cylinder,none,10.0,0.00131979,-0.000557943,0.0,7.20431,True,False,9.96505,17.4329,0
+C3 aggregate,1.0,10.0,3.0,0.0,cylinder,step of shear,10.0,5.59811e-06,-1.15671e-06,0.00174213,14.3634,True,False,14.4493,200.0,0
+C3 aggregate,1.0,10.0,3.0,0.0,cylinder,ramp of shear,10.0,0.000948382,-0.000225812,0.0,15.6597,True,False,17.0456,61.4501,0
+C3 aggregate,1.0,10.0,3.0,0.0,cylinder,step of moment,10.0,0.00127304,-0.000378067,0.117496,11.2322,True,False,12.9371,177.87,0
+C3 aggregate,1.0,10.0,3.0,0.0,cylinder,ramp of moment,10.0,0.001395,-0.000452985,0.0,12.2777,True,False,13.1325,61.8823,0
+C3 aggregate,1.0,6.0,6.0,0.05,cylinder,none,10.0,0.0017694,-0.00100231,0.0,7.8852,True,False,11.6,200.0,0
+C3 aggregate,1.0,6.0,6.0,0.05,cylinder,step of shear,10.0,0.000897568,-0.000335862,0.0678587,13.9715,True,False,15.3967,200.0,0
+C3 aggregate,1.0,6.0,6.0,0.05,cylinder,ramp of shear,10.0,0.00144133,5.78016e-06,0.0,16.5269,True,False,18.2362,200.0,0
+C3 aggregate,1.0,6.0,6.0,0.05,cylinder,step of moment,10.0,0.00192958,-0.000295039,0.290031,12.0432,True,False,16.5632,200.0,0
+C3 aggregate,1.0,6.0,6.0,0.05,cylinder,ramp of moment,10.0,0.00272221,-0.000918901,0.0,12.7966,True,False,13.7445,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.05,cylinder,none,10.0,0.00170087,-0.000450208,0.0,7.79317,True,False,11.2238,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.05,cylinder,step of shear,10.0,0.000903951,-0.000103091,0.0553137,14.0597,True,False,15.2852,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.05,cylinder,ramp of shear,10.0,0.00147008,6.67714e-05,0.0,16.5093,True,False,18.1864,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.05,cylinder,step of moment,10.0,0.00196131,-0.000348907,0.290605,12.0242,True,False,16.494,200.0,0
+C3 aggregate,1.0,6.0,3.0,0.05,cylinder,ramp of moment,10.0,0.00245795,-0.000945126,0.0,12.7821,True,False,13.727,200.0,0
+C3 aggregate,1.0,10.0,10.0,0.05,cylinder,none,10.0,3.10287e-08,-8.49703e-09,0.0,9.95991,True,False,14.0,200.0,0
+C3 aggregate,1.0,10.0,10.0,0.05,cylinder,step of shear,10.0,0.00100302,-0.000118076,0.0947071,14.387,True,False,16.4,200.0,0
+C3 aggregate,1.0,10.0,10.0,0.05,cylinder,ramp of shear,10.0,0.00171547,-0.000435732,0.0,16.4987,True,False,17.9987,200.0,0
+C3 aggregate,1.0,10.0,10.0,0.05,cylinder,step of moment,10.0,0.0020808,-0.000184331,0.349915,12.1742,True,False,17.6,200.0,0
+C3 aggregate,1.0,10.0,10.0,0.05,cylinder,ramp of moment,10.0,0.00258937,-0.00107855,0.0,12.8066,True,False,14.0,200.0,0
+C3 aggregate,1.0,10.0,3.0,0.05,cylinder,none,10.0,0.00214373,-0.000875013,0.0,7.85055,True,False,13.7088,200.0,0
+C3 aggregate,1.0,10.0,3.0,0.05,cylinder,step of shear,10.0,0.0010757,-0.00103499,0.0562408,14.2522,True,False,15.4905,200.0,0
+C3 aggregate,1.0,10.0,3.0,0.05,cylinder,ramp of shear,10.0,0.00162574,-0.00028069,0.0,16.5019,True,False,17.9959,200.0,0
+C3 aggregate,1.0,10.0,3.0,0.05,cylinder,step of moment,10.0,0.00201652,-0.000399969,0.321889,12.1008,True,False,17.0443,200.0,0
+C3 aggregate,1.0,10.0,3.0,0.05,cylinder,ramp of moment,10.0,0.00272913,-0.00126132,0.0,12.84,True,False,13.7782,200.0,0
+C3 distributed,0.3,6.0,6.0,0.0,cylinder,none,10.0,5.35517e-05,-4.63504e-05,0.0,12.4093,True,False,12.5229,200.0,0
+C3 distributed,0.3,6.0,6.0,0.0,cylinder,step of shear,10.0,0.000283025,-5.05963e-05,0.00127031,22.2691,True,False,22.497,200.0,0
+C3 distributed,0.3,6.0,6.0,0.0,cylinder,ramp of shear,10.0,0.000349366,6.85346e-05,0.0,24.5733,True,False,26.6341,200.0,0
+C3 distributed,0.3,6.0,6.0,0.0,cylinder,step of moment,10.0,8.88993e-06,7.6169e-06,0.00118429,19.2056,True,False,19.4101,200.0,0
+C3 distributed,0.3,6.0,6.0,0.0,cylinder,ramp of moment,10.0,0.000895737,-0.000200982,0.0,17.1923,True,False,18.1851,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cylinder,none,10.0,0.000711886,0.000705997,0.0,11.9108,True,False,12.0418,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cylinder,step of shear,10.0,0.000181508,0.000173461,7.46709e-05,23.1245,True,False,23.3447,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cylinder,ramp of shear,10.0,0.000369858,-8.16667e-05,0.0,23.9807,True,False,26.0692,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cylinder,step of moment,10.0,6.52e-06,-1.77977e-06,0.000514013,18.7483,True,False,18.9028,200.0,0
+C3 distributed,0.3,6.0,3.0,0.0,cylinder,ramp of moment,10.0,0.000982158,-0.000345682,0.0,16.7693,True,False,17.7801,200.0,0
+C3 distributed,0.3,10.0,10.0,0.0,cylinder,none,10.0,5.53775e-05,2.55829e-05,0.0,30.9072,True,False,31.2734,200.0,0
+C3 distributed,0.3,10.0,10.0,0.0,cylinder,step of shear,10.0,5.75133e-07,5.71009e-07,0.000115232,39.471,True,False,40.0,200.0,0
+C3 distributed,0.3,10.0,10.0,0.0,cylinder,ramp of shear,10.0,1.03639e-06,-7.76573e-07,0.0,39.4625,True,False,40.0,200.0,0
+C3 distributed,0.3,10.0,10.0,0.0,cylinder,step of moment,10.0,0.000128634,9.54976e-05,0.00159229,39.1021,True,False,39.7149,200.0,0
+C3 distributed,0.3,10.0,10.0,0.0,cylinder,ramp of moment,10.0,0.000321111,-7.01496e-05,0.0,39.3571,True,False,40.0,200.0,0
+C3 distributed,0.3,10.0,3.0,0.0,cylinder,none,10.0,9.95253e-05,8.02119e-05,0.0,30.3891,True,False,30.7516,200.0,0
+C3 distributed,0.3,10.0,3.0,0.0,cylinder,step of shear,10.0,6.06453e-07,6.0174e-07,0.000115766,39.4695,True,False,40.0,200.0,0
+C3 distributed,0.3,10.0,3.0,0.0,cylinder,ramp of shear,10.0,2.02916e-06,-1.75462e-06,0.0,39.4604,True,False,40.0,200.0,0
+C3 distributed,0.3,10.0,3.0,0.0,cylinder,step of moment,10.0,0.00016225,0.000148385,0.00274373,38.389,True,False,39.0368,200.0,0
+C3 distributed,0.3,10.0,3.0,0.0,cylinder,ramp of moment,10.0,0.000288486,-1.99668e-05,0.0,39.2014,True,False,40.0,200.0,0
+C3 distributed,0.3,6.0,6.0,0.05,cylinder,none,10.0,0.000998714,-0.000976895,0.0,13.4564,True,False,15.0513,200.0,0
+C3 distributed,0.3,6.0,6.0,0.05,cylinder,step of shear,10.0,0.000723622,-0.000711112,0.00959135,23.8718,True,False,24.4702,200.0,0
+C3 distributed,0.3,6.0,6.0,0.05,cylinder,ramp of shear,10.0,0.000958985,3.2632e-05,0.0,26.3624,True,False,28.4685,200.0,0
+C3 distributed,0.3,6.0,6.0,0.05,cylinder,step of moment,10.0,0.00108324,-0.00023557,0.0968653,19.3316,True,False,22.0222,200.0,0
+C3 distributed,0.3,6.0,6.0,0.05,cylinder,ramp of moment,10.0,0.00143132,0.000365431,0.0,18.5123,True,False,19.7143,200.0,0
+C3 distributed,0.3,6.0,3.0,0.05,cylinder,none,10.0,0.00101629,-0.000677064,0.0,13.3073,True,False,14.8738,200.0,0
+C3 distributed,0.3,6.0,3.0,0.05,cylinder,step of shear,10.0,0.000527856,-0.000170673,0.00351949,22.9677,True,False,23.3288,200.0,0
+C3 distributed,0.3,6.0,3.0,0.05,cylinder,ramp of shear,10.0,0.00106669,-0.000183753,0.0,26.0126,True,False,27.9301,200.0,0
+C3 distributed,0.3,6.0,3.0,0.05,cylinder,step of moment,10.0,0.00104378,-0.000300065,0.0812813,19.3883,True,False,21.6501,200.0,0
+C3 distributed,0.3,6.0,3.0,0.05,cylinder,ramp of moment,10.0,0.00138355,0.000121889,0.0,18.237,True,False,19.314,200.0,0
+C3 distributed,0.3,10.0,10.0,0.05,cylinder,none,10.0,0.000577535,-0.000450874,0.0,38.0279,True,False,39.1824,200.0,0
+C3 distributed,0.3,10.0,10.0,0.05,cylinder,step of shear,10.0,9.34683e-10,-3.09655e-11,9.55659e-05,39.5004,True,False,40.0,200.0,0
+C3 distributed,0.3,10.0,10.0,0.05,cylinder,ramp of shear,10.0,9.33756e-08,-9.16776e-08,0.0,39.5065,True,False,40.0,200.0,0
+C3 distributed,0.3,10.0,10.0,0.05,cylinder,step of moment,10.0,7.34431e-07,7.31495e-07,0.000121939,39.5092,True,False,40.0,200.0,0
+C3 distributed,0.3,10.0,10.0,0.05,cylinder,ramp of moment,10.0,1.24958e-05,-1.23547e-05,0.0,39.5018,True,False,40.0,200.0,0
+C3 distributed,0.3,10.0,3.0,0.05,cylinder,none,10.0,0.000491254,-7.40981e-05,0.0,35.4951,True,False,37.4265,200.0,0
+C3 distributed,0.3,10.0,3.0,0.05,cylinder,step of shear,10.0,5.90749e-07,5.88396e-07,0.000109668,39.4967,True,False,40.0,200.0,0
+C3 distributed,0.3,10.0,3.0,0.05,cylinder,ramp of shear,10.0,2.05241e-07,-1.70609e-07,0.0,39.4929,True,False,40.0,200.0,0
+C3 distributed,0.3,10.0,3.0,0.05,cylinder,step of moment,10.0,8.04908e-07,8.03397e-07,0.000111583,39.5007,True,False,40.0,200.0,0
+C3 distributed,0.3,10.0,3.0,0.05,cylinder,ramp of moment,10.0,0.000238022,-0.000236122,0.0,39.4817,True,False,40.0,200.0,0
+C3 distributed,0.6,6.0,6.0,0.0,cylinder,none,10.0,0.00085772,2.42511e-05,0.0,6.0321,True,False,6.0,0.0,0
+C3 distributed,0.6,6.0,6.0,0.0,cylinder,step of shear,10.0,6.67511e-06,-6.36616e-06,0.000988399,8.54294,True,False,8.56489,186.972,0
+C3 distributed,0.6,6.0,6.0,0.0,cylinder,ramp of shear,10.0,0.00164257,-0.000280193,0.0,8.77504,True,False,9.49076,18.5752,0
+C3 distributed,0.6,6.0,6.0,0.0,cylinder,step of moment,10.0,0.00116546,-0.000943178,0.0476071,6.9413,False,False,7.37254,68.8256,0
+C3 distributed,0.6,6.0,6.0,0.0,cylinder,ramp of moment,10.0,0.00214045,0.000320672,0.0,7.14234,False,False,7.72412,22.4649,0
+C3 distributed,0.6,6.0,3.0,0.0,cylinder,none,10.0,0.00300637,-0.000464006,0.0,3.56528,True,False,5.98253,8.75881,0
+C3 distributed,0.6,6.0,3.0,0.0,cylinder,step of shear,10.0,5.52924e-06,-9.86361e-07,0.00304216,7.32883,False,False,7.33204,163.358,0
+C3 distributed,0.6,6.0,3.0,0.0,cylinder,ramp of shear,10.0,0.0021446,-0.000647592,0.0,7.63382,True,False,8.27304,18.58,0
+C3 distributed,0.6,6.0,3.0,0.0,cylinder,step of moment,10.0,0.00159778,-0.000315647,0.0832626,7.53202,False,False,8.31415,54.7689,0
+C3 distributed,0.6,6.0,3.0,0.0,cylinder,ramp of moment,10.0,0.00314282,-0.000888379,0.0,6.82126,False,False,7.39386,18.3419,0
+C3 distributed,0.6,10.0,10.0,0.0,cylinder,none,10.0,0.000601319,-0.00059409,0.0,9.94904,True,False,10.4672,193.107,0
+C3 distributed,0.6,10.0,10.0,0.0,cylinder,step of shear,10.0,4.04558e-06,3.7736e-06,0.00168771,11.1053,True,False,11.1657,200.0,0
+C3 distributed,0.6,10.0,10.0,0.0,cylinder,ramp of shear,10.0,0.000578919,-0.000173846,0.0,20.8129,True,False,22.5282,193.107,0
+C3 distributed,0.6,10.0,10.0,0.0,cylinder,step of moment,10.0,0.000740701,0.0007406,0.0,10.0146,True,False,10.4672,193.107,0
+C3 distributed,0.6,10.0,10.0,0.0,cylinder,ramp of moment,10.0,0.000319056,0.00030946,0.0,9.92399,True,False,10.4672,193.107,0
+C3 distributed,0.6,10.0,3.0,0.0,cylinder,none,10.0,0.000852125,-0.000841611,0.0,9.7103,True,False,10.4044,200.0,0
+C3 distributed,0.6,10.0,3.0,0.0,cylinder,step of shear,10.0,5.41729e-06,2.00166e-06,0.00316064,11.0429,True,False,11.1039,200.0,0
+C3 distributed,0.6,10.0,3.0,0.0,cylinder,ramp of shear,10.0,0.00074514,-0.000214856,0.0,18.5115,True,False,20.1673,200.0,0
+C3 distributed,0.6,10.0,3.0,0.0,cylinder,step of moment,10.0,0.0027976,-6.63549e-05,0.0,6.66809,True,False,10.4044,200.0,0
+C3 distributed,0.6,10.0,3.0,0.0,cylinder,ramp of moment,10.0,0.00220001,-1.1157e-05,0.0,8.44627,True,False,10.4044,200.0,0
+C3 distributed,0.6,6.0,6.0,0.05,cylinder,none,10.0,0.00203999,-0.00112881,0.0,6.01258,True,False,9.2,200.0,0
+C3 distributed,0.6,6.0,6.0,0.05,cylinder,step of shear,10.0,0.00159645,-0.000337171,0.163144,10.3007,True,False,12.5674,200.0,0
+C3 distributed,0.6,6.0,6.0,0.05,cylinder,ramp of shear,10.0,0.00161297,-4.17426e-05,0.0,10.4766,True,False,11.3278,200.0,0
+C3 distributed,0.6,6.0,6.0,0.05,cylinder,step of moment,10.0,0.00203975,-0.000345907,0.233845,7.90725,False,False,10.2028,200.0,0
+C3 distributed,0.6,6.0,6.0,0.05,cylinder,ramp of moment,10.0,0.00270644,-0.00035448,0.0,7.78106,True,False,9.2,200.0,0
+C3 distributed,0.6,6.0,3.0,0.05,cylinder,none,10.0,0.00202371,-0.000658833,0.0,5.7758,True,False,9.14307,200.0,0
+C3 distributed,0.6,6.0,3.0,0.05,cylinder,step of shear,10.0,0.00156338,-0.000242889,0.143555,10.318,True,False,12.3435,200.0,0
+C3 distributed,0.6,6.0,3.0,0.05,cylinder,ramp of shear,10.0,0.00156559,-0.000213325,0.0,10.3568,True,False,11.2071,200.0,0
+C3 distributed,0.6,6.0,3.0,0.05,cylinder,step of moment,10.0,0.00209588,-0.00047671,0.245979,8.1623,False,False,10.6696,200.0,0
+C3 distributed,0.6,6.0,3.0,0.05,cylinder,ramp of moment,10.0,0.00323676,-0.0010108,0.0,7.83027,False,False,9.14307,200.0,0
+C3 distributed,0.6,10.0,10.0,0.05,cylinder,none,10.0,0.00119103,-0.000774621,0.0,12.1272,True,False,15.2,200.0,0
+C3 distributed,0.6,10.0,10.0,0.05,cylinder,step of shear,10.0,0.000791098,-0.000776843,0.0405557,16.0714,True,False,17.1222,200.0,0
+C3 distributed,0.6,10.0,10.0,0.05,cylinder,ramp of shear,10.0,0.000876925,0.000119626,0.0,25.5028,True,False,27.4321,200.0,0
+C3 distributed,0.6,10.0,10.0,0.05,cylinder,step of moment,10.0,0.00211213,7.88328e-05,0.293918,11.4024,True,False,15.4596,200.0,0
+C3 distributed,0.6,10.0,10.0,0.05,cylinder,ramp of moment,10.0,0.00160723,0.000781694,0.0,12.6909,True,False,15.2,200.0,0
+C3 distributed,0.6,10.0,3.0,0.05,cylinder,none,10.0,0.00117514,-0.000111548,0.0,11.3678,True,False,14.6374,200.0,0
+C3 distributed,0.6,10.0,3.0,0.05,cylinder,step of shear,10.0,0.00097692,0.000570533,0.038344,15.6782,True,False,16.6039,200.0,0
+C3 distributed,0.6,10.0,3.0,0.05,cylinder,ramp of shear,10.0,0.00114274,0.000277537,0.0,24.784,True,False,26.9775,200.0,0
+C3 distributed,0.6,10.0,3.0,0.05,cylinder,step of moment,10.0,0.00200158,-2.65857e-05,0.321116,10.1899,True,False,14.6374,200.0,0
+C3 distributed,0.6,10.0,3.0,0.05,cylinder,ramp of moment,10.0,0.00192564,0.00187548,0.0,12.038,True,False,14.6374,200.0,0

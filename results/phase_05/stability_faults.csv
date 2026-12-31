@@ -1,0 +1,57 @@
+controller,fault,load,error,setpoint_before_n,lowest_after_n,highest_after_n,finite,kept,dropped
+C3 aggregate,no tactile frames,none,,7.84207,7.84207,11.7631,True,True,False
+C3 aggregate,no tactile frames,ramp of shear,,7.84207,7.84207,11.7631,True,True,False
+C3 aggregate,all invalid,none,,7.84207,7.83237,11.7486,True,True,False
+C3 aggregate,all invalid,ramp of shear,,7.84207,7.83237,11.7486,True,True,False
+C3 aggregate,not a number,none,,7.84207,7.83237,11.7486,True,True,False
+C3 aggregate,not a number,ramp of shear,,7.84207,7.83237,11.7486,True,True,False
+C3 aggregate,one finger lost,none,,7.84207,7.83818,11.7573,True,True,False
+C3 aggregate,one finger lost,ramp of shear,,7.84207,7.83818,11.7573,True,True,False
+C3 aggregate,30 % lost at random,none,,7.84207,7.20762,7.84123,True,True,False
+C3 aggregate,30 % lost at random,ramp of shear,,7.84207,7.3358,17.0668,True,True,False
+C3 aggregate,intermittent,none,,7.84207,7.19732,7.84128,True,True,False
+C3 aggregate,intermittent,ramp of shear,,7.84207,7.37071,17.0897,True,True,False
+C3 aggregate,stuck,none,,7.84207,7.60012,7.84129,True,True,False
+C3 aggregate,stuck,ramp of shear,,7.84207,7.60012,7.84129,True,True,False
+C3 distributed,no tactile frames,none,,5.26286,5.26286,7.89428,True,True,False
+C3 distributed,no tactile frames,ramp of shear,,5.26286,5.26286,7.89428,True,True,False
+C3 distributed,all invalid,none,,5.26286,5.23411,7.85117,True,True,False
+C3 distributed,all invalid,ramp of shear,,5.26286,5.23411,7.85117,True,True,False
+C3 distributed,not a number,none,,5.26286,5.23411,7.85117,True,True,False
+C3 distributed,not a number,ramp of shear,,5.26286,5.23411,7.85117,True,True,False
+C3 distributed,one finger lost,none,,5.26286,5.23525,7.85288,True,True,False
+C3 distributed,one finger lost,ramp of shear,,5.26286,5.23525,7.85288,True,True,False
+C3 distributed,30 % lost at random,none,,5.26286,3.42073,5.26001,True,True,False
+C3 distributed,30 % lost at random,ramp of shear,,5.26286,4.32287,8.23945,True,True,False
+C3 distributed,intermittent,none,,5.26286,3.53384,5.25999,True,True,False
+C3 distributed,intermittent,ramp of shear,,5.26286,4.40654,8.17532,True,True,False
+C3 distributed,stuck,none,,5.26286,4.64116,5.26003,True,True,False
+C3 distributed,stuck,ramp of shear,,5.26286,4.65211,5.26003,True,False,True
+C2 distributed,no tactile frames,none,,8.0,8.0,8.0,True,True,False
+C2 distributed,no tactile frames,ramp of shear,,8.0,8.0,8.0,True,True,False
+C2 distributed,all invalid,none,,8.0,8.0,8.0,True,True,False
+C2 distributed,all invalid,ramp of shear,,8.0,8.0,8.0,True,True,False
+C2 distributed,not a number,none,,8.0,8.0,8.0,True,True,False
+C2 distributed,not a number,ramp of shear,,8.0,8.0,8.0,True,True,False
+C2 distributed,one finger lost,none,,8.0,8.0,8.0,True,True,False
+C2 distributed,one finger lost,ramp of shear,,8.0,8.0,8.0,True,True,False
+C2 distributed,30 % lost at random,none,,8.0,8.0,40.0,True,True,False
+C2 distributed,30 % lost at random,ramp of shear,,8.0,8.0,40.0,True,True,False
+C2 distributed,intermittent,none,,8.0,8.0,8.0,True,True,False
+C2 distributed,intermittent,ramp of shear,,8.0,8.0,8.0,True,True,False
+C2 distributed,stuck,none,,8.0,8.0,8.0,True,True,False
+C2 distributed,stuck,ramp of shear,,8.0,8.0,8.0,True,True,False
+C2 aggregate,no tactile frames,none,,8.0,8.0,8.0,True,True,False
+C2 aggregate,no tactile frames,ramp of shear,,8.0,8.0,8.0,True,True,False
+C2 aggregate,all invalid,none,,8.0,8.0,8.0,True,True,False
+C2 aggregate,all invalid,ramp of shear,,8.0,8.0,8.0,True,True,False
+C2 aggregate,not a number,none,,8.0,8.0,8.0,True,True,False
+C2 aggregate,not a number,ramp of shear,,8.0,8.0,8.0,True,True,False
+C2 aggregate,one finger lost,none,,8.0,8.0,8.0,True,True,False
+C2 aggregate,one finger lost,ramp of shear,,8.0,8.0,8.0,True,True,False
+C2 aggregate,30 % lost at random,none,,8.0,8.0,8.0,True,True,False
+C2 aggregate,30 % lost at random,ramp of shear,,8.0,8.0,8.0,True,True,False
+C2 aggregate,intermittent,none,,8.0,8.0,8.0,True,True,False
+C2 aggregate,intermittent,ramp of shear,,8.0,8.0,8.0,True,True,False
+C2 aggregate,stuck,none,,8.0,8.0,8.0,True,True,False
+C2 aggregate,stuck,ramp of shear,,8.0,8.0,8.0,True,True,False
