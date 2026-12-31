@@ -56,8 +56,9 @@ off-centre grasp on [rigid](docs/media/panda_offcentre_rigid.mp4) and
     keeps 73.6 % of 270 objects, a fixed force 70.0 % (+3.6 points, 95 % interval 0.8 to 6.5).
     10 points were set in advance as the smallest gain that matters.
 11. **The taxel pattern has not demonstrated a gain over its own totals, and squeezing on slip
-    warnings is worse than the same squeezes at borrowed times.** An oracle that knows the load
-    in advance keeps 94.8 %, so there is room for a better controller.
+    warnings is worse than the same squeezes at borrowed times.**
+12. **Time is what is missing.** An oracle that knows the load 0.2 s ahead keeps 94.8 %. Told
+    the same things 50 ms late, it loses most of its advantage (exploratory).
 
 ![Success against grip force](docs/figures/adaptive_curves.png)
 

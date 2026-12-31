@@ -1,6 +1,6 @@
 # Phase 05 report
 
-**Draft: sections 7 and 14 are missing.** Adaptive control of the grip force. Simulation only, on the gripper bench with the compliant fingertip.
+Adaptive control of the grip force. Completed 2026-12-31. Simulation only, on the gripper bench with the compliant fingertip.
 
 All forces are **normal force of one finger**. "Kept" means: still held after 1.9 s, moved at most 1 mm and turned at most 0.05 rad (3°).
 
@@ -10,7 +10,8 @@ All forces are **normal force of one finger**. "Kept" means: still held after 1.
   less than the 10 points set in advance as the smallest gain that matters. At high force the sign turns round.
 - **The pattern of the taxels has not demonstrated any gain over their totals:** -1.5 points [-3.3, 0.2].
 - **Squeezing when a slip detector warns is worse than the same squeezes at borrowed times:** -1.5 points [-2.6, -0.6]. The warnings come when the object has already moved too far.
-- **Much more is possible in principle.** An oracle that knows the load in advance keeps 94.8 % at that force and needs about half the force for the same reliability.
+- **The missing ingredient is time.** An oracle that knows the load 0.2 s ahead keeps 94.8 % at that force and needs about half the force for the same reliability. Told the same
+  things 50 ms late, it loses most of its advantage (exploratory).
 - **The compliant fingertip and these controllers are not ready for the arm.** No detector is ready for operational safety use.
 
 ### The three questions fixed in advance
@@ -198,7 +199,24 @@ Added after the results were seen, as a check. The planned reading stays the res
 
 ## 7. Why is the oracle so much better?
 
-**Still running.** An exploratory study on the tuning scenarios takes away the foresight of the oracle, or gives C3 the true friction and a lower floor.
+**Mostly because it sees the load coming.** Exploratory: 135 tuning scenarios, planned after the comparison was seen, no intervals. All cases use knowledge that no controller has.
+
+| Case | Kept at 10.89 N | Force for 70 % |
+| --- | --- | --- |
+| C1 | 70.0 % | 10.9 N |
+| Knows the true need 0.2 s ahead (the oracle) | 95.1 % | 5.7 N |
+| Knows the true need at the same moment | 82.3 % | 7.8 N |
+| Learns the true need 50 ms late | 75.1 % | 9.7 N |
+| C3 aggregate, as in the comparison (section 8) | 73.2 % | never below 70 % |
+| C3 aggregate, told the true friction | 76.2 % | 10.2 N |
+| The same, floor 3 N instead of 10 N | 68.7 % | 11.2 N |
+
+![Oracle](figures/adaptive_limits.png)
+
+- **Half of the oracle's gain (13 of 25 points) goes with the foresight, another 7 with a delay of 50 ms.** Load, friction and lever may be known exactly; if the knowledge comes 50 ms late, 5 points remain.
+- **At this force C3 is already within about 2 points of that late but all-knowing controller.** Better estimates from the same late signal therefore promise little here.
+- **Knowing the friction does not help reliably.** The gain at the middle force rests on one setting; along the rest of the curve C3 stays close to C1.
+- **A lower floor does not help.** The force saved while nothing happens is missing when the load arrives.
 
 ## 8. Sensor errors
 
@@ -274,4 +292,14 @@ Scenarios were chosen by a rule, not by looks. Slowed down four times.
 
 ## 14. Recommended next
 
-Follows from section 7.
+**Not started. Needs approval.** Time is what is missing, not more taxels. Foresight is not magic: a robot knows its own next move, and people also grip harder just before they lift or accelerate an object.
+That covers loads the robot causes itself. It cannot cover a surprise push.
+
+1. **Stay on the bench and test anticipation first.** Compare C1, C3 aggregate, a controller that raises the grip ahead of the *planned* motion, and both together, on new scenarios with the
+   robot's own accelerations and with external pushes, reported separately. The question: how much of the oracle's advantage can honest foresight recover?
+2. **Shorten the reaction.** Sensor delay, smoothing and the inner loop take several tens of milliseconds together. Measure what each costs before changing any. The stability gates apply again.
+3. **Use C3 aggregate as the tactile controller.** Drop event-triggered control and the distributed law as main candidates. They stay as recorded negative results.
+4. **Fix the setup flaw:** hold off-centre balls until they are grasped, in the new scenarios only.
+5. **No arm experiment and no sorting station yet.** The roadmap names the sorting station as Phase 06. A bench study of anticipation before it is a change of the roadmap and needs a decision.
+
+To decide before the start: whether anticipation comes before the sorting station, which motions the robot makes, and whether 10 points stay the smallest gain that matters.
