@@ -101,20 +101,33 @@ def test_factory_builds_the_configured_baseline() -> None:
     assert isinstance(force, ForceController)
 
 
+# Detectors read observations only. Controllers may use these three, so they obey the same rule.
+# ``detection.evaluation`` works with true labels and stays out of reach.
+DETECTION = ("filters", "features", "detectors")
+
+
 @pytest.mark.parametrize(
     "path",
-    [*sorted((PACKAGE / "controllers").glob("*.py")), PACKAGE / "interfaces.py"],
+    [
+        *sorted((PACKAGE / "controllers").glob("*.py")),
+        *(PACKAGE / "detection" / f"{name}.py" for name in DETECTION),
+        PACKAGE / "interfaces.py",
+    ],
     ids=lambda p: p.name,
 )
 def test_controllers_cannot_reach_the_simulator(path: Path) -> None:
-    """Controllers may import only configuration and the observation types."""
+    """Only configuration, observation types and detectors, which obey this rule too."""
     imported = set()
     for node in ast.walk(ast.parse(path.read_text())):
         if isinstance(node, ast.Import):
             imported |= {alias.name for alias in node.names}
         elif isinstance(node, ast.ImportFrom):
             imported.add(node.module or "")
-    allowed = ("tactile_intelligence.config", "tactile_intelligence.interfaces")
+    allowed = (
+        "tactile_intelligence.config",
+        "tactile_intelligence.interfaces",
+        *(f"tactile_intelligence.detection.{name}" for name in DETECTION),
+    )
     for name in imported:
         assert name != "mujoco"
         if name.startswith("tactile_intelligence"):
