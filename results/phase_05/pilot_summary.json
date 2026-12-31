@@ -1,0 +1,83 @@
+{
+  "episodes": 2970,
+  "complete": true,
+  "warnings": 0,
+  "finite": true,
+  "own_schedule_used": 0,
+  "every_schedule_used_once": true,
+  "repeated_episodes": 990,
+  "repeats_identical": true,
+  "exposure_where_c1_keeps_70": 10.396695530811204,
+  "exposure_ranges_n": {
+    "C0 fixed effort": [
+      6.2932776899490745,
+      25.618639336619513
+    ],
+    "C1 fixed force": [
+      5.995265178180115,
+      23.85036109685306
+    ],
+    "C2 distributed": [
+      6.918314247403654,
+      23.887436432189574
+    ],
+    "Yoked to C2 distributed": [
+      6.8521009098158085,
+      23.887333605242834
+    ],
+    "C2 aggregate": [
+      6.1667636361030596,
+      23.888730312691965
+    ],
+    "Yoked to C2 aggregate": [
+      6.175567376705508,
+      23.889283382659016
+    ],
+    "C3 aggregate": [
+      10.59077661717374,
+      29.98692415798065
+    ],
+    "C3 distributed": [
+      10.02517391799371,
+      34.73560321301415
+    ],
+    "C3 demand from taxels": [
+      10.804865968510734,
+      31.180646754398918
+    ],
+    "C3 friction from taxels": [
+      10.004493168616664,
+      33.90704880834093
+    ],
+    "Oracle": [
+      4.522892580314004,
+      10.145495467176723
+    ]
+  },
+  "covers_that_exposure": {
+    "C0 fixed effort": true,
+    "C1 fixed force": true,
+    "C2 distributed": true,
+    "Yoked to C2 distributed": true,
+    "C2 aggregate": true,
+    "Yoked to C2 aggregate": true,
+    "C3 aggregate": false,
+    "C3 distributed": true,
+    "C3 demand from taxels": false,
+    "C3 friction from taxels": true,
+    "Oracle": false
+  },
+  "wall_s": 2372.7,
+  "wall_s_per_episode": 0.7988761877747474,
+  "versions": {
+    "tactile_intelligence": "0.1.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.6.0",
+    "python": "3.12.3",
+    "platform": "Linux-x86_64"
+  },
+  "git": {
+    "commit": "45e40c26da8d1ca7e606a0de85a362bd74846bf8",
+    "dirty": false
+  }
+}

@@ -179,3 +179,10 @@ cores. The pilot measures it.
    the demand that the sensor reports, and that stays high: shear remains locked in the skin after a squeeze under load. Some cases never reached 40 N or lost the object, and tested
    nothing. New test: with a demand above the ceiling, the set-point falls towards *what the law wants by then* within its time constant. That is what anti-windup means.
 6. The locked-in shear itself is no error of the test. It makes the distributed signal squeeze longer than needed and counts against it in the comparison.
+
+**2026-12-31, after the pilot and before tuning.** 2 970 episodes. G8 and G9 pass: no solver warning, nothing missing, repeats identical.
+
+7. **G10: settings widened.** C1 keeps 70 % at 10.4 N. The curves of C3 aggregate, demand-only and the oracle did not reach that force with the three pilot settings.
+   The seven settings now go up to a target of 2.8 for aggregate signals, 0.95 for distributed ones, and 0.8 to 3.0 times the need for the oracle.
+8. **A target above 1 is meaningful for the aggregate signal**: it assumes a friction of 0.2, below that of most objects, so its scale is stretched. It is a setting, not the true share used.
+9. **A base force of 10 N cannot be compared below 10 N.** Should tuning choose it, the lowest exposure level stays empty for C3. Nothing is extrapolated.

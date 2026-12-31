@@ -239,9 +239,11 @@ def tune(
     fixed = run_set(which, {C1: settings[C1]}, Laws(), designs, workers)
     reference = runs_of(fixed, C1)
     trials: list[Row] = []
+    known: dict[Laws, list[Row]] = {}
 
     def score(names: tuple[str, str], laws: Laws, label: str) -> float:
         rows = run_set(which, {n: probes[n] for n in names}, laws, designs, workers)
+        known[laws] = rows
         values = [advantage(runs_of(rows, n), reference) for n in names]
         parts = setting_rows(rows)
         for name, value in zip(names, values, strict=True):
@@ -255,13 +257,13 @@ def tune(
     loads = [score((C3_AGG, C3_DIST), Laws(load=law), text(law)) for law in CANDIDATES]
     steps = [score((C2_DIST, C2_AGG), Laws(step=law), text(law)) for law in STEP_LAWS]
     best = Laws(CANDIDATES[int(np.argmax(loads))], STEP_LAWS[int(np.argmax(steps))])
-    chosen = run_set(
-        which,
-        {n: probes[n] for n in (C3_AGG, C3_DIST, C2_DIST, YOKED_DIST)},
-        best,
-        designs,
-        workers,
-    )
+    # Only the yoked control has not run with the laws chosen.
+    chosen = [
+        *known[Laws(load=best.load)],
+        *known[Laws(step=best.step)],
+        *run_set(which, {n: probes[n] for n in (C2_DIST, YOKED_DIST)}, best, designs, workers),
+    ]
+    chosen = list({(r["controller"], r["setting"], r["scenario"]): r for r in chosen}.values())
     write_csv(output / "tuning.csv", trials)
     write_csv(output / "tuning_c1.csv", setting_rows(fixed))
     write_summary(
