@@ -23,6 +23,7 @@ from tactile_intelligence.analysis.rotation import (
     LiftRecord,
     OffCentreLift,
     elastic_twist_stiffness,
+    twist_at,
 )
 from tactile_intelligence.config import (
     ControllerConfig,
@@ -62,6 +63,12 @@ from tactile_intelligence.studies.arm_physics import (
     patch_grip_force,
 )
 from tactile_intelligence.studies.output import Row, write_csv, write_summary
+from tactile_intelligence.studies.rotation_rig import (
+    TwistCase,
+    brush_capacity,
+    brush_history,
+    follow_twist,
+)
 
 SKIN = FingertipConfig()
 HALF_PAD = GripperConfig().pad_half_size_m[1:]
@@ -554,6 +561,80 @@ def arm_cases() -> list[ArmTurn]:
     return cases
 
 
+# --- Curves for the figures ------------------------------------------------------------
+
+
+def timeline(case: TurnCase) -> list[Row]:
+    """Angle and contact moment over time: simulated, by the reference, and with rigid pads."""
+    trace, _, _ = simulate(case)
+    rigid = run_episode(
+        ExperimentConfig(
+            object=case.held,
+            gripper=GripperConfig(friction_loss_n=0.0),
+            controller=ControllerConfig(target_force_n=case.force_n()),
+            sequence=SequenceConfig(
+                settle_s=0.05, grasp_s=0.7, lift_s=case.lift_s, hold_s=case.hold_s, release_s=0.02
+            ),
+        )
+    ).trace
+    model = reference(case)
+    first = int(np.flatnonzero(trace["phase"] == Phase.LIFT)[0])
+    angle, stiff = turning(trace), turning(rigid)
+    step = 1e-3
+    rows: list[Row] = []
+    for index in range(0, round((case.lift_s + case.hold_s) / step), 4):
+        other = min(2 * index, len(model.twist_rad) - 1)
+        rows.append(
+            {
+                "level": case.level,
+                "time_s": index * step,
+                "turn_mrad": 1e3 * float(angle[first + index] - angle[first]),
+                "reference_mrad": 1e3 * float(model.twist_rad[other]),
+                "rigid_pads_mrad": 1e3 * float(stiff[first + index] - stiff[first]),
+                "reference_moment_mnm": 2e3 * float(model.moment_n_m[other]),
+                "static_moment_mnm": 1e3 * case.obj.mass_kg * 9.81 * case.lever_m,
+                "slow_turn_mrad": 1e3 * slow_turn(case),
+            }
+        )
+    return rows
+
+
+def twist_curve(task: tuple[str, FingertipConfig]) -> list[Row]:
+    """Moment against angle of one patch: closed form, brush model and rig, at 10 N."""
+    name, skin = task
+    case = TwistCase(skin, probe_inertia_kg_m2=2e-5)
+    top = 1.05 * brush_capacity(case)
+    ramp_s = 2.0
+    found = follow_twist(
+        case, lambda t: (case.normal_n, 0.0, top * min(1.0, t / ramp_s)), ramp_s, 0.02
+    )
+    brush, _ = brush_history(case, found["applied_n_m"])
+    rows: list[Row] = []
+    for time, moment, angle, model in zip(
+        found["time_s"], found["applied_n_m"], found["twist_rad"], brush, strict=True
+    ):
+        if time < 0:
+            continue
+        closed = twist_at(
+            float(moment),
+            case.normal_n,
+            case.friction,
+            skin.curvature_radius_m,
+            skin.normal_stiffness_n_m3,
+            skin.shear_stiffness_n_m3,
+        )
+        rows.append(
+            {
+                "fingertip": name,
+                "moment_mnm": 1e3 * float(moment),
+                "rig_mrad": 1e3 * float(angle),
+                "brush_mrad": 1e3 * float(model),
+                "closed_form_mrad": 1e3 * closed,
+            }
+        )
+    return rows
+
+
 def run(output: Path, workers: int | None = None) -> None:
     factors = parallel_map(measure, factor_cases(), workers)
     write_csv(output / "offcentre_factors.csv", factors)
@@ -561,10 +642,27 @@ def run(output: Path, workers: int | None = None) -> None:
     write_csv(output / "offcentre_split.csv", split)
     arm = parallel_map(arm_turn, arm_cases(), workers)
     write_csv(output / "offcentre_arm.csv", arm)
+    shown = [
+        TurnCase(level="centred, 1.2 x", lever_m=0.0, grip_n=TurnCase().force_n()),
+        TurnCase(level="6 mm beside, 1.0 x", ratio=1.0),
+        TurnCase(level="6 mm beside, 1.2 x"),
+        TurnCase(level="6 mm beside, 1.5 x", ratio=1.5),
+    ]
+    lines = parallel_map(timeline, shown, workers)
+    write_csv(output / "offcentre_timelines.csv", [r for rows in lines for r in rows])
+    skins = [
+        ("tip radius 40 mm", SKIN),
+        ("tip radius 80 mm", dataclasses.replace(SKIN, curvature_radius_m=0.08)),
+        ("tip radius 160 mm", dataclasses.replace(SKIN, curvature_radius_m=0.16)),
+    ]
+    curves = parallel_map(twist_curve, skins, workers)
+    write_csv(output / "twist_curves.csv", [r for rows in curves for r in rows])
     agreement = [
         r["simulated_over_reference"]
         for r in factors
-        if r["simulated_over_reference"] and r["reference_turn_mrad"] < 250
+        if r["simulated_over_reference"]
+        and r["reference_turn_mrad"] < 250
+        and r["outcome"] in ("held", "slipped")
     ]
     write_summary(
         output / "offcentre_summary.json",
