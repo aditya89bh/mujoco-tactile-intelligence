@@ -155,7 +155,7 @@ def slip_uniformity(level: FloatArray, normal: FloatArray) -> FloatArray:
     return np.asarray(np.clip(1 - scatter / np.maximum(np.abs(mean), _TINY), 0.0, 1.0))
 
 
-def _quantile(values: FloatArray, among: BoolArray, share: float) -> FloatArray:
+def quantile(values: FloatArray, among: BoolArray, share: float) -> FloatArray:
     """Quantile (nearest entry) of the marked entries on the last axis; 0 without any."""
     ordered = np.sort(np.where(among, values, np.inf), axis=-1)
     last = np.maximum(among.sum(axis=-1) - 1, 0)
@@ -265,10 +265,10 @@ class FeatureExtractor:
         several = loaded.sum(axis=-1) >= 5
         uniformity = np.where(enough & several, slip_uniformity(level, normal), 0.0)
         well = loaded & (normal > 0.15 * normal.max(axis=-1, keepdims=True))
-        low, high = (_quantile(np.maximum(local, 0), well, q) for q in (0.1, 0.9))
+        low, high = (quantile(np.maximum(local, 0), well, q) for q in (0.1, 0.9))
         # Where the edge slides, its ratio is the friction coefficient. The largest one so
         # far is therefore an estimate of the limit, from below until something slides.
-        highest = np.where(enough, _quantile(level, well, 0.9), 0.0)
+        highest = np.where(enough, quantile(level, well, 0.9), 0.0)
         self._peak = np.maximum(self._peak, highest)
         limit_use = np.where(enough, pulling / pressing / self._peak, 0.0)
         self.local_limit_use = np.where(enough[..., None], level / self._peak[..., None], 0.0)
@@ -362,7 +362,7 @@ class FeatureExtractor:
         floor = 0.0 if self._noise is None else 1.3 * self._noise[0] * loaded.sum(-1) / pressing
         enough = in_contact & (mean > 0.05 + floor) & (loaded.sum(axis=-1) >= 5)
         well = loaded & (normal > 0.15 * normal.max(axis=-1, keepdims=True))
-        highest = np.where(enough, _quantile(size, well, 0.9), 0.0)
+        highest = np.where(enough, quantile(size, well, 0.9), 0.0)
         self._peak_vector = np.maximum(self._peak_vector, highest)
         limit = self._peak_vector
 

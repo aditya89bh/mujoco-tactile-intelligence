@@ -35,6 +35,8 @@ class GripRequest:
 
     mode: GripMode
     target_force_n: float
+    # The gripper lifts or holds the object. The task layer commands that and so knows it.
+    carrying: bool = False
 
 
 @dataclass(frozen=True)
