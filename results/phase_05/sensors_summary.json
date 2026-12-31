@@ -1,0 +1,68 @@
+{
+  "C3 aggregate | ideal": {
+    "advantage_over_c1": 0.025181041747599015,
+    "success_at_middle": 0.7355499225640414,
+    "exposure_for_70_percent": NaN
+  },
+  "C3 distributed | ideal": {
+    "advantage_over_c1": 0.008617561949154862,
+    "success_at_middle": 0.7252901872320968,
+    "exposure_for_70_percent": NaN
+  },
+  "C3 aggregate | moderate": {
+    "advantage_over_c1": 0.019873434698734222,
+    "success_at_middle": 0.7315845707079871,
+    "exposure_for_70_percent": NaN
+  },
+  "C3 distributed | moderate": {
+    "advantage_over_c1": 0.0031548770266583612,
+    "success_at_middle": 0.7222084709376971,
+    "exposure_for_70_percent": NaN
+  },
+  "C3 aggregate | high": {
+    "advantage_over_c1": 0.014359073224031663,
+    "success_at_middle": 0.7308908179600537,
+    "exposure_for_70_percent": NaN
+  },
+  "C3 distributed | high": {
+    "advantage_over_c1": -0.01174910360825221,
+    "success_at_middle": 0.7070057499855414,
+    "exposure_for_70_percent": 10.562025827897667
+  },
+  "C3 aggregate | delay 30 ms": {
+    "advantage_over_c1": 0.014074673860315837,
+    "success_at_middle": 0.7252272250984754,
+    "exposure_for_70_percent": NaN
+  },
+  "C3 distributed | delay 30 ms": {
+    "advantage_over_c1": -0.005260576354158442,
+    "success_at_middle": 0.7154272464213467,
+    "exposure_for_70_percent": 10.309554185377301
+  },
+  "C3 aggregate | dropout 5 %": {
+    "advantage_over_c1": 0.021842929873175525,
+    "success_at_middle": 0.7358622928975176,
+    "exposure_for_70_percent": NaN
+  },
+  "C3 distributed | dropout 5 %": {
+    "advantage_over_c1": 0.0008596857913605686,
+    "success_at_middle": 0.7213295236872516,
+    "exposure_for_70_percent": NaN
+  },
+  "C3 aggregate | separate force and torque cell": {
+    "advantage_over_c1": 0.02391544539158963,
+    "success_at_middle": 0.7345341935538537,
+    "exposure_for_70_percent": NaN
+  },
+  "versions": {
+    "tactile_intelligence": "0.1.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.6.0",
+    "python": "3.12.3",
+    "platform": "Linux-x86_64"
+  },
+  "git": {
+    "commit": "99a3406709bc4127c5a8179d7682df24a4fa2e48",
+    "dirty": false
+  }
+}
