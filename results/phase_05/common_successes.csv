@@ -1,0 +1,15 @@
+first,second,first_setting,second_setting,both_succeed,only_first,only_second,first_exposure_n,second_exposure_n,median_difference_n
+C3 aggregate,C1 fixed force,1.5,9.0,168,29,0,10.1038,8.99192,0.997595
+C3 distributed,C3 aggregate,0.75,1.5,188,0,9,10.0459,10.2102,0.0
+C2 distributed,Yoked to C2 distributed,9.0,9.0,168,0,4,9.00103,9.20279,0.0
+C3 distributed,C1 fixed force,0.75,9.0,168,20,0,10.0083,8.99192,0.99596
+C2 distributed,C1 fixed force,9.0,9.0,168,0,0,9.00103,8.99192,0.0
+C2 aggregate,C1 fixed force,9.0,9.0,168,0,0,9.00797,8.99192,0.0
+C2 aggregate,Yoked to C2 aggregate,9.0,9.0,168,0,2,9.00797,9.02511,0.0
+C2 distributed,C2 aggregate,9.0,9.0,168,0,0,9.00103,9.00797,0.0
+C3 aggregate,C2 distributed,1.5,9.0,168,29,0,10.1038,9.00103,0.997525
+C3 demand from taxels,C3 aggregate,1.5,1.5,196,0,1,10.3107,10.2793,0.0
+C3 friction from taxels,C3 aggregate,0.57,1.5,197,11,0,10.707,10.2794,0.0
+C1 fixed force,C0 fixed effort,9.0,9.0,165,3,11,8.9917,9.45209,-0.47046
+Oracle,C1 fixed force,2.2,9.0,168,87,0,7.45905,8.99192,-1.85478
+Oracle,C3 aggregate,2.2,1.5,196,59,1,8.26664,10.281,-2.54178

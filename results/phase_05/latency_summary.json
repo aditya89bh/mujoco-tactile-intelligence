@@ -1,0 +1,27 @@
+{
+  "period_ms": 2.0,
+  "processors": 4,
+  "machine": "x86_64",
+  "median_ms": {
+    "C0 fixed effort": 0.003158995241392404,
+    "C1 fixed force": 0.0056549979490228,
+    "C2 distributed": 1.9256600025983062,
+    "C2 aggregate": 1.2109704985050485,
+    "C3 aggregate": 0.10483249934623018,
+    "C3 demand from taxels": 0.28696200024569407,
+    "C3 distributed": 0.29544900098699145,
+    "C3 friction from taxels": 0.5136105028213933,
+    "Oracle": 0.00670000008540228
+  },
+  "versions": {
+    "tactile_intelligence": "0.1.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.6.0",
+    "python": "3.12.3",
+    "platform": "Linux-x86_64"
+  },
+  "git": {
+    "commit": "99a3406709bc4127c5a8179d7682df24a4fa2e48",
+    "dirty": false
+  }
+}

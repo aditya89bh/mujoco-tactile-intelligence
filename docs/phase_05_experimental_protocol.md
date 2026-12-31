@@ -214,3 +214,11 @@ cores. The pilot measures it.
 12. **Two tables lost the names of the controllers.** In `primary.csv` and `secondary.csv` the measured success of both controllers overwrote the columns with their names. A test of the
     tables on invented episodes showed it. Episodes, statistics and rules are not affected. The run continues on the frozen commit, and `study adaptive-tables` writes its tables again from
     the saved episodes.
+
+**2026-12-31, after the comparison was seen. Nothing above changes, and neither do its results.**
+
+13. **Ten scenarios fail for a reason that is not grip regulation.** All ten off-centre spheres roll away on the support before the fingers arrive. The common force loop closes gently
+    in free air and misses them at any setting; the fixed effort of C0 closes at once and catches them. Every force-regulated controller loses the same ten of 270, so their differences
+    are smaller by 4 % at most, while **C0 gains up to 3.7 points over all others from it.** The primary results keep all 270 scenarios.
+14. **An exploratory study is added** (`study adaptive-limits`), to learn why the oracle is so much better. It takes away its foresight, or gives a tactile controller the true friction and
+    a lower floor. It runs on the used-up tuning scenarios, supports no claim of the comparison and changes no controller.

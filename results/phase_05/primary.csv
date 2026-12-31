@@ -1,0 +1,4 @@
+comparison,first,second,exposure_n,first_value,second_value,difference,low,high,p,covered,p_holm,demonstrated,equivalent
+P1,C3 aggregate,C1 fixed force,10.8876,0.736431,0.700018,0.0364124,0.00791521,0.0649375,0.0121988,1.0,0.0243976,True,True
+P2,C3 distributed,C3 aggregate,10.8876,0.721737,0.736431,-0.0146939,-0.0327059,0.00183152,0.0859914,1.0,0.0859914,False,True
+P3,C2 distributed,Yoked to C2 distributed,10.8876,0.687974,0.703279,-0.0153055,-0.0262402,-0.0058075,0.00039996,1.0,0.00119988,False,True

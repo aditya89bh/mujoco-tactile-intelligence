@@ -1,0 +1,112 @@
+{
+  "episodes": 20790,
+  "complete": true,
+  "warnings": 0,
+  "finite": true,
+  "own_schedule_used": 0,
+  "every_schedule_used_once": true,
+  "exposure_levels_n": {
+    "0.5": 7.489801439961321,
+    "0.7": 10.887635167944143,
+    "0.9": 19.239475676089548
+  },
+  "success_at_levels": {
+    "0.5": {
+      "C0 fixed effort": 0.5543365778746857,
+      "C1 fixed force": 0.5407468336856309,
+      "C2 distributed": 0.515296104298601,
+      "Yoked to C2 distributed": 0.5510909369040173,
+      "C2 aggregate": 0.5369066187649493,
+      "Yoked to C2 aggregate": 0.5408496011338121,
+      "C3 aggregate": null,
+      "C3 distributed": null,
+      "C3 demand from taxels": null,
+      "C3 friction from taxels": null,
+      "Oracle": 0.88936635911055
+    },
+    "0.7": {
+      "C0 fixed effort": 0.7135132654167005,
+      "C1 fixed force": 0.7000181846054699,
+      "C2 distributed": 0.6879736908428529,
+      "Yoked to C2 distributed": 0.7032792172096987,
+      "C2 aggregate": 0.6979782554859872,
+      "Yoked to C2 aggregate": 0.702115759519333,
+      "C3 aggregate": 0.7364306202077874,
+      "C3 distributed": 0.7217367584498972,
+      "C3 demand from taxels": 0.7202067818106207,
+      "C3 friction from taxels": 0.7384650337275891,
+      "Oracle": 0.9481881835600408
+    },
+    "0.9": {
+      "C0 fixed effort": 0.9368366518792927,
+      "C1 fixed force": 0.9179093677834719,
+      "C2 distributed": 0.9176512326949501,
+      "Yoked to C2 distributed": 0.9238372005684008,
+      "C2 aggregate": 0.9178429065276912,
+      "Yoked to C2 aggregate": 0.9178623635700641,
+      "C3 aggregate": 0.885492192452632,
+      "C3 distributed": 0.8821749867197718,
+      "C3 demand from taxels": 0.8773325312621362,
+      "C3 friction from taxels": 0.883991681105223,
+      "Oracle": null
+    }
+  },
+  "exposure_for_70_percent": {
+    "C0 fixed effort": 10.550147306995884,
+    "C1 fixed force": 10.887190938552186,
+    "C2 distributed": 11.172308015993265,
+    "Yoked to C2 distributed": 10.80725775710594,
+    "C2 aggregate": 10.936702848484845,
+    "Yoked to C2 aggregate": 10.833889029100526,
+    "C3 aggregate": 10.247521888888889,
+    "C3 distributed": 10.354898455337688,
+    "C3 demand from taxels": 10.44876381111111,
+    "C3 friction from taxels": 10.240448666666664,
+    "Oracle": 5.716967464464464
+  },
+  "exposure_for_80_percent": {
+    "C0 fixed effort": 13.047603329218108,
+    "C1 fixed force": 13.551204749455337,
+    "C2 distributed": 13.752171481481483,
+    "Yoked to C2 distributed": 13.31357253647587,
+    "C2 aggregate": 13.584760718954248,
+    "Yoked to C2 aggregate": 13.578657298474946,
+    "C3 aggregate": 12.490218256613758,
+    "C3 distributed": 13.640229330246918,
+    "C3 demand from taxels": 12.896278398589068,
+    "C3 friction from taxels": 13.197681387654322,
+    "Oracle": 6.3358267508417505
+  },
+  "donors_that_dropped": {
+    "Yoked to C2 distributed": 0.15132275132275133,
+    "Yoked to C2 aggregate": 0.1724867724867725
+  },
+  "primary": {
+    "P1": {
+      "demonstrated": true,
+      "equivalent": true,
+      "p_holm": 0.024397560243975602
+    },
+    "P2": {
+      "demonstrated": false,
+      "equivalent": true,
+      "p_holm": 0.08599140085991401
+    },
+    "P3": {
+      "demonstrated": false,
+      "equivalent": true,
+      "p_holm": 0.0011998800119988001
+    }
+  },
+  "versions": {
+    "tactile_intelligence": "0.1.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.6.0",
+    "python": "3.12.3",
+    "platform": "Linux-x86_64"
+  },
+  "git": {
+    "commit": "99a3406709bc4127c5a8179d7682df24a4fa2e48",
+    "dirty": false
+  }
+}

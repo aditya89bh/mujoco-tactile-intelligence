@@ -1,0 +1,91 @@
+first,second,at,level,measure,first_value,second_value,difference,low,high,p,covered
+C3 aggregate,C1 fixed force,exposure where C1 keeps 0.5 in tuning,7.4898,success,nan,0.540747,nan,nan,nan,nan,0.0
+C3 aggregate,C1 fixed force,exposure where C1 keeps 0.7 in tuning,10.8876,success,0.736431,0.700018,0.0364124,0.00791521,0.0649375,0.0121988,1.0
+C3 aggregate,C1 fixed force,exposure where C1 keeps 0.9 in tuning,19.2395,success,0.885492,0.917909,-0.0324172,-0.0653656,-0.000667386,0.0455954,1.0
+C3 distributed,C3 aggregate,exposure where C1 keeps 0.5 in tuning,7.4898,success,nan,nan,nan,nan,nan,nan,0.0
+C3 distributed,C3 aggregate,exposure where C1 keeps 0.7 in tuning,10.8876,success,0.721737,0.736431,-0.0146939,-0.0327059,0.00183152,0.0859914,1.0
+C3 distributed,C3 aggregate,exposure where C1 keeps 0.9 in tuning,19.2395,success,0.882175,0.885492,-0.00331721,-0.0207983,0.014726,0.719928,1.0
+C2 distributed,Yoked to C2 distributed,exposure where C1 keeps 0.5 in tuning,7.4898,success,0.515296,0.551091,-0.0357948,-0.0546037,-0.0203932,0.00019998,1.0
+C2 distributed,Yoked to C2 distributed,exposure where C1 keeps 0.7 in tuning,10.8876,success,0.687974,0.703279,-0.0153055,-0.0262402,-0.0058075,0.00039996,1.0
+C2 distributed,Yoked to C2 distributed,exposure where C1 keeps 0.9 in tuning,19.2395,success,0.917651,0.923837,-0.00618597,-0.015503,3.26866e-05,0.0927907,1.0
+C3 distributed,C1 fixed force,exposure where C1 keeps 0.5 in tuning,7.4898,success,nan,0.540747,nan,nan,nan,nan,0.0
+C3 distributed,C1 fixed force,exposure where C1 keeps 0.7 in tuning,10.8876,success,0.721737,0.700018,0.0217186,-0.00349522,0.0480213,0.0917908,1.0
+C3 distributed,C1 fixed force,exposure where C1 keeps 0.9 in tuning,19.2395,success,0.882175,0.917909,-0.0357344,-0.0653122,-0.00677908,0.0163984,1.0
+C2 distributed,C1 fixed force,exposure where C1 keeps 0.5 in tuning,7.4898,success,0.515296,0.540747,-0.0254507,-0.0353314,-0.0172004,0.00019998,1.0
+C2 distributed,C1 fixed force,exposure where C1 keeps 0.7 in tuning,10.8876,success,0.687974,0.700018,-0.0120445,-0.0175545,-0.00770268,0.00019998,1.0
+C2 distributed,C1 fixed force,exposure where C1 keeps 0.9 in tuning,19.2395,success,0.917651,0.917909,-0.000258135,-0.000577769,-7.79135e-05,0.00019998,1.0
+C2 aggregate,C1 fixed force,exposure where C1 keeps 0.5 in tuning,7.4898,success,0.536907,0.540747,-0.00384021,-0.00556214,-0.00242937,0.00019998,1.0
+C2 aggregate,C1 fixed force,exposure where C1 keeps 0.7 in tuning,10.8876,success,0.697978,0.700018,-0.00203993,-0.00311574,-0.00119476,0.00019998,1.0
+C2 aggregate,C1 fixed force,exposure where C1 keeps 0.9 in tuning,19.2395,success,0.917843,0.917909,-6.64613e-05,-0.000174123,-9.1874e-06,0.0367963,1.0
+C2 aggregate,Yoked to C2 aggregate,exposure where C1 keeps 0.5 in tuning,7.4898,success,0.536907,0.54085,-0.00394298,-0.00918706,-0.000112591,0.0375962,1.0
+C2 aggregate,Yoked to C2 aggregate,exposure where C1 keeps 0.7 in tuning,10.8876,success,0.697978,0.702116,-0.0041375,-0.010313,0.000145127,0.0735926,1.0
+C2 aggregate,Yoked to C2 aggregate,exposure where C1 keeps 0.9 in tuning,19.2395,success,0.917843,0.917862,-1.9457e-05,-0.000122051,6.76668e-05,0.565743,1.0
+C2 distributed,C2 aggregate,exposure where C1 keeps 0.5 in tuning,7.4898,success,0.515296,0.536907,-0.0216105,-0.0303777,-0.0143328,0.00019998,1.0
+C2 distributed,C2 aggregate,exposure where C1 keeps 0.7 in tuning,10.8876,success,0.687974,0.697978,-0.0100046,-0.0150143,-0.00615841,0.00019998,1.0
+C2 distributed,C2 aggregate,exposure where C1 keeps 0.9 in tuning,19.2395,success,0.917651,0.917843,-0.000191674,-0.000468757,-3.91799e-05,0.00259974,1.0
+C3 aggregate,C2 distributed,exposure where C1 keeps 0.5 in tuning,7.4898,success,nan,0.515296,nan,nan,nan,nan,0.0
+C3 aggregate,C2 distributed,exposure where C1 keeps 0.7 in tuning,10.8876,success,0.736431,0.687974,0.0484569,0.0200841,0.0776818,0.00039996,1.0
+C3 aggregate,C2 distributed,exposure where C1 keeps 0.9 in tuning,19.2395,success,0.885492,0.917651,-0.032159,-0.0651163,-0.000415999,0.0471953,1.0
+C3 demand from taxels,C3 aggregate,exposure where C1 keeps 0.5 in tuning,7.4898,success,nan,nan,nan,nan,nan,nan,0.0
+C3 demand from taxels,C3 aggregate,exposure where C1 keeps 0.7 in tuning,10.8876,success,0.720207,0.736431,-0.0162238,-0.0265798,-0.00791174,0.00019998,1.0
+C3 demand from taxels,C3 aggregate,exposure where C1 keeps 0.9 in tuning,19.2395,success,0.877333,0.885492,-0.00815966,-0.0166356,-0.000120052,0.0479952,1.0
+C3 friction from taxels,C3 aggregate,exposure where C1 keeps 0.5 in tuning,7.4898,success,nan,nan,nan,nan,nan,nan,0.0
+C3 friction from taxels,C3 aggregate,exposure where C1 keeps 0.7 in tuning,10.8876,success,0.738465,0.736431,0.00203441,-0.0132489,0.0182109,0.759324,1.0
+C3 friction from taxels,C3 aggregate,exposure where C1 keeps 0.9 in tuning,19.2395,success,0.883992,0.885492,-0.00150051,-0.0232438,0.0204335,0.883112,1.0
+C1 fixed force,C0 fixed effort,exposure where C1 keeps 0.5 in tuning,7.4898,success,0.540747,0.554337,-0.0135897,-0.0312406,0.00337255,0.118188,1.0
+C1 fixed force,C0 fixed effort,exposure where C1 keeps 0.7 in tuning,10.8876,success,0.700018,0.713513,-0.0134951,-0.0323165,0.00494288,0.148385,1.0
+C1 fixed force,C0 fixed effort,exposure where C1 keeps 0.9 in tuning,19.2395,success,0.917909,0.936837,-0.0189273,-0.0402315,-0.000424675,0.0453955,1.0
+Oracle,C1 fixed force,exposure where C1 keeps 0.5 in tuning,7.4898,success,0.889366,0.540747,0.34862,0.309109,0.390563,0.00019998,1.0
+Oracle,C1 fixed force,exposure where C1 keeps 0.7 in tuning,10.8876,success,0.948188,0.700018,0.24817,0.205691,0.294252,0.00019998,1.0
+Oracle,C1 fixed force,exposure where C1 keeps 0.9 in tuning,19.2395,success,nan,0.917909,nan,nan,nan,nan,0.0
+Oracle,C3 aggregate,exposure where C1 keeps 0.5 in tuning,7.4898,success,0.889366,nan,nan,nan,nan,nan,0.0
+Oracle,C3 aggregate,exposure where C1 keeps 0.7 in tuning,10.8876,success,0.948188,0.736431,0.211758,0.162099,0.265554,0.00019998,1.0
+Oracle,C3 aggregate,exposure where C1 keeps 0.9 in tuning,19.2395,success,nan,0.885492,nan,nan,nan,nan,0.0
+C3 aggregate,C1 fixed force,equal reliability,0.7,exposure_n,10.2475,10.8872,-0.639669,nan,nan,nan,0.7644
+C3 aggregate,C1 fixed force,equal reliability,0.8,exposure_n,12.4902,13.5512,-1.06099,-2.04925,0.946841,0.266373,1.0
+C3 aggregate,C1 fixed force,equal reliability,0.9,exposure_n,21.6039,17.4867,4.11716,nan,nan,nan,0.9244
+C3 distributed,C3 aggregate,equal reliability,0.7,exposure_n,10.3549,10.2475,0.107377,nan,nan,nan,0.7644
+C3 distributed,C3 aggregate,equal reliability,0.8,exposure_n,13.6402,12.4902,1.15001,-0.0987056,1.86513,0.0807919,1.0
+C3 distributed,C3 aggregate,equal reliability,0.9,exposure_n,21.0379,21.6039,-0.565999,nan,nan,nan,0.9244
+C2 distributed,Yoked to C2 distributed,equal reliability,0.7,exposure_n,11.1723,10.8073,0.36505,0.135132,0.65642,0.00119988,1.0
+C2 distributed,Yoked to C2 distributed,equal reliability,0.8,exposure_n,13.7522,13.3136,0.438599,0.0695403,0.819557,0.00559944,1.0
+C2 distributed,Yoked to C2 distributed,equal reliability,0.9,exposure_n,17.5555,17.2551,0.300455,0.015145,1.73628,0.0187981,1.0
+C3 distributed,C1 fixed force,equal reliability,0.7,exposure_n,10.3549,10.8872,-0.532292,nan,nan,nan,0.7644
+C3 distributed,C1 fixed force,equal reliability,0.8,exposure_n,13.6402,13.5512,0.0890246,-1.38054,1.5685,0.952305,1.0
+C3 distributed,C1 fixed force,equal reliability,0.9,exposure_n,21.0379,17.4867,3.55117,0.0963075,8.84665,0.0450853,0.9847
+C2 distributed,C1 fixed force,equal reliability,0.7,exposure_n,11.1723,10.8872,0.285117,0.215711,0.360039,0.00019998,1.0
+C2 distributed,C1 fixed force,equal reliability,0.8,exposure_n,13.7522,13.5512,0.200967,0.138806,0.268064,0.00019998,1.0
+C2 distributed,C1 fixed force,equal reliability,0.9,exposure_n,17.5555,17.4867,0.0688197,0.0323847,0.115403,0.00019998,1.0
+C2 aggregate,C1 fixed force,equal reliability,0.7,exposure_n,10.9367,10.8872,0.0495119,0.0328018,0.0679948,0.00019998,1.0
+C2 aggregate,C1 fixed force,equal reliability,0.8,exposure_n,13.5848,13.5512,0.033556,0.0180384,0.0510438,0.00019998,1.0
+C2 aggregate,C1 fixed force,equal reliability,0.9,exposure_n,17.5039,17.4867,0.0172213,0.00381218,0.0322352,0.00919908,1.0
+C2 aggregate,Yoked to C2 aggregate,equal reliability,0.7,exposure_n,10.9367,10.8339,0.102814,-0.00387499,0.30656,0.0741926,1.0
+C2 aggregate,Yoked to C2 aggregate,equal reliability,0.8,exposure_n,13.5848,13.5787,0.00610342,-0.0148072,0.0514134,0.467353,1.0
+C2 aggregate,Yoked to C2 aggregate,equal reliability,0.9,exposure_n,17.5039,17.4993,0.00466401,-0.013458,0.0233182,0.59974,1.0
+C2 distributed,C2 aggregate,equal reliability,0.7,exposure_n,11.1723,10.9367,0.235605,0.166733,0.308693,0.00019998,1.0
+C2 distributed,C2 aggregate,equal reliability,0.8,exposure_n,13.7522,13.5848,0.167411,0.105248,0.232845,0.00019998,1.0
+C2 distributed,C2 aggregate,equal reliability,0.9,exposure_n,17.5555,17.5039,0.0515984,0.0180386,0.0968697,0.00159984,1.0
+C3 aggregate,C2 distributed,equal reliability,0.7,exposure_n,10.2475,11.1723,-0.924786,nan,nan,nan,0.7644
+C3 aggregate,C2 distributed,equal reliability,0.8,exposure_n,12.4902,13.7522,-1.26195,-2.24304,0.742439,0.189781,1.0
+C3 aggregate,C2 distributed,equal reliability,0.9,exposure_n,21.6039,17.5555,4.04834,nan,nan,nan,0.9244
+C3 demand from taxels,C3 aggregate,equal reliability,0.7,exposure_n,10.4488,10.2475,0.201242,nan,nan,nan,0.7644
+C3 demand from taxels,C3 aggregate,equal reliability,0.8,exposure_n,12.8963,12.4902,0.40606,-0.0337389,0.950729,0.0619938,1.0
+C3 demand from taxels,C3 aggregate,equal reliability,0.9,exposure_n,22.4627,21.6039,0.858838,nan,nan,nan,0.9244
+C3 friction from taxels,C3 aggregate,equal reliability,0.7,exposure_n,10.2404,10.2475,-0.00707322,nan,nan,nan,0.7644
+C3 friction from taxels,C3 aggregate,equal reliability,0.8,exposure_n,13.1977,12.4902,0.707463,-0.471184,1.68668,0.466553,1.0
+C3 friction from taxels,C3 aggregate,equal reliability,0.9,exposure_n,20.4774,21.6039,-1.12646,nan,nan,nan,0.9244
+C1 fixed force,C0 fixed effort,equal reliability,0.7,exposure_n,10.8872,10.5501,0.337044,-0.134517,0.870574,0.156584,1.0
+C1 fixed force,C0 fixed effort,equal reliability,0.8,exposure_n,13.5512,13.0476,0.503601,-0.326316,1.39274,0.286371,1.0
+C1 fixed force,C0 fixed effort,equal reliability,0.9,exposure_n,17.4867,17.1977,0.288956,-0.450544,3.4318,0.439556,1.0
+Oracle,C1 fixed force,equal reliability,0.7,exposure_n,5.71697,10.8872,-5.17022,-6.05753,-4.12694,0.00019998,1.0
+Oracle,C1 fixed force,equal reliability,0.8,exposure_n,6.33583,13.5512,-7.21538,-8.34821,-6.20712,0.00019998,1.0
+Oracle,C1 fixed force,equal reliability,0.9,exposure_n,7.73644,17.4867,-9.75025,-13.034,-8.81555,0.00019998,1.0
+Oracle,C3 aggregate,equal reliability,0.7,exposure_n,5.71697,10.2475,-4.53055,nan,nan,nan,0.7644
+Oracle,C3 aggregate,equal reliability,0.8,exposure_n,6.33583,12.4902,-6.15439,-8.49832,-5.17514,0.00019998,1.0
+Oracle,C3 aggregate,equal reliability,0.9,exposure_n,7.73644,21.6039,-13.8674,nan,nan,nan,0.9244
+C3 aggregate,C1 fixed force,P1 with 0.1 rad allowed,10.8876,success,0.79826,0.757677,0.0405832,0.0126919,0.0696118,0.00579942,1.0
+C3 distributed,C3 aggregate,P2 with 0.1 rad allowed,10.8876,success,0.787693,0.79826,-0.0105674,-0.0291205,0.00769396,0.278172,1.0
+C2 distributed,Yoked to C2 distributed,P3 with 0.1 rad allowed,10.8876,success,0.747948,0.761916,-0.0139679,-0.0252641,-0.00463601,0.00159984,1.0
+C3 aggregate,C1 fixed force,P1 with 0.2 rad allowed,10.8876,success,0.841193,0.785873,0.0553197,0.0300538,0.0818294,0.00019998,1.0
+C3 distributed,C3 aggregate,P2 with 0.2 rad allowed,10.8876,success,0.827012,0.841193,-0.0141812,-0.0348997,0.00519129,0.166583,1.0
+C2 distributed,Yoked to C2 distributed,P3 with 0.2 rad allowed,10.8876,success,0.790054,0.794036,-0.00398178,-0.0177614,0.00892754,0.568543,1.0
