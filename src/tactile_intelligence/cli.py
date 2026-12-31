@@ -50,6 +50,7 @@ STUDIES = {
     "adaptive-tuning": ("phase_05", "adaptive_tuning"),
     "adaptive-comparison": ("phase_05", "adaptive_comparison"),
     "adaptive-sensors": ("phase_05", "adaptive_sensors"),
+    "adaptive-examples": ("phase_05", "adaptive_examples"),
 }
 
 
@@ -196,6 +197,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
         study.run(options.output or Path("results") / phase, options.workers)
     else:
         from tactile_intelligence.studies import (
+            adaptive_figures,
             figures,
             laboratory_figures,
             slip_figures,
@@ -208,4 +210,5 @@ def main(arguments: Sequence[str] | None = None) -> int:
         tactile_figures.run(options.results / "phase_03", options.output)
         slip_figures.run(options.results / "phase_04", options.output)
         turn_figures.run(options.results / "phase_04b", options.output)
+        adaptive_figures.run(options.results / "phase_05", options.output)
     return 0

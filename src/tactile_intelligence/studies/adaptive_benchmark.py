@@ -239,7 +239,7 @@ def tune(
     fixed = run_set(which, {C1: settings[C1]}, Laws(), designs, workers)
     reference = runs_of(fixed, C1)
     trials: list[Row] = []
-    known: dict[Laws, list[Row]] = {}
+    known: dict[Laws, Sequence[Row]] = {}
 
     def score(names: tuple[str, str], laws: Laws, label: str) -> float:
         rows = run_set(which, {n: probes[n] for n in names}, laws, designs, workers)
