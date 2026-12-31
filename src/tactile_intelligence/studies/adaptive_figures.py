@@ -54,6 +54,14 @@ LOOKS = {
 }
 
 
+def _below(axes: Axes, y: float = -0.17, columns: int = 5) -> None:
+    """A legend under the panel, where it can hide no data."""
+    axes.legend(
+        frameon=False, fontsize=8, labelcolor=INK, loc="upper center",
+        bbox_to_anchor=(0.5, y), ncols=columns,
+    )  # fmt: skip
+
+
 def _curve(axes: Axes, rows: Rows, name: str, band: bool = True) -> None:
     chosen = sorted(
         (r for r in rows if r["controller"] == name), key=lambda r: float(r["exposure_n"])
@@ -103,7 +111,7 @@ def differences(primary: Rows, secondary: Rows, margin: float, output: Path) -> 
         axes.axvspan(-100 * margin, 100 * margin, color=GRID, alpha=0.6, linewidth=0)
         axes.axvline(0, color=MUTED, linewidth=1)
         axes.set_yticks(range(3), [SHORT[n] for n in names])
-        axes.invert_yaxis()
+    left.invert_yaxis()  # shared by both panels
 
     def draw(
         axes: Axes, row: dict[str, str], y: float, colour: str, marker: str, label: str
@@ -125,18 +133,15 @@ def differences(primary: Rows, secondary: Rows, margin: float, output: Path) -> 
             draw(left, found, k + 0.22 * (step - 1), colour, marker, label)
         wide = [row, *(r for r in pair if "rad allowed" in r["at"])]
         for step, (found, (colour, marker), limit) in enumerate(
-            zip(wide, looks, ("0.05", "0.1", "0.2"), strict=True)
+            zip(wide, (looks[1], looks[0], looks[2]), ("0.05", "0.1", "0.2"), strict=True)
         ):
-            label = f"{limit} rad allowed" if k == 0 else ""
+            label = f"{limit} rad{' (primary)' if step == 0 else ''}" if k == 0 else ""
             draw(right, found, k + 0.22 * (step - 1), colour, marker, label)
     x = "difference in objects kept (points)"
     style(left, "At three grip forces", x, "")
     style(right, "At the middle force, for three angular limits", x, "")
     for axes in (left, right):
-        axes.legend(
-            frameon=False, fontsize=8, labelcolor=INK, loc="upper center",
-            bbox_to_anchor=(0.5, -0.17), ncols=3,
-        )  # fmt: skip
+        _below(axes, columns=3)
     save(figure, output)
 
 
@@ -165,7 +170,7 @@ def parts(rows: Rows, output: Path) -> None:
         )
         style(axes, f"By {'loading' if key == 'load' else key}", "", "objects kept in place (%)")
         axes.set_ylim(0, 103)
-    legend(panels[1], loc="lower right")
+    _below(panels[0], -0.2)
     save(figure, output)
 
 
@@ -202,7 +207,7 @@ def forces(settings: Rows, summary: dict[str, dict[str, float | None]], output: 
     left.invert_yaxis()
     left.set_xlim(0)
     style(left, "Grip force for the same reliability", EXPOSURE, "")
-    legend(left, loc="lower right")
+    _below(left)
     for name in (C1, C2_DIST, C3_AGG, C3_DIST, ORACLE):
         chosen = [r for r in settings if r["controller"] == name]
         colour, marker, line = {**LOOKS, C2_DIST: (MUTED, "D", "-")}[name]
@@ -217,7 +222,7 @@ def forces(settings: Rows, summary: dict[str, dict[str, float | None]], output: 
         "mean excess (N per finger)",
     )
     right.set_ylim(0)
-    legend(right, loc="upper left")
+    _below(right, columns=3)
     save(figure, output)
 
 
@@ -283,12 +288,13 @@ def examples(rows: Rows, output: Path) -> None:
                 x, [float(r["force_n"]) for r in part], color=colour, linewidth=2, label=name
             )
             used = [max(float(r["shift_mm"]), float(r["turn_rad"]) / 0.05) for r in part]
-            motion.plot(x, used, color=colour, linewidth=2)
+            motion.plot(x, used, color=colour, linewidth=2, label=name)
         motion.axhline(1, color=MUTED, linewidth=1, linestyle=DASHED)
+        motion.fill_between([], [], color=GRID, linewidth=0, label="true need")
         motion.set_ylim(0, 2)
         style(force, case, "", "grip force (N per finger)" if column == 0 else "")
         style(motion, "", "time since the lift (s)", "motion / limit" if column == 0 else "")
-    legend(panels[0, 0], loc="upper left")
+    _below(panels[1, len(cases) // 2], -0.25)
     top = max(axes.get_ylim()[1] for axes in panels[0])
     for axes in panels[0]:
         axes.set_ylim(0, top)
