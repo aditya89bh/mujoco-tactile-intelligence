@@ -343,3 +343,51 @@ def test_a_run_in_parts_equals_one_run_and_resumes(
     other = dataclasses.replace(rules, levels={"0.7": 1.0})
     with pytest.raises(RuntimeError, match="other rules"):
         study.run_in_parts(AdaptiveSet.PILOT, other, tmp_path, 1)
+
+
+def test_tuning_freezes_the_best_laws_and_continues_from_its_trials(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    from tactile_intelligence.studies import adaptive_benchmark as study
+
+    calls: list[Laws] = []
+
+    def invented(
+        which: AdaptiveSet,
+        settings: dict[str, tuple[float, ...]],
+        laws: Laws,
+        *_: object,
+    ) -> list[dict[str, object]]:
+        """Success grows with force; one law of each kind is better than the others."""
+        assert which is AdaptiveSet.TUNE
+        calls.append(laws)
+        bonus = 0.05 * (laws.load.base_n == 6 and laws.load.floor_n == 3)
+        bonus += 0.05 * (laws.step.share == 0.5 and laws.step.decay_s == 0.5)
+        return [
+            {
+                "controller": name,
+                "setting": value,
+                "scenario": i,
+                "exposure_n": 4.0 + 5 * k,
+                study.SUCCESS: i < 135 * min(1.0, 0.25 + 0.12 * k + bonus),
+            }
+            for name, values in settings.items()
+            for k, value in enumerate(values)
+            for i in range(135)
+        ]
+
+    def table(rows: list[dict[str, object]], *_: object) -> list[dict[str, object]]:
+        keys = dict.fromkeys((r["controller"], r["setting"]) for r in rows)
+        return [{"controller": c, "setting": s} for c, s in keys]
+
+    monkeypatch.setattr(study, "run_set", invented)
+    monkeypatch.setattr(study, "setting_rows", table)
+    study.tune(tmp_path, 1)
+    rules = study.load_frozen(tmp_path / "frozen.json")
+    assert (rules.laws.load.base_n, rules.laws.load.floor_n) == (6, 3)
+    assert (rules.laws.step.share, rules.laws.step.decay_s) == (0.5, 0.5)
+    assert set(rules.levels) == {"0.5", "0.7", "0.9"}
+    first, before = len(calls), (tmp_path / "frozen.json").read_text()
+    study.tune(tmp_path, 1)
+    assert len(calls) == first + 2  # C1 and the chosen laws, no trial
+    assert (tmp_path / "frozen.json").read_text() == before

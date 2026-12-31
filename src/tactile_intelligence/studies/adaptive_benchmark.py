@@ -226,6 +226,18 @@ def pilot(output: Path, workers: int | None = None) -> None:
     )
 
 
+def _text(law: LoadLaw | StepLaw) -> str:
+    return " ".join(f"{k}={v:g}" for k, v in dataclasses.asdict(law).items())
+
+
+def _score(table: Sequence[Row], law: str, names: tuple[str, str]) -> float:
+    """Mean advantage over C1 of both signals with one law."""
+    found = {r["controller"]: float(r["advantage"]) for r in table if r["law"] == law}
+    if set(found) != set(names):
+        raise ValueError(f"trials of {law} are incomplete")
+    return float(np.mean([found[n] for n in names]))
+
+
 def tune(
     output: Path,
     workers: int | None = None,
@@ -235,39 +247,36 @@ def tune(
     """Choose one law for all C3 and one for all C2, then fix the exposure levels.
 
     ``probes`` are three settings of each tuned controller. ``settings`` are the seven of the
-    comparison. They go into ``frozen.json`` with the laws.
+    comparison. They go into ``frozen.json`` with the laws. A complete ``tuning.csv`` in
+    ``output`` is used instead of running the trials again.
     """
     settings, probes = settings or SETTINGS, probes or PROBES
     designs, which = frozen_detectors(), AdaptiveSet.TUNE
     fixed = run_set(which, {C1: settings[C1]}, Laws(), designs, workers)
     reference = runs_of(fixed, C1)
-    trials: list[Row] = []
-    known: dict[Laws, Sequence[Row]] = {}
-
-    def score(names: tuple[str, str], laws: Laws, label: str) -> float:
-        rows = run_set(which, {n: probes[n] for n in names}, laws, designs, workers)
-        known[laws] = rows
-        values = [advantage(runs_of(rows, n), reference) for n in names]
-        parts = setting_rows(rows)
-        for name, value in zip(names, values, strict=True):
-            for part in (p for p in parts if p["controller"] == name):
+    path = output / "tuning.csv"
+    if not path.exists():
+        trials: list[Row] = []
+        plans = [((C3_AGG, C3_DIST), Laws(load=law), _text(law)) for law in CANDIDATES]
+        plans += [((C2_DIST, C2_AGG), Laws(step=law), _text(law)) for law in STEP_LAWS]
+        for names, laws, label in plans:
+            rows = run_set(which, {n: probes[n] for n in names}, laws, designs, workers)
+            for part in setting_rows(rows):
+                value = advantage(runs_of(rows, part["controller"]), reference)
                 trials.append({"law": label, "advantage": value, **part})
-        return float(np.mean(values))
-
-    def text(law: LoadLaw | StepLaw) -> str:
-        return " ".join(f"{k}={v:g}" for k, v in dataclasses.asdict(law).items())
-
-    loads = [score((C3_AGG, C3_DIST), Laws(load=law), text(law)) for law in CANDIDATES]
-    steps = [score((C2_DIST, C2_AGG), Laws(step=law), text(law)) for law in STEP_LAWS]
+        write_csv(path, trials)
+    with path.open(newline="") as stream:
+        table = list(csv.DictReader(stream))
+    loads = [_score(table, _text(law), (C3_AGG, C3_DIST)) for law in CANDIDATES]
+    steps = [_score(table, _text(law), (C2_DIST, C2_AGG)) for law in STEP_LAWS]
     best = Laws(CANDIDATES[int(np.argmax(loads))], STEP_LAWS[int(np.argmax(steps))])
-    # Only the yoked control has not run with the laws chosen.
-    chosen = [
-        *known[Laws(load=best.load)],
-        *known[Laws(step=best.step)],
-        *run_set(which, {n: probes[n] for n in (C2_DIST, YOKED_DIST)}, best, designs, workers),
-    ]
-    chosen = list({(r["controller"], r["setting"], r["scenario"]): r for r in chosen}.values())
-    write_csv(output / "tuning.csv", trials)
+    chosen = run_set(
+        which,
+        {n: probes[n] for n in (C3_AGG, C3_DIST, C2_DIST, YOKED_DIST)},
+        best,
+        designs,
+        workers,
+    )
     write_csv(output / "tuning_c1.csv", setting_rows(fixed))
     write_summary(
         output / "frozen.json",
@@ -277,8 +286,8 @@ def tune(
                 k: None if math.isinf(v) else v for k, v in dataclasses.asdict(best.step).items()
             },
             "scores": {
-                "load": dict(zip(map(text, CANDIDATES), loads, strict=True)),
-                "step": dict(zip(map(text, STEP_LAWS), steps, strict=True)),
+                "load": dict(zip(map(_text, CANDIDATES), loads, strict=True)),
+                "step": dict(zip(map(_text, STEP_LAWS), steps, strict=True)),
             },
             "settings": {k: list(v) for k, v in settings.items()},
             "exposure_levels_n": {

@@ -186,3 +186,9 @@ cores. The pilot measures it.
    The seven settings now go up to a target of 2.8 for aggregate signals, 0.95 for distributed ones, and 0.8 to 3.0 times the need for the oracle.
 8. **A target above 1 is meaningful for the aggregate signal**: it assumes a friction of 0.2, below that of most objects, so its scale is stretched. It is a setting, not the true share used.
 9. **A base force of 10 N cannot be compared below 10 N.** Should tuning choose it, the lowest exposure level stays empty for C3. Nothing is extrapolated.
+
+**2026-12-31, during tuning, before the comparison.**
+
+10. **Tuning stopped with an error after its last trial.** Two groups of runs shared one key, and the power calculation missed rows. The trial table, from which the laws are chosen, was not affected
+    and is used as it was (commit `0851f95`). C1 and the chosen laws run again, on unchanged simulation code, for exposure levels and power.
+11. The comparison is stored controller by controller, so that a stop does not cost the whole run. Its results are looked at only when all parts are there.
