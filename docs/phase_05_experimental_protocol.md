@@ -1,105 +1,172 @@
-# Phase 05: proposed protocol for adaptive grip control
+# Phase 05: protocol for adaptive grip control
 
-**A proposal. Nothing here is implemented, and it starts only after approval.** Open points are marked *decide*. Once approved, this page is fixed before the first run.
+**Approved with amendments, and written before any adaptive controller was run.** Later changes appear only in [Amendments](#amendments), with date and reason.
+The first proposal is in the history of this file.
 
 ## Question
 
-At the same exposure to grip force, does tactile feedback keep more objects? And does a *distributed* sensor add anything to
-what a force and torque cell already reports?
+At the same exposure to grip force, does tactile feedback keep more objects? Does a *distributed* sensor add anything to the totals of the same sensor?
+Every controller holds more if it squeezes harder, so **all claims rest on whole curves of success against force.**
 
-One success rate at one force cannot answer this: every controller holds more if it squeezes harder. **All claims therefore rest on
-whole curves of success against force.**
+## Decisions
 
-## Where
-
-**On the bench, with the compliant fingertip.** Rigid pads have no partial slip, and the fingertip is not approved on the arm. The arm keeps rigid pads.
+| | |
+| --- | --- |
+| Force convention | **Normal force of one finger**, mean of both, as since Phase 01. The object feels it from both sides |
+| Ceiling | **40 N per finger** on every commanded set-point |
+| Success | Two-pad contact to the end, at most 1 mm and at most **0.05 rad**, both since the lift. 0.1 and 0.2 rad are reported beside it |
+| Where | Bench, compliant fingertip (design 6, unchanged). The Panda keeps rigid pads |
+| Sensor | The moderate errors of Phase 04 on every taxel, new random errors for each scenario |
+| Primary direction | Continuous regulation. Event-triggered control is secondary |
+| Closed | The held-out controller split, until Phase 10 |
+| Frozen | Fingertip, contact and solver settings, detectors with their thresholds, all earlier results and criteria |
 
 ## Controllers
 
-All share one drive, one inner force loop (C1 with its Phase 01 gains), one force ceiling (*decide*: 40 N) and one limit on the rate of change. Only the
-set-point differs. None sees mass, friction, shape or any label.
-
-| | Set-point | Swept to draw the curve |
+| | Set-point | Swept |
 | --- | --- | --- |
-| **A. Static** | | |
-| C0 | Fixed effort | Effort |
-| C1 | Fixed force | Target, 5-40 N |
-| **B. Event-triggered** | | |
-| C2 | Base force; every alarm adds a step, which decays slowly or stays | Base force |
-| C2-yoked | The same steps at the alarm times *of another episode* | Base force |
-| **C. Continuous** | | |
-| C3-aggregate | Force in proportion to the load a cell measures: shear force and moment, over an assumed low friction | Safety factor |
-| C3-distributed | Force regulated so that estimated mobilised friction stays at a set value | Set value |
-| **Reference** | | |
-| Oracle | The smallest sufficient force from true mass, lever and friction | Safety factor |
+| C0 | Fixed motor effort. No force loop. Historical baseline | Effort |
+| C1 | Fixed force | Force |
+| C2 distributed | Base force; an alarm of the frozen detector *R2 rotational* adds a step | Base force |
+| C2 aggregate | The same with the frozen detector *forces and moment* | Base force |
+| Yoked, one for each C2 | The same base force with the steps of *another* episode | Base force |
+| C3 aggregate | Continuous law on the utilisation computed from totals | Target utilisation |
+| C3 distributed | The same law on the utilisation computed from the taxels | Target utilisation |
+| Two ablations of C3 | Only the demand, or only the friction estimate, comes from the taxels | Target utilisation |
+| Oracle | True load, friction and lever, 0.2 s ahead. Privileged | Safety factor |
 
-- **C2 takes imperfect alarms as they are.** The false alarms are part of the treatment and are paid for in force.
-- **C2-yoked answers the obvious objection:** extra squeezes help even at random times. Only the difference to C2 is due to *when* the alarm comes.
-- **C3-aggregate is the baseline to beat.** It already reacts to load without any taxel.
+11 configurations. All but C0 command the **same inner loop**: C1 with its Phase 01 gains, rate limit (200 N/s), taper, period (2 ms) and effort limit. No controller sees mass,
+friction, shape or a label.
 
-## Isolating the value of distributed sensing
+### The common signal
 
-1. **Same law, same everything.** C3-aggregate and C3-distributed share gains, filter, delay, rate limit, ceiling and the rule by which they are tuned. Only the signal is exchanged.
-2. **Same sensor.** The aggregate signals are sums over the *same erroneous taxels*, not an ideal cell. Otherwise the noise would differ too.
-3. **The best aggregate, not a weak one:** force *and* moment, all six components.
-4. Two ablations: distributed without its spatial pattern (each taxel's reading replaced by the mean pattern), and the sum of both signals.
-5. C2 the same way: alarms of the distributed detector against alarms of the detector that sees forces and moment.
+`u` is the share of the available friction in use: `u = D / (mu N)`, with the friction force in use `D`. Both versions are 1 at gross slip, for a force, a moment or both.
+
+| | Aggregate | Distributed |
+| --- | --- | --- |
+| `D` | `sqrt(T^2 + (M / (8/15 a))^2)` | `sum of the shear of every taxel`, whatever its direction |
+| `mu` | 0.2, assumed | At least 0.2, and the largest ratio of shear to normal force that the edge has carried since the lift |
+
+- `N`, `T`, `M`: total normal force, total shear, moment about the centre of pressure. **Computed from the same erroneous taxels** after the same smoothing (10 ms), so the
+  errors of both signals are correlated as they would be in one sensor.
+- `a`: patch radius of this fingertip on a flat face at that force (4.2 mm at 1 N, fourth-root law). An object that is curved has a smaller patch, and neither version knows it.
+- 0.2 is the lower bound on friction already assumed in Phase 04. True friction lies between 0.3 and 0.7.
+- **This compares two uses of one sensor.** It is no comparison with a commercial force and torque sensor. One with its own assumed errors is a secondary experiment.
+- **Ablations** separate the two things a pattern can tell: where the shear is (`D`), and how much friction there is (`mu`).
+
+### The continuous law
+
+```text
+wanted   = u N / u_target + lead * d/dt(u N / u_target)      rises at once
+setpoint = max(floor, min(40 N, wanted))                     starts at the base force, falls with 0.5 s
+```
+
+Without slip and with a pure force, `u N` does not depend on `N`: the law is then feed-forward and cannot oscillate. During slip `D` grows with `N` and the law
+squeezes until the object holds or 40 N is reached. That is intended.
+
+If a taxel delivers nothing for 20 ms it is left out. If less than half of a fingertip is usable the set-point is kept and never falls; after 0.1 s it rises to 1.5 times its value.
+
+### The event-triggered law
+
+An alarm adds a share of the base force, again after every 0.1 s while it lasts. Steps decay with a time constant or stay.
+
+### Yoked control
+
+- Same base force, same scenario, and the steps (time since the lift, size) that the C2 of the *same base force* made in **another scenario of the same loading family**.
+- Donors are assigned by a fixed random derangement: every schedule is used once, none by its own episode. The number and size of steps are therefore equal in total.
+- Force exposure is measured, not assumed equal: the comparison is made at equal exposure on the curves.
+- A donor that dropped its object has no later steps. The share of such donors is reported.
 
 ## Scenarios
 
-Bench, compliant fingertip, sampled as in Phase 04A and 04B with **new random streams**: slow overload, sudden step, shock, load cycles, off-centre lift, slow and sudden moment,
-combined, and *undisturbed*. A third stay undisturbed, because unnecessary force shows only there.
+New random streams, never used before. Object, friction (0.3-0.7), mass (0.15-0.5 kg), errors of the drive and sensor errors are drawn for each scenario.
+
+| Loading | Share | Family |
+| --- | --- | --- |
+| None, centred | 1/3 | undisturbed |
+| Slow shear: ramp or cycles | 1/9 | slow |
+| Sudden shear: step or shock | 1/9 | sudden |
+| Slow moment: ramp or cycles | 1/9 | rotational |
+| Sudden moment: step or shock | 1/9 | rotational |
+| Lift beside the centre of mass | 1/9 | rotational |
+| Slow shear and moment | 1/9 | rotational |
+
+Sizes are drawn so that a disturbance needs 1.3 to 3 times the static grip of the undisturbed object, at most 30 N. The grip force of the controller plays no part.
 
 | Split | Scenarios | Use |
 | --- | --- | --- |
-| Tuning | 135 | Gains and steps, by one rule for all controllers |
-| Development | 270 | The comparison reported |
-| Held-out | | **Stays closed until Phase 10** |
+| Pilot | 90 | Gates below. No comparison is claimed from it |
+| Tuning | 135 | Gains, steps, exposure levels |
+| Development | 270 | The comparison reported. Opened once, after everything is frozen |
 
-With 270 pairs of which a fifth disagree, a difference of 9 points has about 90 % power at the 5 % level.
+## Force and failure
 
-## Outcomes
+- **An episode ends when two-pad contact is lost for 20 ms**: the gripper is empty, and what it does then says nothing about the grasp. Shifts and turns do not end it.
+- **Exposure**, the axis of all curves: mean true normal force over the *whole* horizon (lift and hold, 1.9 s). **After a drop the last set-point is carried forward.** Otherwise early
+  drops would look gentle.
+- Reported beside it: integrated force; mean force before failure; time to failure; exposure of successful episodes; exposure of scenarios that both compared
+  controllers complete; exposure with zero after a drop; peak force; share of episodes above 40 N.
+- **Unnecessary rise:** the set-point grows by more than 5 % within 50 ms while true mobilised friction is below 0.8.
+- Force remains a proxy for the risk of damage.
 
-- **Success:** two-pad contact to the end, at most 1 mm and at most 0.05 rad. A compliant fingertip turns under off-centre loads, so success with 0.1 and 0.2 rad is reported
-  beside it (*decide* which limit an application needs, before the runs).
-- **Force exposure:** true mean normal force from lift to the end, over *all* episodes. Dropped objects count up to the drop; an analysis over objects held by both is reported as well.
-- **Peak force; share of episodes above the ceiling and above 1.5 times the needed force.**
-- **Unnecessary increases:** rises of the set-point by more than 5 % while true mobilised friction is below 0.8, per minute, and the force they cost.
-- Time to react; oscillation of the grip force; largest turn and shift.
+## Validation before any comparison
 
-Excess force remains a *proxy* for the risk of damage.
+Fixed limits. A failure of G1-G4 or G8 for a C3 controller stops the phase.
+
+| Gate | Test | Limit |
+| --- | --- | --- |
+| G1 | Undisturbed hold, 0-20 ms sensor delay: ripple of the force (standard deviation about its 50 ms mean) | 2 % |
+| G2 | Step of load: overshoot of the grip force over its final value | 25 % |
+| G3 | Growth of ripple from the first to the second half of the hold | No growth above 1 % of the force |
+| G4 | Set-point and effort within limits when the demand exceeds 40 N, and return within 0.2 s of release beyond the time constant (anti-windup) | Always |
+| G5 | Rate of the set-point | At most 200 N/s |
+| G6 | **More grip lowers `u`:** a forced rise by 50 % at constant load | Falls in every case that is not sliding |
+| G7 | Invalid, missing or non-finite frames | No exception, no release |
+| G8 | Pilot: solver warnings, non-finite values | None |
+| G9 | Pilot: repeated episodes are identical; every scenario present for every controller | All |
+| G10 | Pilot: each curve covers the exposure at which C1 keeps 70 % | Yes, or the settings are changed before tuning |
+
+The delay is swept to 50 ms and reported. The loop is also linearised; **a phase margin there says nothing about the global behaviour of a sliding contact.** False alarms of the frozen
+detectors under a changing grip are measured and reported; detectors are not changed.
+
+## Tuning
+
+- Candidates, C3: base 6 or 10 N, floor equal to the base or 3 N, lead 0 or 50 ms. **One choice for all C3 versions**, so only the signal differs.
+- Candidates, C2: step 25 or 50 % of the base, decay 0.5 s or none. One choice for both detectors.
+- **Rule:** largest mean advantage over the C1 curve at equal exposure, averaged over three settings and over both signals. No version is favoured.
+- Exposure levels: where C1 keeps 50, **70** and 90 % of the tuning set.
 
 ## Analysis
 
-1. For every controller, success and mean force at 7 settings: the **force-success curve** with intervals over scenarios.
-2. **Same exposure:** success read from the curves at three mean forces, fixed as those at which C1 keeps 50, 70 and 90 % on the *tuning* set.
-3. **Same reliability:** the mean force at which each controller keeps 70 and 90 %.
-4. No extrapolation: a controller that never reaches a level is reported as such.
-5. Everything paired by scenario, 95 % bootstrap over scenarios. Holm's correction over the primary comparisons.
-
-**Primary comparisons, at the middle exposure:**
+1. Seven settings for every controller, all paired by scenario. Success at a given exposure is read by linear interpolation between neighbouring settings. **No extrapolation.**
+2. **Primary, at the exposure where C1 keeps 70 % of the tuning set:**
 
 | | Comparison | Asks |
 | --- | --- | --- |
-| P1 | C3-aggregate against C1 | Does any adaptation help? |
-| P2 | C3-distributed against C3-aggregate | Do taxels add to it? |
-| P3 | C2 against C2-yoked | Are the warnings worth more than random squeezes? |
+| P1 | C3 aggregate - C1 | Does adaptation help? |
+| P2 | C3 distributed - C3 aggregate | Do the taxels add to their totals? |
+| P3 | **C2 distributed** - its yoked control | Is the timing of the warnings worth anything? |
 
-Everything else is secondary. Slow and sudden loads are always reported separately: Phase 04 showed that nothing measurable precedes most sudden slips.
+3. 10 000 bootstrap samples of scenarios; the curves are interpolated anew in each. Two-sided p-values from the same samples, Holm's correction over the three.
+4. **The smallest improvement that matters: 10 percentage points.**
+5. **Not significant is not equal.** Equivalence is claimed only if the whole 95 % interval lies within ±10 points. Otherwise the answer is "not demonstrated".
+6. Secondary: the levels 50 and 90 %; exposure at equal reliability; C2 aggregate against its yoked control; ablations; loading families and shapes (about 30 to 120 scenarios each, so
+   only indications); angular limits; sensor errors.
 
-## Before comparing anything
+## Stop
 
-- Closed-loop stability of every law: step response, phase margin of the linearised loop, a sweep of the sensor delay from 0 to 50 ms.
-- **The grip changes the signal.** More force enlarges the patch and resets the skin's shear. Mobilised friction must *fall* after a squeeze, checked on the bench.
-- Detectors stay frozen. They were trained at constant grip; their false alarms while the grip changes are measured first.
-- Tuning rule: smallest mean force that keeps 90 % on the tuning set. If none does, the most kept, and say so.
-
-## Stop rules
-
-- P1 fails: adaptation does not pay on this bench. Report it and do not go on to the arm.
-- P2 fails: a force and torque cell is enough. That would be a result worth having, since taxels cost more.
-- P3 fails: drop the event-triggered controller.
+- A stability gate fails: stop and report.
+- P1, P2 or P3 not demonstrated: say so. No arm experiment follows without approval.
 
 ## Cost
 
-7 controllers x 7 settings x 270 scenarios are about 13 000 episodes. At about 5 s per episode and core, that is four to five hours on four cores. *Decide* whether to start with a third of it.
+11 configurations x 7 settings x 270 scenarios = 20 790 episodes, about 9 700 for tuning, and 90 x 11 x 3 = 2 970 for the pilot, at about 2.5 s on one core: near six hours on four
+cores. The pilot measures it.
+
+## Amendments
+
+**Before the first commit of this page.** The code was tried on 27 of the 90 pilot scenarios, with this effect:
+
+1. **Base force of C3: 6 or 10 N, not 3 or 5 N.** The full weight reaches the skin within 80 ms of lift-off. Sensor delay (10 ms), smoothing (10 ms) and the taper of the inner loop
+   (45 ms) together are as slow, so heavy objects slipped before any law could react. In exchange the grip may relax to a lower floor afterwards.
+2. **Lever of the centre of mass: at most 12 mm, 4 mm for a ball**, as in Phase 04B. Without that limit balls rolled away before they were grasped.
