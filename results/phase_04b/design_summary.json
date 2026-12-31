@@ -1,0 +1,16 @@
+{
+  "designs": 8,
+  "passed_every_bench_gate": [],
+  "passed_every_arm_check": [],
+  "versions": {
+    "tactile_intelligence": "0.1.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.6.0",
+    "python": "3.12.3",
+    "platform": "Linux-x86_64"
+  },
+  "git": {
+    "commit": "2a4042a5f3a48a6305ac069e51264438605d554c",
+    "dirty": false
+  }
+}

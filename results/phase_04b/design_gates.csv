@@ -1,0 +1,289 @@
+design,gate,quantity,value,low,high,passed
+6 current,T1,"moment error, held",3.89739e-09,0,0.01,True
+6 current,T2,angle error against brush,0.446423,0,0.1,False
+6 current,T3,moment capacity over brush,0.882812,0.95,1.05,False
+6 current,T4,the same beside shear,1.05156,0.93,1.07,True
+6 current,T5,moment reading error,0.00277055,0,0.01,True
+6 current,T6,"turning, held (mrad/s)",0.0117906,0,1,True
+6 current,T6,"sliding, held (um/s)",0.0833231,0,10,True
+6 current,T7,sliding share error,0.0264706,0,0.05,True
+6 current,T7,"first slip, radius over mean",1.22588,1.0,inf,True
+6 current,T8,all taxels slide at,1.08172,0.97,1.1,True
+6 current,T9,creep at 90 % (mrad/s),0.00437161,0,1,True
+6 current,T10,"force ripple, spinning",0.00237612,0,0.05,True
+6 current,T11,warnings and non-finite,0,0,0,True
+6 current,T11,10th load cycle over 1st,0.981903,0,1.05,True
+6 current,T12,"lift, 0.5 against 1 ms",0.0381454,0,0.02,False
+6 current,T13,loop work over stored energy,3.6751,-0.01,inf,True
+6 current,T14,lift over reference,1.07869,0.8,1.2,True
+6 current,G2,slides away at,0.998437,0.98,1.02,True
+6 current,G5,creep at 90 % (um/s),3.72997e-06,0,10,True
+6 current,G7,"solver warnings, rig",0,0,0,True
+6 current,G7,kinetic energy left after 0.2 s,1.63971e-45,0,0.01,True
+6 current,G8,"sliding share, 0.5 against 1 ms",0.0,0,0.03,True
+6 current,G9,share error,0.0037037,0,0.05,True
+6 current,G9,largest fall,0.0,0,0.05,True
+6 current,G10,all taxels slide at,1.0,0.97,1.02,True
+6 current,G11,normal reading error,1.23998e-09,0,0.01,True
+6 current,G11,shear reading error,4.15855e-12,0,0.01,True
+6 current,G12,shift left after unloading,0.0734033,0,0.15,True
+6 current,G13,loop work over stored energy,0.215769,-0.01,inf,True
+6 current,G1,smallest friction ratio,0.965625,0.93,1.05,True
+6 current,G1,largest friction ratio,1.02187,0.93,1.05,True
+6 current,G3,largest force error,1.84351e-06,0,0.01,True
+6 current,G4,largest drift (um/s),2.63471,0,10,True
+6 current,G6,largest force ripple,0.0381543,0,0.05,True
+6 current,G7,non-finite holds,0,0,0,True
+6 current,G8,"friction ratio, 0.5 against 1 ms",0.00625,0,0.02,True
+7 flatter,T1,"moment error, held",4.50314e-08,0,0.01,True
+7 flatter,T2,angle error against brush,0.0209175,0,0.1,True
+7 flatter,T3,moment capacity over brush,0.939063,0.95,1.05,False
+7 flatter,T4,the same beside shear,0.985937,0.93,1.07,True
+7 flatter,T5,moment reading error,0.00253722,0,0.01,True
+7 flatter,T6,"turning, held (mrad/s)",0.166115,0,1,True
+7 flatter,T6,"sliding, held (um/s)",0.730003,0,10,True
+7 flatter,T7,sliding share error,0.0445633,0,0.05,True
+7 flatter,T7,"first slip, radius over mean",1.4086,1.0,inf,True
+7 flatter,T8,all taxels slide at,1.07812,0.97,1.1,True
+7 flatter,T9,creep at 90 % (mrad/s),0.000307828,0,1,True
+7 flatter,T10,"force ripple, spinning",0.00201148,0,0.05,True
+7 flatter,T11,warnings and non-finite,0,0,0,True
+7 flatter,T11,10th load cycle over 1st,1.00933,0,1.05,True
+7 flatter,T12,"lift, 0.5 against 1 ms",0.0324569,0,0.02,False
+7 flatter,T13,loop work over stored energy,3.03535,-0.01,inf,True
+7 flatter,T14,lift over reference,1.24585,0.8,1.2,False
+7 flatter,G2,slides away at,0.998437,0.98,1.02,True
+7 flatter,G5,creep at 90 % (um/s),0.000210681,0,10,True
+7 flatter,G7,"solver warnings, rig",0,0,0,True
+7 flatter,G7,kinetic energy left after 0.2 s,1.63971e-45,0,0.01,True
+7 flatter,G8,"sliding share, 0.5 against 1 ms",0.0,0,0.03,True
+7 flatter,G9,share error,0.00277778,0,0.05,True
+7 flatter,G9,largest fall,0.0,0,0.05,True
+7 flatter,G10,all taxels slide at,1.005,0.97,1.02,True
+7 flatter,G11,normal reading error,1.23998e-09,0,0.01,True
+7 flatter,G11,shear reading error,3.24266e-12,0,0.01,True
+7 flatter,G12,shift left after unloading,0.114642,0,0.15,True
+7 flatter,G13,loop work over stored energy,0.169371,-0.01,inf,True
+7 flatter,G1,smallest friction ratio,0.965625,0.93,1.05,True
+7 flatter,G1,largest friction ratio,1.00313,0.93,1.05,True
+7 flatter,G3,largest force error,4.19988e-06,0,0.01,True
+7 flatter,G4,largest drift (um/s),3.05248,0,10,True
+7 flatter,G6,largest force ripple,0.053927,0,0.05,False
+7 flatter,G7,non-finite holds,0,0,0,True
+7 flatter,G8,"friction ratio, 0.5 against 1 ms",0.0,0,0.02,True
+8 nearly flat,T1,"moment error, held",1.0045e-06,0,0.01,True
+8 nearly flat,T2,angle error against brush,0.0136294,0,0.1,True
+8 nearly flat,T3,moment capacity over brush,0.967188,0.95,1.05,True
+8 nearly flat,T4,the same beside shear,0.985937,0.93,1.07,True
+8 nearly flat,T5,moment reading error,0.00375881,0,0.01,True
+8 nearly flat,T6,"turning, held (mrad/s)",0.305639,0,1,True
+8 nearly flat,T6,"sliding, held (um/s)",3.64986,0,10,True
+8 nearly flat,T7,sliding share error,0.0699346,0,0.05,False
+8 nearly flat,T7,"first slip, radius over mean",1.37939,1.0,inf,True
+8 nearly flat,T8,all taxels slide at,1.07812,0.97,1.1,True
+8 nearly flat,T9,creep at 90 % (mrad/s),5.92391e-07,0,1,True
+8 nearly flat,T10,"force ripple, spinning",0.00181794,0,0.05,True
+8 nearly flat,T11,warnings and non-finite,0,0,0,True
+8 nearly flat,T11,10th load cycle over 1st,1.00461,0,1.05,True
+8 nearly flat,T12,"lift, 0.5 against 1 ms",0.0784169,0,0.02,False
+8 nearly flat,T13,loop work over stored energy,2.78721,-0.01,inf,True
+8 nearly flat,T14,lift over reference,1.32672,0.8,1.2,False
+8 nearly flat,G2,slides away at,0.998437,0.98,1.02,True
+8 nearly flat,G5,creep at 90 % (um/s),0.000786062,0,10,True
+8 nearly flat,G7,"solver warnings, rig",0,0,0,True
+8 nearly flat,G7,kinetic energy left after 0.2 s,1.63971e-45,0,0.01,True
+8 nearly flat,G8,"sliding share, 0.5 against 1 ms",0.0,0,0.03,True
+8 nearly flat,G9,share error,0.00277778,0,0.05,True
+8 nearly flat,G9,largest fall,0.0,0,0.05,True
+8 nearly flat,G10,all taxels slide at,1.005,0.97,1.02,True
+8 nearly flat,G11,normal reading error,1.23998e-09,0,0.01,True
+8 nearly flat,G11,shear reading error,1.94556e-12,0,0.01,True
+8 nearly flat,G12,shift left after unloading,0.0911277,0,0.15,True
+8 nearly flat,G13,loop work over stored energy,0.177155,-0.01,inf,True
+8 nearly flat,G1,smallest friction ratio,0.965625,0.93,1.05,True
+8 nearly flat,G1,largest friction ratio,0.996875,0.93,1.05,True
+8 nearly flat,G3,largest force error,3.42229e-05,0,0.01,True
+8 nearly flat,G4,largest drift (um/s),3.02882,0,10,True
+8 nearly flat,G6,largest force ripple,0.0446199,0,0.05,True
+8 nearly flat,G7,non-finite holds,0,0,0,True
+8 nearly flat,G8,"friction ratio, 0.5 against 1 ms",0.0,0,0.02,True
+9 coupled,T1,"moment error, held",9.77965e-10,0,0.01,True
+9 coupled,T2,angle error against brush,0.521657,0,0.1,False
+9 coupled,T3,moment capacity over brush,0.929688,0.95,1.05,False
+9 coupled,T4,the same beside shear,0.967188,0.93,1.07,True
+9 coupled,T5,moment reading error,0.0105796,0,0.01,False
+9 coupled,T6,"turning, held (mrad/s)",0.0119217,0,1,True
+9 coupled,T6,"sliding, held (um/s)",0.0818088,0,10,True
+9 coupled,T7,sliding share error,0.0593137,0,0.05,False
+9 coupled,T7,"first slip, radius over mean",1.22588,1.0,inf,True
+9 coupled,T8,all taxels slide at,1.05297,0.97,1.1,True
+9 coupled,T9,creep at 90 % (mrad/s),0.00266559,0,1,True
+9 coupled,T10,"force ripple, spinning",0.00367036,0,0.05,True
+9 coupled,T11,warnings and non-finite,0,0,0,True
+9 coupled,T11,10th load cycle over 1st,0.97017,0,1.05,True
+9 coupled,T12,"lift, 0.5 against 1 ms",0.020639,0,0.02,False
+9 coupled,T13,loop work over stored energy,3.06997,-0.01,inf,True
+9 coupled,T14,lift over reference,0.794477,0.8,1.2,False
+9 coupled,G2,slides away at,0.998437,0.98,1.02,True
+9 coupled,G5,creep at 90 % (um/s),4.30932e-07,0,10,True
+9 coupled,G7,"solver warnings, rig",0,0,0,True
+9 coupled,G7,kinetic energy left after 0.2 s,1.43646e-44,0,0.01,True
+9 coupled,G8,"sliding share, 0.5 against 1 ms",0.0,0,0.03,True
+9 coupled,G9,share error,0.0576389,0,0.05,False
+9 coupled,G9,largest fall,0.0,0,0.05,True
+9 coupled,G10,all taxels slide at,1.0,0.97,1.02,True
+9 coupled,G11,normal reading error,1.23999e-09,0,0.01,True
+9 coupled,G11,shear reading error,3.18626e-12,0,0.01,True
+9 coupled,G12,shift left after unloading,0.0981836,0,0.15,True
+9 coupled,G13,loop work over stored energy,0.207774,-0.01,inf,True
+9 coupled,G1,smallest friction ratio,0.971875,0.93,1.05,True
+9 coupled,G1,largest friction ratio,1.00937,0.93,1.05,True
+9 coupled,G3,largest force error,0.000109704,0,0.01,True
+9 coupled,G4,largest drift (um/s),2.69107,0,10,True
+9 coupled,G6,largest force ripple,0.0290992,0,0.05,True
+9 coupled,G7,non-finite holds,0,0,0,True
+9 coupled,G8,"friction ratio, 0.5 against 1 ms",0.00625,0,0.02,True
+10 strongly coupled,T1,"moment error, held",1.00072e-09,0,0.01,True
+10 strongly coupled,T2,angle error against brush,0.532592,0,0.1,False
+10 strongly coupled,T3,moment capacity over brush,0.939063,0.95,1.05,False
+10 strongly coupled,T4,the same beside shear,0.967188,0.93,1.07,True
+10 strongly coupled,T5,moment reading error,0.0270503,0,0.01,False
+10 strongly coupled,T6,"turning, held (mrad/s)",0.0118484,0,1,True
+10 strongly coupled,T6,"sliding, held (um/s)",0.0804218,0,10,True
+10 strongly coupled,T7,sliding share error,0.0683824,0,0.05,False
+10 strongly coupled,T7,"first slip, radius over mean",1.22588,1.0,inf,True
+10 strongly coupled,T8,all taxels slide at,0.955937,0.97,1.1,False
+10 strongly coupled,T9,creep at 90 % (mrad/s),0.004668,0,1,True
+10 strongly coupled,T10,"force ripple, spinning",0.00283399,0,0.05,True
+10 strongly coupled,T11,warnings and non-finite,0,0,0,True
+10 strongly coupled,T11,10th load cycle over 1st,0.965805,0,1.05,True
+10 strongly coupled,T12,"lift, 0.5 against 1 ms",0.0525167,0,0.02,False
+10 strongly coupled,T13,loop work over stored energy,2.65744,-0.01,inf,True
+10 strongly coupled,T14,lift over reference,0.652952,0.8,1.2,False
+10 strongly coupled,G2,slides away at,0.998437,0.98,1.02,True
+10 strongly coupled,G5,creep at 90 % (um/s),3.17775e-06,0,10,True
+10 strongly coupled,G7,"solver warnings, rig",0,0,0,True
+10 strongly coupled,G7,kinetic energy left after 0.2 s,4.22454e-45,0,0.01,True
+10 strongly coupled,G8,"sliding share, 0.5 against 1 ms",0.0,0,0.03,True
+10 strongly coupled,G9,share error,0.0851852,0,0.05,False
+10 strongly coupled,G9,largest fall,0.181818,0,0.05,False
+10 strongly coupled,G10,all taxels slide at,1.0,0.97,1.02,True
+10 strongly coupled,G11,normal reading error,1.23998e-09,0,0.01,True
+10 strongly coupled,G11,shear reading error,2.6228e-12,0,0.01,True
+10 strongly coupled,G12,shift left after unloading,0.090318,0,0.15,True
+10 strongly coupled,G13,loop work over stored energy,0.189031,-0.01,inf,True
+10 strongly coupled,G1,smallest friction ratio,0.971875,0.93,1.05,True
+10 strongly coupled,G1,largest friction ratio,1.01562,0.93,1.05,True
+10 strongly coupled,G3,largest force error,3.62832e-07,0,0.01,True
+10 strongly coupled,G4,largest drift (um/s),2.43901,0,10,True
+10 strongly coupled,G6,largest force ripple,0.0444692,0,0.05,True
+10 strongly coupled,G7,non-finite holds,0,0,0,True
+10 strongly coupled,G8,"friction ratio, 0.5 against 1 ms",0.0,0,0.02,True
+11 thin layer,T1,"moment error, held",7.63317e-06,0,0.01,True
+11 thin layer,T2,angle error against brush,0.290548,0,0.1,False
+11 thin layer,T3,moment capacity over brush,0.957812,0.95,1.05,True
+11 thin layer,T4,the same beside shear,0.957812,0.93,1.07,True
+11 thin layer,T5,moment reading error,0.0029506,0,0.01,True
+11 thin layer,T6,"turning, held (mrad/s)",1.4255,0,1,False
+11 thin layer,T6,"sliding, held (um/s)",8.97463,0,10,True
+11 thin layer,T7,sliding share error,0.00751634,0,0.05,True
+11 thin layer,T7,"first slip, radius over mean",1.0,1.0,inf,True
+11 thin layer,T8,all taxels slide at,0.963125,0.97,1.1,False
+11 thin layer,T9,creep at 90 % (mrad/s),0.318231,0,1,True
+11 thin layer,T10,"force ripple, spinning",0.000625082,0,0.05,True
+11 thin layer,T11,warnings and non-finite,0,0,0,True
+11 thin layer,T11,10th load cycle over 1st,1.43627,0,1.05,False
+11 thin layer,T12,"lift, 0.5 against 1 ms",0.0199829,0,0.02,True
+11 thin layer,T13,loop work over stored energy,7.07615,-0.01,inf,True
+11 thin layer,T14,lift over reference,1.13274,0.8,1.2,True
+11 thin layer,G2,slides away at,0.998437,0.98,1.02,True
+11 thin layer,G5,creep at 90 % (um/s),5.44368e-05,0,10,True
+11 thin layer,G7,"solver warnings, rig",0,0,0,True
+11 thin layer,G7,kinetic energy left after 0.2 s,3.16807e-46,0,0.01,True
+11 thin layer,G8,"sliding share, 0.5 against 1 ms",0.0,0,0.03,True
+11 thin layer,G9,share error,0.0,0,0.05,True
+11 thin layer,G9,largest fall,0.0,0,0.05,True
+11 thin layer,G10,all taxels slide at,0.995,0.97,1.02,True
+11 thin layer,G11,normal reading error,1.23196e-09,0,0.01,True
+11 thin layer,G11,shear reading error,5.35306e-12,0,0.01,True
+11 thin layer,G12,shift left after unloading,0.417508,0,0.15,False
+11 thin layer,G13,loop work over stored energy,0.186042,-0.01,inf,True
+11 thin layer,G1,smallest friction ratio,0.978125,0.93,1.05,True
+11 thin layer,G1,largest friction ratio,1.00313,0.93,1.05,True
+11 thin layer,G3,largest force error,9.01517e-07,0,0.01,True
+11 thin layer,G4,largest drift (um/s),1.61222,0,10,True
+11 thin layer,G6,largest force ripple,0.0527953,0,0.05,False
+11 thin layer,G7,non-finite holds,0,0,0,True
+11 thin layer,G8,"friction ratio, 0.5 against 1 ms",0.0,0,0.02,True
+12 soft in shear,T1,"moment error, held",0.000234034,0,0.01,True
+12 soft in shear,T2,angle error against brush,0.459861,0,0.1,False
+12 soft in shear,T3,moment capacity over brush,0.0,0.95,1.05,False
+12 soft in shear,T4,the same beside shear,0.0,0.93,1.07,False
+12 soft in shear,T5,moment reading error,0.00317214,0,0.01,True
+12 soft in shear,T6,"turning, held (mrad/s)",0.135326,0,1,True
+12 soft in shear,T6,"sliding, held (um/s)",0.0199938,0,10,True
+12 soft in shear,T7,sliding share error,0.0303922,0,0.05,True
+12 soft in shear,T7,"first slip, radius over mean",1.22588,1.0,inf,True
+12 soft in shear,T8,all taxels slide at,0.0,0.97,1.1,False
+12 soft in shear,T9,creep at 90 % (mrad/s),0.460426,0,1,True
+12 soft in shear,T10,"force ripple, spinning",0.00503948,0,0.05,True
+12 soft in shear,T11,warnings and non-finite,0,0,0,True
+12 soft in shear,T11,10th load cycle over 1st,0.982176,0,1.05,True
+12 soft in shear,T12,"lift, 0.5 against 1 ms",0.0147849,0,0.02,True
+12 soft in shear,T13,loop work over stored energy,4.3081,-0.01,inf,True
+12 soft in shear,T14,lift over reference,1.05167,0.8,1.2,True
+12 soft in shear,G2,slides away at,0.995313,0.98,1.02,True
+12 soft in shear,G5,creep at 90 % (um/s),4.39503e-08,0,10,True
+12 soft in shear,G7,"solver warnings, rig",0,0,0,True
+12 soft in shear,G7,kinetic energy left after 0.2 s,1.81969e-45,0,0.01,True
+12 soft in shear,G8,"sliding share, 0.5 against 1 ms",0.0,0,0.03,True
+12 soft in shear,G9,share error,0.0037037,0,0.05,True
+12 soft in shear,G9,largest fall,0.0,0,0.05,True
+12 soft in shear,G10,all taxels slide at,0.995,0.97,1.02,True
+12 soft in shear,G11,normal reading error,1.23999e-09,0,0.01,True
+12 soft in shear,G11,shear reading error,2.36401e-10,0,0.01,True
+12 soft in shear,G12,shift left after unloading,0.125031,0,0.15,True
+12 soft in shear,G13,loop work over stored energy,0.544065,-0.01,inf,True
+12 soft in shear,G1,smallest friction ratio,nan,0.93,1.05,False
+12 soft in shear,G1,largest friction ratio,nan,0.93,1.05,False
+12 soft in shear,G3,largest force error,1.14804e-09,0,0.01,True
+12 soft in shear,G4,largest drift (um/s),0.00365751,0,10,True
+12 soft in shear,G6,largest force ripple,0.0328493,0,0.05,True
+12 soft in shear,G7,non-finite holds,0,0,0,True
+12 soft in shear,G8,"friction ratio, 0.5 against 1 ms",0.00625,0,0.02,True
+13 fine,T1,"moment error, held",4.86266e-08,0,0.01,True
+13 fine,T2,angle error against brush,0.0402792,0,0.1,True
+13 fine,T3,moment capacity over brush,0.910937,0.95,1.05,False
+13 fine,T4,the same beside shear,1.05156,0.93,1.07,True
+13 fine,T5,moment reading error,0.00408835,0,0.01,True
+13 fine,T6,"turning, held (mrad/s)",0.0245907,0,1,True
+13 fine,T6,"sliding, held (um/s)",0.556416,0,10,True
+13 fine,T7,sliding share error,0.0820513,0,0.05,False
+13 fine,T7,"first slip, radius over mean",1.4086,1.0,inf,True
+13 fine,T8,all taxels slide at,0.0,0.97,1.1,False
+13 fine,T9,creep at 90 % (mrad/s),0.0385706,0,1,True
+13 fine,T10,"force ripple, spinning",0.000664512,0,0.05,True
+13 fine,T11,warnings and non-finite,0,0,0,True
+13 fine,T11,10th load cycle over 1st,0.990809,0,1.05,True
+13 fine,T12,"lift, 0.5 against 1 ms",0.0418831,0,0.02,False
+13 fine,T13,loop work over stored energy,3.18295,-0.01,inf,True
+13 fine,T14,lift over reference,1.07817,0.8,1.2,True
+13 fine,G2,slides away at,0.998437,0.98,1.02,True
+13 fine,G5,creep at 90 % (um/s),2.76847e-06,0,10,True
+13 fine,G7,"solver warnings, rig",0,0,0,True
+13 fine,G7,kinetic energy left after 0.2 s,5.75886e-46,0,0.01,True
+13 fine,G8,"sliding share, 0.5 against 1 ms",0.0,0,0.03,True
+13 fine,G9,share error,0.00189702,0,0.05,True
+13 fine,G9,largest fall,0.0487805,0,0.05,True
+13 fine,G10,all taxels slide at,1.01,0.97,1.02,True
+13 fine,G11,normal reading error,1.23998e-09,0,0.01,True
+13 fine,G11,shear reading error,3.00347e-12,0,0.01,True
+13 fine,G12,shift left after unloading,0.0632102,0,0.15,True
+13 fine,G13,loop work over stored energy,0.184715,-0.01,inf,True
+13 fine,G1,smallest friction ratio,0.978125,0.93,1.05,True
+13 fine,G1,largest friction ratio,1.02187,0.93,1.05,True
+13 fine,G3,largest force error,4.28486e-07,0,0.01,True
+13 fine,G4,largest drift (um/s),0.398311,0,10,True
+13 fine,G6,largest force ripple,0.0421163,0,0.05,True
+13 fine,G7,non-finite holds,0,0,0,True
+13 fine,G8,"friction ratio, 0.5 against 1 ms",0.00625,0,0.02,True

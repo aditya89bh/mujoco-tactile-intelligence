@@ -1,0 +1,9 @@
+design,case,reference_n,measured_over_reference
+6 current,pads 6 mm beside the centre,8.96695,1.00391
+6 current,pads 14 mm beside the centre,16.6451,1.00391
+6 current,centre of mass 6 mm off,9.00006,1.00391
+6 current,"bar, pitch 45 deg in 0.8 s",29.6886,0.989844
+6 current,"new: 0.15 kg, 0.7, pads 8 mm beside",5.19531,1.00391
+6 current,"new: 0.5 kg, 0.4, pads 4 mm beside",12.4589,1.00391
+6 current,"new: 0.8 kg, 0.6, centre of mass 10 mm off",28.4465,1.01797
+6 current,"new: 0.2 kg, 0.3, pads 12 mm beside",13.6396,1.00391

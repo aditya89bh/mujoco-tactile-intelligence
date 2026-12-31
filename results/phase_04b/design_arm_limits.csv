@@ -1,0 +1,42 @@
+design,study,label,shape,mass_kg,friction,timestep_ms,bias_corrected,gravity_m_s2,peak_tangential_load_n,peak_closing_load_n,lever_mm,critical_stage,centred_force_n,predicted_force_n,expected_ratio_for_1mm,measured_over_predicted,bracket_halfwidth
+6 current,grid,cuboid 0.3 kg 0.5,cuboid,0.3,0.5,1.0,True,9.81,3.42479,0.0310056,0.000856227,lift,3.42479,3.42479,0.984213,0.992188,0.0078125
+6 current,grid,cylinder 0.8 kg 0.3,cylinder,0.8,0.3,1.0,True,9.81,9.14732,0.167006,0.00588322,lift,15.2455,15.2455,0.985434,0.992188,0.0078125
+6 current,grid,sphere 0.1 kg 0.8,sphere,0.1,0.8,1.0,True,9.81,1.14132,0.00266551,0.000106679,lift,0.713328,0.713328,0.984014,1.00781,0.0078125
+6 current,"dynamic, 1 m/s^2 gravity",lift 0.10 m in 0.4 s,cuboid,0.8,0.3,1.0,True,1.0,3.70286,0.142638,0.0135598,transport,6.17143,6.17143,0.910225,0.929688,0.0078125
+6 current,"dynamic, 1 m/s^2 gravity",across 0.12 m in 0.6 s,cuboid,0.8,0.3,1.0,True,1.0,1.749,0.142638,0.0221094,transport,2.915,2.915,0.913024,0.929688,0.0078125
+6 current,dynamic,lift 0.10 m in 0.4 s,cuboid,0.5,0.5,1.0,True,9.81,6.7125,0.156438,0.00283822,transport,6.7125,6.7125,0.969163,0.976562,0.0078125
+6 current,dynamic,across 0.12 m in 0.6 s,cuboid,0.5,0.5,1.0,True,9.81,5.1277,0.156438,5.72388e-06,lift,5.1277,5.1277,0.996822,0.992188,0.0078125
+6 current,dynamic,roll 45 deg in 0.8 s,cuboid,0.5,0.5,1.0,True,9.81,5.1277,3.46544,5.72388e-06,lift,5.1277,5.1277,0.996822,0.992188,0.0078125
+6 current,rotational acceleration,"bar, pitch 45 deg in 0.8 s",cuboid,0.5,0.5,1.0,True,9.81,5.12766,0.156224,17.3316,rotate,5.12766,19.1547,,,
+6 current,off-centre grasp,pads 6 mm beside the centre,cuboid,0.3,0.5,1.0,True,9.81,3.42466,0.0241322,6.00078,lift,3.42466,6.85769,,,
+6 current,off-centre grasp,pads 14 mm beside the centre,cuboid,0.3,0.5,1.0,True,9.81,3.42671,0.0187249,14.0033,lift,3.42671,11.9943,,,
+6 current,off-centre grasp,pads 15 mm above the centre,cuboid,0.3,0.5,1.0,True,9.81,3.42485,0.0289291,0.000901744,lift,3.42485,3.42485,0.984207,0.992188,0.0078125
+6 current,asymmetric mass,centre of mass 6 mm off,cuboid,0.3,0.5,1.0,True,9.81,3.42467,0.0227319,6.00082,lift,3.42467,6.8577,,,
+7 flatter,rotational acceleration,"bar, pitch 45 deg in 0.8 s",cuboid,0.5,0.5,1.0,True,9.81,5.12764,0.171385,17.3367,rotate,5.12764,16.6346,,,
+7 flatter,off-centre grasp,pads 6 mm beside the centre,cuboid,0.3,0.5,1.0,True,9.81,3.42484,0.0245795,6.00099,lift,3.42484,6.18579,,1.11719,0.0078125
+7 flatter,off-centre grasp,pads 14 mm beside the centre,cuboid,0.3,0.5,1.0,True,9.81,3.42487,0.018903,14.0012,lift,3.42487,10.7161,,1.16406,0.0078125
+7 flatter,asymmetric mass,centre of mass 6 mm off,cuboid,0.3,0.5,1.0,True,9.81,3.42477,0.0229388,6.00074,lift,3.42477,6.18565,,1.11719,0.0078125
+8 nearly flat,rotational acceleration,"bar, pitch 45 deg in 0.8 s",cuboid,0.5,0.5,1.0,True,9.81,5.12764,0.171385,17.3762,rotate,5.12764,14.9234,,1.08594,0.0078125
+8 nearly flat,off-centre grasp,pads 6 mm beside the centre,cuboid,0.3,0.5,1.0,True,9.81,3.42485,0.0245799,6.00099,lift,3.42485,5.69916,,1.03906,0.0078125
+8 nearly flat,off-centre grasp,pads 14 mm beside the centre,cuboid,0.3,0.5,1.0,True,9.81,3.4249,0.0189046,14.0012,lift,3.4249,9.44438,,1.07031,0.0078125
+8 nearly flat,asymmetric mass,centre of mass 6 mm off,cuboid,0.3,0.5,1.0,True,9.81,3.42477,0.0229379,6.00074,lift,3.42477,5.69903,,1.03906,0.0078125
+9 coupled,rotational acceleration,"bar, pitch 45 deg in 0.8 s",cuboid,0.5,0.5,1.0,True,9.81,5.12764,0.167247,17.3346,rotate,5.12764,19.1711,,,
+9 coupled,off-centre grasp,pads 6 mm beside the centre,cuboid,0.3,0.5,1.0,True,9.81,3.4248,0.0241639,6.00093,lift,3.4248,6.85797,,1.22656,0.0078125
+9 coupled,off-centre grasp,pads 14 mm beside the centre,cuboid,0.3,0.5,1.0,True,9.81,3.42642,0.0186803,14.0032,lift,3.42642,11.9933,,,
+9 coupled,asymmetric mass,centre of mass 6 mm off,cuboid,0.3,0.5,1.0,True,9.81,3.42476,0.022767,6.00077,lift,3.42476,6.85787,,1.24219,0.0078125
+10 strongly coupled,rotational acceleration,"bar, pitch 45 deg in 0.8 s",cuboid,0.5,0.5,1.0,True,9.81,5.12763,0.176912,17.3198,rotate,5.12763,19.1579,,,
+10 strongly coupled,off-centre grasp,pads 6 mm beside the centre,cuboid,0.3,0.5,1.0,True,9.81,3.42493,0.0241662,6.00106,lift,3.42493,6.85821,,1.17969,0.0078125
+10 strongly coupled,off-centre grasp,pads 14 mm beside the centre,cuboid,0.3,0.5,1.0,True,9.81,3.42573,0.0189013,14.0026,lift,3.42573,11.9909,,1.24219,0.0078125
+10 strongly coupled,asymmetric mass,centre of mass 6 mm off,cuboid,0.3,0.5,1.0,True,9.81,3.42482,0.0227527,6.00073,lift,3.42482,6.85801,,1.19531,0.0078125
+11 thin layer,rotational acceleration,"bar, pitch 45 deg in 0.8 s",cuboid,0.5,0.5,1.0,True,9.81,5.12764,0.158086,17.3166,rotate,5.12764,24.6687,,,
+11 thin layer,off-centre grasp,pads 6 mm beside the centre,cuboid,0.3,0.5,1.0,True,9.81,3.42477,0.0294817,6.00095,lift,3.42477,8.40557,,1.21094,0.0078125
+11 thin layer,off-centre grasp,pads 14 mm beside the centre,cuboid,0.3,0.5,1.0,True,9.81,3.42485,0.0261882,14.0019,lift,3.42485,15.6677,,,
+11 thin layer,asymmetric mass,centre of mass 6 mm off,cuboid,0.3,0.5,1.0,True,9.81,3.42469,0.0196318,6.00068,lift,3.42469,8.40538,,1.22656,0.0078125
+12 soft in shear,rotational acceleration,"bar, pitch 45 deg in 0.8 s",cuboid,0.5,0.5,1.0,True,9.81,5.12772,0.16219,17.3114,rotate,5.12772,19.142,,,
+12 soft in shear,off-centre grasp,pads 6 mm beside the centre,cuboid,0.3,0.5,1.0,True,9.81,3.42332,0.0259813,6.00082,lift,3.42332,6.85499,,,
+12 soft in shear,off-centre grasp,pads 14 mm beside the centre,cuboid,0.3,0.5,1.0,True,9.81,3.43125,0.0212037,14.0106,lift,3.43125,12.0215,,,
+12 soft in shear,asymmetric mass,centre of mass 6 mm off,cuboid,0.3,0.5,1.0,True,9.81,3.42407,0.0268555,6.0013,lift,3.42407,6.8565,,,
+13 fine,rotational acceleration,"bar, pitch 45 deg in 0.8 s",cuboid,0.5,0.5,1.0,True,9.81,5.12765,0.168627,17.3177,rotate,5.12765,18.9941,,,
+13 fine,off-centre grasp,pads 6 mm beside the centre,cuboid,0.3,0.5,1.0,True,9.81,3.42475,0.0242566,6.00088,lift,3.42475,6.88796,,,
+13 fine,off-centre grasp,pads 14 mm beside the centre,cuboid,0.3,0.5,1.0,True,9.81,3.42636,0.0187687,14.0031,lift,3.42636,12.1173,,,
+13 fine,asymmetric mass,centre of mass 6 mm off,cuboid,0.3,0.5,1.0,True,9.81,3.42472,0.0228884,6.00079,lift,3.42472,6.8879,,,

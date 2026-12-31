@@ -126,3 +126,12 @@ Largest turn at 1.3 times the static requirement, 6 mm beside:
 Against a flat face the pressure is more even, though, so a nearly flat tip should leave less partial slip to observe before gross slip. **Design 12, the more realistic one for rubber, turns
 most.** The current fingertip is a favourable assumption.
 
+## On the arm
+
+![Designs](figures/fingertip_designs.png)
+
+- **Current design:** A1 and A3-A8 pass, **A2 fails** as in Phase 03. Full table: [report](phase_04b_report.md#6-checks-on-the-arm).
+- **A2d:** 0.99-1.02 of the dynamic reference in eight cases, four of them new. The simulation is right about this model; the old prediction was not.
+- **Design 8 meets A2 as written** (1.04-1.09), but not three bench gates. It is not accepted, and its other arm checks were not run.
+- **Design 7** misses A2 at 1.12-1.16 and above. All others miss it by more.
+

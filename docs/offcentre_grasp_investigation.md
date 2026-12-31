@@ -61,6 +61,9 @@ A shear stiffness of four times the normal one was planned but cannot be simulat
 
 **On the arm it is the same:** at 1.2 times the old prediction, 71, 73 and 82 mrad for 6, 10 and 14 mm, against 75, 75 and 86 on the bench and 70, 72 and 81 by the reference.
 
+Measured again as in check A2, but against the dynamic reference, the limit on the arm is **0.99-1.02 of the prediction in eight cases**, four of them new
+([A2d](fingertip_design_validation.md#on-the-arm)).
+
 ### The hypotheses
 
 | | Verdict | Evidence |
