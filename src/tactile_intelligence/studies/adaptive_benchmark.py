@@ -201,7 +201,8 @@ def pilot(output: Path, workers: int | None = None) -> None:
     few = {name: values[:1] for name, values in PILOT_SETTINGS.items()}
     again = run_set(AdaptiveSet.PILOT, few, PILOT_LAWS, designs, workers)
     first = {(r["controller"], r["setting"], r["scenario"]): r for r in rows}
-    same = all(first[r["controller"], r["setting"], r["scenario"]] == r for r in again)
+    # As text, because a missing time is not equal to itself.
+    same = all(repr(first[r["controller"], r["setting"], r["scenario"]]) == repr(r) for r in again)
     write_csv(output / "pilot.csv", rows)
     write_csv(output / "pilot_settings.csv", setting_rows(rows))
     reference = runs_of(rows, C1)
