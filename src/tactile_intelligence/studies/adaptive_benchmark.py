@@ -493,7 +493,9 @@ def _maybe(value: FloatArray) -> float | None:
 
 
 def _named(found: Any) -> dict[str, float]:
-    return {("difference" if k == "value" else k): v for k, v in dataclasses.asdict(found).items()}
+    """Fields as columns; ``first`` and ``second`` of a table are the controllers' names."""
+    names = {"value": "difference", "first": "first_value", "second": "second_value"}
+    return {names.get(k, k): v for k, v in dataclasses.asdict(found).items()}
 
 
 def _by_part(rows: Sequence[Row], names: Sequence[str], rules: Frozen) -> list[Row]:

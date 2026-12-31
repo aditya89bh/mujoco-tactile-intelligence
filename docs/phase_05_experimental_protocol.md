@@ -208,3 +208,9 @@ cores. The pilot measures it.
   that the outcome cannot be told as a surprise later.
 - With a floor of 10 N, C3 has no value at the lowest level (7.49 N). At the middle level it lies just above its floor, so there it differs from C1 only when the load asks for more.
 - The power is high because paired controllers keep nearly the same objects at that level.
+
+**2026-12-31, while the comparison runs, before any of its results were looked at.**
+
+12. **Two tables lost the names of the controllers.** In `primary.csv` and `secondary.csv` the measured success of both controllers overwrote the columns with their names. A test of the
+    tables on invented episodes showed it. Episodes, statistics and rules are not affected. The run continues on the frozen commit, and `study adaptive-tables` writes its tables again from
+    the saved episodes.

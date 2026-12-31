@@ -49,7 +49,9 @@ STUDIES = {
     "adaptive-pilot": ("phase_05", "adaptive_pilot"),
     "adaptive-tuning": ("phase_05", "adaptive_tuning"),
     "adaptive-comparison": ("phase_05", "adaptive_comparison"),
+    "adaptive-tables": ("phase_05", "adaptive_tables"),
     "adaptive-sensors": ("phase_05", "adaptive_sensors"),
+    "adaptive-latency": ("phase_05", "adaptive_latency"),
     "adaptive-examples": ("phase_05", "adaptive_examples"),
 }
 
