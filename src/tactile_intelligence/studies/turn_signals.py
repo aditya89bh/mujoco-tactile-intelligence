@@ -168,8 +168,9 @@ def series(episode: TurnEpisode, load: str, every: int = 5) -> list[Row]:
                 ),
                 "turn_mrad": 1e3 * float(episode.turn_rad[step]),
                 "shift_um": 1e6 * float(episode.displacement_m[step]),
-                "contact_moment_mnm": 1e3 * float(episode.moment_n_m[step].mean()),
-                "obs_moment_mnm": 1e3 * float(moment[step].mean()),
+                "contact_moment_mnm": 1e3 * float(np.abs(episode.moment_n_m[step]).mean()),
+                # The pads face each other, so their moments have opposite signs.
+                "obs_moment_mnm": 1e3 * float(np.abs(moment[step]).mean()),
                 "obs_shear_n": float(np.linalg.norm(frame[..., 1:].sum(axis=1), axis=-1).mean()),
                 "obs_active_taxels": float((frame[..., 0] > 0.02).sum(axis=1).mean()),
                 "obs_patch_stretch_um": 1e6 * float(stretched.mean()) if stretched.size else 0.0,

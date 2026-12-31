@@ -1,0 +1,25 @@
+# Centre of mass 6 mm beside the pads, gripped with the force that the static model of check A2
+# asks for. The object is not dropped. It turns by 19 degrees.
+name = "offcentre_weak"
+
+[object]
+shape = "cuboid"
+size_m = [0.05, 0.05, 0.08]
+mass_kg = 0.3
+friction = 0.5
+centre_of_mass_shift_m = [0.0, 0.006, 0.0]
+
+[gripper]
+friction_loss_n = 0.0
+
+[controller]
+target_force_n = 6.86
+
+[sequence]
+settle_s = 0.05
+grasp_s = 0.6
+lift_s = 0.6
+hold_s = 0.4
+release_s = 0.05
+
+[fingertip]

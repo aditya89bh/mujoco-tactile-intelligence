@@ -10,11 +10,15 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from tactile_intelligence.config import TactileConfig, load_config, load_manipulation
+from tactile_intelligence.detection.detectors import DetectorDesign
 from tactile_intelligence.experiments.episode import run_episode
 from tactile_intelligence.experiments.manipulation import run_manipulation
 from tactile_intelligence.experiments.provenance import save_run
 
-DESIGNS = Path("results/phase_04/detector_designs.json")
+DESIGNS = (
+    Path("results/phase_04/detector_designs.json"),
+    Path("results/phase_04b/turn_detector_designs.json"),
+)
 STUDIES = {
     "physics": ("phase_01", "physics"),
     "tuning": ("phase_01", "tuning"),
@@ -79,6 +83,9 @@ def _parser() -> argparse.ArgumentParser:
     tactile.add_argument(
         "--detector", help='show a slip detector in the video, such as "D3 distribution"'
     )
+    tactile.add_argument(
+        "--turning", action="store_true", help="show the object's angle, not its displacement"
+    )
     tactile.add_argument("--view", action="store_true", help="show the pressure maps live")
     tactile.add_argument("--record", type=Path, help="save the labelled episode as npz")
 
@@ -137,9 +144,11 @@ def _tactile(options: argparse.Namespace) -> None:
         if options.detector:
             from tactile_intelligence.studies.slip_detection import load_designs
 
-            designs = load_designs(DESIGNS, "moderate", "risk")
+            designs: dict[str, DetectorDesign] = {}
+            for path in filter(Path.exists, DESIGNS):
+                designs |= load_designs(path, "moderate", "risk")
             detector = (options.detector, designs[options.detector])
-        episode = render_video(config, options.video, detector=detector)
+        episode = render_video(config, options.video, detector=detector, turning=options.turning)
     elif options.view:
         from tactile_intelligence.tactile_media import watch
 
@@ -181,10 +190,12 @@ def main(arguments: Sequence[str] | None = None) -> int:
             laboratory_figures,
             slip_figures,
             tactile_figures,
+            turn_figures,
         )
 
         figures.run(options.results / "phase_01", options.output)
         laboratory_figures.run(options.results / "phase_02", options.output)
         tactile_figures.run(options.results / "phase_03", options.output)
         slip_figures.run(options.results / "phase_04", options.output)
+        turn_figures.run(options.results / "phase_04b", options.output)
     return 0

@@ -22,6 +22,7 @@ from tactile_intelligence.config import ExperimentConfig
 from tactile_intelligence.detection.detectors import DetectorDesign, SlipDetector
 from tactile_intelligence.environments.base import GraspEnvironment
 from tactile_intelligence.environments.bench import GripperBench
+from tactile_intelligence.experiments.metrics import SLIP_ROTATION_RAD
 from tactile_intelligence.experiments.sequence import Phase
 from tactile_intelligence.experiments.tactile_episodes import TactileEpisode, record_episode
 from tactile_intelligence.experiments.trace import Trace
@@ -57,6 +58,17 @@ def contact_states(trace: Trace) -> NDArray[np.int64]:
     states[trace["truth/taxel_slip_speed_m_s"][:, 0] >= SLIDING_M_S] = 3
     states[trace["truth/taxel_normal_n"][:, 0] <= 1e-6] = 0
     return states
+
+
+def turned_angle(episode: TactileEpisode) -> NDArray[np.float64]:
+    """Angle (rad) of the object about the closing axis since the lift, for every row."""
+    every = round(len(episode.result.trace["time_s"]) / len(episode.trace["time_s"]))
+    matrices = episode.result.trace["truth/object_rotation_in_gripper"][::every]
+    matrices = matrices.reshape(-1, 3, 3)
+    angle = np.unwrap(np.arctan2(matrices[:, 2, 1], matrices[:, 1, 1]))
+    first = int(np.flatnonzero(episode.trace["phase"] == Phase.LIFT)[0])
+    turned: NDArray[np.float64] = angle - angle[first]
+    return turned
 
 
 @dataclass(frozen=True)
@@ -112,7 +124,12 @@ class TactilePanel:
     """One fingertip: pressure map with shear, contact states, and curves over time."""
 
     def __init__(
-        self, episode: TactileEpisode, *, scene: bool, detector: DetectorTrace | None = None
+        self,
+        episode: TactileEpisode,
+        *,
+        scene: bool,
+        detector: DetectorTrace | None = None,
+        turning: bool = False,
     ) -> None:
         import matplotlib.pyplot as plt
         from matplotlib.colors import ListedColormap
@@ -140,6 +157,8 @@ class TactilePanel:
         self._states = contact_states(trace)
         offset = trace["truth/object_in_gripper_m"][:, 1:]
         moved = np.linalg.norm(offset - offset[first], axis=1) * 1e3
+        if turning:
+            moved = np.degrees(np.abs(turned_angle(episode)))
         moved[~carried] = np.nan
         self._labels = trace["label/object_state"]
         centres = self._normal @ np.column_stack([a.ravel() for a in self._grid])
@@ -201,7 +220,10 @@ class TactilePanel:
         if detector is not None:
             observed_title = f"Detector output: {detector.name}, score / threshold"
         style(load, observed_title, "time (s)", "")
-        style(motion, "True object displacement in the hand (mm)", "time (s)", "")
+        motion_title = "True object displacement in the hand (mm)"
+        if turning:
+            motion_title = "True turn of the object in the hand (degrees)"
+        style(motion, motion_title, "time (s)", "")
         shear = np.linalg.norm(self._shear.sum(axis=1), axis=1)
         self._curves = [(motion.plot([], [], color=BLUE, linewidth=2)[0], moved)]
         if detector is None:
@@ -222,6 +244,9 @@ class TactilePanel:
             load.set_ylim(0, 1.6)
             load.legend(frameon=False, fontsize=8, ncols=2, loc="upper left")
         motion.set_ylim(0, min(3.0, max(0.2, 1.2 * float(np.nanmax(moved)))))
+        if turning:
+            motion.set_ylim(0, min(25.0, max(5.0, 1.2 * float(np.nanmax(moved)))))
+            motion.axhline(np.degrees(SLIP_ROTATION_RAD), color=MUTED, linewidth=1)
         for state, text in ((SlipState.GROSS, "gross slip"),):
             when = episode.onset_s(state)
             if when is not None:
@@ -270,8 +295,12 @@ def render_video(
     path: Path,
     slowdown: float = 4.0,
     detector: tuple[str, DetectorDesign] | None = None,
+    turning: bool = False,
 ) -> TactileEpisode:
-    """Run a bench episode once and save it, slowed down, with both sides of the panel."""
+    """Run a bench episode once and save it, slowed down, with both sides of the panel.
+
+    ``turning`` shows the object's angle in place of its displacement.
+    """
     import matplotlib
 
     matplotlib.use("Agg")
@@ -296,7 +325,7 @@ def render_video(
     finally:
         renderer.close()
     shown = None if detector is None else run_detector(episode, *detector)
-    panel = TactilePanel(episode, scene=True, detector=shown)
+    panel = TactilePanel(episode, scene=True, detector=shown, turning=turning)
     path.parent.mkdir(parents=True, exist_ok=True)
     command = [
         "ffmpeg", "-y", "-loglevel", "error",

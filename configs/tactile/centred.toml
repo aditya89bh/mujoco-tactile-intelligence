@@ -1,0 +1,23 @@
+# The same object gripped at its centre of mass, with the weak force.
+name = "centred"
+
+[object]
+shape = "cuboid"
+size_m = [0.05, 0.05, 0.08]
+mass_kg = 0.3
+friction = 0.5
+
+[gripper]
+friction_loss_n = 0.0
+
+[controller]
+target_force_n = 6.86
+
+[sequence]
+settle_s = 0.05
+grasp_s = 0.6
+lift_s = 0.6
+hold_s = 0.4
+release_s = 0.05
+
+[fingertip]
