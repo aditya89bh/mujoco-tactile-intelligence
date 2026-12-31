@@ -239,8 +239,3 @@ def ripple(force_n: FloatArray, period_s: float) -> float:
     mean = np.convolve(force_n, np.ones(window) / window, mode="valid")
     half = window // 2
     return float((force_n[half : len(force_n) - half] - mean).std())
-
-
-def reset_warnings(bench: GripperBench) -> None:
-    for kind in range(mujoco.mjtWarning.mjNWARNING):
-        bench.data.warning[kind].number = 0
