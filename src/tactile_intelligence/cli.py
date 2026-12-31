@@ -45,6 +45,10 @@ STUDIES = {
     "turn-signals": ("phase_04b", "turn_signals"),
     "turn-recording": ("phase_04b", "turn_recording"),
     "turn-detection": ("phase_04b", "turn_detection"),
+    "adaptive-stability": ("phase_05", "adaptive_validation"),
+    "adaptive-pilot": ("phase_05", "adaptive_pilot"),
+    "adaptive-tuning": ("phase_05", "adaptive_tuning"),
+    "adaptive-comparison": ("phase_05", "adaptive_comparison"),
 }
 
 

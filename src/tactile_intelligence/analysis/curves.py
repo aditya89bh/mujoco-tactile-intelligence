@@ -7,7 +7,9 @@ setting keeps the same scenarios within a sample, and the curves are drawn anew 
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
+from statistics import NormalDist
 
 import numpy as np
 
@@ -122,6 +124,24 @@ def compare_exposure(a: Runs, b: Runs, success: float, weights: FloatArray) -> D
     return _summary(
         one, other, exposure_for(a, success, weights) - exposure_for(b, success, weights)
     )
+
+
+def power(samples: FloatArray, effect: float, share: float, alpha: float) -> dict[str, float]:
+    """Chance to demonstrate ``effect``, from bootstrap samples of a paired difference.
+
+    ``share`` is the size of the present set over that of the planned one. The bootstrap
+    already contains the disagreement of the pairs and the interpolation of both curves.
+    """
+    known = samples[np.isfinite(samples)]
+    error = float(known.std()) * math.sqrt(share)
+    normal = NormalDist()
+    critical = normal.inv_cdf(1 - alpha / 2)
+    return {
+        "standard_error": error,
+        "power": normal.cdf(effect / error - critical) if error > 0 else 1.0,
+        # Effect found with 80 % probability.
+        "detectable": (critical + normal.inv_cdf(0.8)) * error,
+    }
 
 
 def advantage(runs: Runs, reference: Runs) -> float:

@@ -148,6 +148,7 @@ class LoadController(SetpointController):
         self._blind_s = 0.0
         self._raised = False
         self.load: GraspLoad | None = None
+        self.wanted_n = self._base_n  # before the slow release; limited to the ceiling
 
     def _prepare(self, observation: Observation, *, unloaded: bool) -> None:
         if observation.tactile is not None:
@@ -168,7 +169,7 @@ class LoadController(SetpointController):
             slope = float(self._slope.update(wanted)) / self._period_s  # type: ignore[arg-type]
             wanted += self._law.lead_s * max(slope, 0.0)
         # Beyond the ceiling the demand must not count, or the release would start late.
-        wanted = min(wanted, self._ceiling_n)
+        self.wanted_n = wanted = min(wanted, self._ceiling_n)
         if wanted >= self.setpoint_n:
             return wanted
         share = 1 - math.exp(-self._period_s / self._law.release_s)

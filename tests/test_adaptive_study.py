@@ -16,6 +16,7 @@ from tactile_intelligence.analysis.curves import (
     compare_success,
     curve,
     exposure_for,
+    power,
     resamples,
     success_at,
 )
@@ -293,3 +294,12 @@ def test_the_meter_agrees_with_the_simulators_ground_truth() -> None:
     expected = np.array(truths[-len(series["time_s"]) :])
     np.testing.assert_allclose(series["force_n"], expected[:, 0], rtol=1e-9)
     np.testing.assert_allclose(series["mobilised"], expected[:, 1], atol=1e-6)
+
+
+def test_power_grows_with_the_set_and_matches_the_normal_approximation() -> None:
+    samples = np.random.default_rng(0).normal(0.0, 0.04, 20_000)
+    same, twice = (power(samples, 0.1, share, 0.05) for share in (1.0, 0.5))
+    # Effect of 2.5 standard errors against a critical value of 1.96.
+    assert same["power"] == pytest.approx(0.705, abs=0.02)
+    assert twice["power"] > 0.9
+    assert same["detectable"] == pytest.approx(2.80 * 0.04, rel=0.03)

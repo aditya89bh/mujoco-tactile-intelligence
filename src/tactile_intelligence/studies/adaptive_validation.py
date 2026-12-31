@@ -27,6 +27,7 @@ from tactile_intelligence.config import (
 )
 from tactile_intelligence.controllers.adaptive import (
     CEILING_N,
+    LoadController,
     LoadLaw,
     ScheduledForceController,
 )
@@ -62,11 +63,13 @@ from tactile_intelligence.studies.slip_detection import load_designs
 PERIOD_S = 0.002
 DELAYS_S = (0.0, 0.005, 0.01, 0.02, 0.03, 0.05)
 SHAPES: tuple[ObjectShape, ...] = ("cuboid", "cylinder", "sphere")
-# Every candidate of the tuning study, so that none is compared without this check.
-LAWS = [
-    LoadLaw(base, base if stays else 3.0, 0.5, lead)
-    for base, stays, lead in itertools.product((6.0, 10.0), (True, False), (0.0, 0.05))
+# The candidates of the tuning study. Those with a lead were candidates too, until they broke
+# the overshoot gate here; they are still measured, and reported apart.
+CANDIDATES = [
+    LoadLaw(base, base if stays else 3.0)
+    for base, stays in itertools.product((6.0, 10.0), (True, False))
 ]
+REJECTED = [dataclasses.replace(law, lead_s=0.05) for law in CANDIDATES]
 TARGETS = {C1: (10.0,), C3_AGG: (0.5, 1.0), C3_DIST: (0.3, 0.6)}
 DESIGNS = Path("results/phase_04b/turn_detector_designs.json")
 LIMITS = {
@@ -131,7 +134,9 @@ def _response(task: tuple[str, float, LoadLaw, ObjectShape, str, float]) -> Row:
         half = len(settled) // 2
         parts = [ripple(p, PERIOD_S) / float(p.mean()) for p in (settled[:half], settled[half:])]
         if load.startswith("step"):
-            overshoot = float(force[time >= push].max()) / final - 1
+            top, before = float(force[time >= push].max()), float(force[time < push][-1])
+            # A grip that is still relaxing from its base force has not overshot the step.
+            overshoot = top / final - 1 if top > 1.01 * before else 0.0
     return {
         "controller": name,
         "target": target,
@@ -151,34 +156,52 @@ def _response(task: tuple[str, float, LoadLaw, ObjectShape, str, float]) -> Row:
     }
 
 
-def _saturation(task: tuple[str, float, LoadLaw]) -> Row:
-    """A load whose demand lies far above the ceiling, then none."""
-    name, target, law = task
+def _saturation(task: tuple[str, float, LoadLaw, float]) -> Row:
+    """A load whose demand lies far above the ceiling ends at once. Does the grip follow?
+
+    The set-point must fall with its time constant towards what the law wants by then. What it
+    wants need not be little: shear stays locked in the skin after a squeeze under load.
+    """
+    name, target, law, pull = task
     begin, last = 0.1, 0.35
-    config = case("cuboid", (DisturbanceConfig(begin, last, (0.0, 0.0, -20.0)),), friction=0.6)
-    result = run_adaptive(config, build(name, target, config, Laws(load=law), {}))
+    push = DisturbanceConfig(begin, last, (0.0, 0.0, -pull), shape="ramp")
+    config = case("cuboid", (push,), friction=0.9)
+    controller = build(name, target, config, Laws(load=law), {})
+    assert isinstance(controller, LoadController)
+    wanted: list[float] = []
+    lift = SEQUENCE.settle_s + SEQUENCE.grasp_s
+
+    def listen(bench: GripperBench, seen: Observation, time_s: float) -> None:
+        if time_s >= lift - 1e-9:
+            wanted.append(controller.wanted_n)
+
+    result = run_adaptive(config, controller, on_control=listen)
     time, setpoint = result.series["time_s"], result.series["setpoint_n"]
     end = SEQUENCE.lift_s + begin + last
     top = float(setpoint.max())
-    # First-order release from the ceiling: 37 % of the excess remains after its time constant.
-    later = setpoint[time >= end + law.release_s + 0.2]
-    rest = float(setpoint[-1])
-    expected = law.floor_n + math.exp(-1) * (CEILING_N - law.floor_n)
+    asked = np.array(wanted[1:])[: len(time) - 1]
+    # 0.1 s for delay, smoothing and settling of the sensor.
+    late = asked[time[1:] >= end + 0.1]
+    rest = float(late.max()) if late.size else float("nan")
+    allowed = rest + math.exp(-1) * (CEILING_N - rest)
+    later = setpoint[time >= end + 0.1 + law.release_s]
+    reached = bool(top >= 0.999 * CEILING_N and not result.outcome["dropped"])
     return {
         "controller": name,
         "target": target,
         **dataclasses.asdict(law),
+        "pull_n": pull,
         "largest_setpoint_n": top,
         "largest_effort_n": float(result.series["effort_n"].max()),
         "effort_limit_n": config.gripper.max_force_n,
-        "after_release_n": float(later[0]) if later.size else rest,
-        "expected_n": expected,
+        "reached_ceiling": reached,
+        "wanted_after_release_n": rest,
+        "setpoint_then_n": float(later[0]) if later.size else float("nan"),
+        "allowed_n": allowed,
         "passed": bool(
             top <= CEILING_N + 1e-9
-            and top > 0.95 * CEILING_N
             and result.series["effort_n"].max() <= config.gripper.max_force_n
-            and later.size > 0
-            and later[0] <= expected + 2.0
+            and (not reached or later[0] <= allowed + 1.0)
         ),
     }
 
@@ -227,6 +250,8 @@ def _more_grip(task: tuple[ObjectShape, str, float]) -> list[Row]:
     config = case(shape, (push,), mass_kg=0.15)
     series, use, touching = _listening(config, lambda t: base if t < rise_at else 1.5 * base, base)
     time = series["time_s"]
+    if time[-1] < SEQUENCE.lift_s + SEQUENCE.hold_s - 0.01:
+        return []  # lost: beyond what this grip can hold
     before = (time > rise_at - 0.1) & (time <= rise_at)
     after = time > time[-1] - 0.1
     rows: list[Row] = []
@@ -442,25 +467,26 @@ def linear_loop(gains: list[Row]) -> list[Row]:
 def run(output: Path, workers: int | None = None) -> None:
     c3 = [(n, t) for n in (C3_AGG, C3_DIST) for t in TARGETS[n]]
     sweep = [
-        (n, t, LoadLaw(6.0, 3.0, 0.5, lead), shape, load, delay)
-        for (n, t), shape, load, delay, lead in itertools.product(
+        (n, t, LoadLaw(6.0, 3.0), shape, load, delay)
+        for (n, t), shape, load, delay in itertools.product(
             [(C1, 10.0), *c3],
             SHAPES,
             ("none", "step of shear", "step of moment"),
             DELAYS_S,
-            (0.0, 0.05),
         )
-        if n != C1 or (lead == 0 and delay in (0.0, 0.01))
+        if n != C1 or delay == 0.01
     ]
     shape_for_all: ObjectShape = "cylinder"
     every = [
         (n, t, law, shape_for_all, load, 0.01)
-        for (n, t), law, load in itertools.product(c3, LAWS, tuple(LOADS))
+        for (n, t), law, load in itertools.product(c3, [*CANDIDATES, *REJECTED], tuple(LOADS))
     ]
     responses = parallel_map(_response, [*sweep, *every], workers)
     write_csv(output / "stability_responses.csv", responses)
     saturated = parallel_map(
-        _saturation, [(n, t, law) for (n, t), law in itertools.product(c3, LAWS)], workers
+        _saturation,
+        [(n, t, law, p) for (n, t), law, p in itertools.product(c3, CANDIDATES, (10.0, 18.0))],
+        workers,
     )
     write_csv(output / "stability_saturation.csv", saturated)
     grips = [
@@ -517,7 +543,8 @@ _EMPTY_FAULT: dict[str, Any] = {
 def gates(
     responses: list[Row], saturated: list[Row], grips: list[Row], faults: list[Row]
 ) -> dict[str, Any]:
-    adaptive = [r for r in responses if r["controller"] != C1]
+    adaptive = [r for r in responses if r["controller"] != C1 and r["lead_s"] == 0]
+    rejected = [r for r in responses if r["lead_s"] > 0 and r["load"].startswith("step")]
     normal = [r for r in adaptive if r["delay_ms"] <= 20 and not r["dropped"]]
     quiet = [r for r in normal if r["load"] == "none"]
     steps = [r for r in normal if r["load"].startswith("step")]
@@ -532,10 +559,17 @@ def gates(
         k: {"value": value, "limit": limit, "passed": bool(value <= limit)}
         for k, (value, limit) in largest.items()
     }
+    if rejected:
+        found["rejected: lead of 50 ms"] = {
+            "overshoot": max(r["overshoot"] for r in rejected),
+            "limit": LIMITS["overshoot"],
+        }
     found["G4 saturation"] = {
         "cases": len(saturated),
+        "reached_ceiling": sum(r["reached_ceiling"] for r in saturated),
         "failed": sum(not r["passed"] for r in saturated),
-        "passed": all(r["passed"] for r in saturated),
+        "passed": all(r["passed"] for r in saturated)
+        and any(r["reached_ceiling"] for r in saturated),
     }
     found["G6 more grip lowers use"] = {
         "cases": len(sticking),

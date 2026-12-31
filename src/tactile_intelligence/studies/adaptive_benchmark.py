@@ -27,6 +27,7 @@ from tactile_intelligence.analysis.curves import (
     curve,
     exposure_for,
     intervals,
+    power,
     resamples,
     success_at,
 )
@@ -50,7 +51,7 @@ from tactile_intelligence.experiments.adaptive_batch import (
 from tactile_intelligence.experiments.adaptive_scenarios import ADAPTIVE_SIZE, AdaptiveSet
 from tactile_intelligence.experiments.statistics import holm
 from tactile_intelligence.interfaces import FloatArray
-from tactile_intelligence.studies.adaptive_validation import frozen_detectors
+from tactile_intelligence.studies.adaptive_validation import CANDIDATES, frozen_detectors
 from tactile_intelligence.studies.output import Row, write_csv, write_summary
 
 SUCCESS = "kept_0.05"
@@ -72,12 +73,20 @@ PILOT_SETTINGS: dict[str, tuple[float, ...]] = {
     ORACLE: (1.0, 1.5, 2.2),
 }
 PILOT_LAWS = Laws(LoadLaw(10.0, 10.0), StepLaw(0.25))
-LOAD_LAWS = [
-    LoadLaw(base, base if stays else 3.0, 0.5, lead)
-    for base, stays, lead in itertools.product((6.0, 10.0), (True, False), (0.0, 0.05))
-]
 STEP_LAWS = [StepLaw(share, decay) for share in (0.25, 0.5) for decay in (0.5, math.inf)]
-TUNING_FORCES = (4.0, 6.0, 9.0, 13.0, 18.0, 26.0, 38.0)
+FORCES = (4.0, 6.0, 9.0, 13.0, 18.0, 26.0, 38.0)
+TOTALS = (0.45, 0.6, 0.8, 1.1, 1.5, 2.0, 2.8)
+PATTERN = (0.2, 0.26, 0.34, 0.44, 0.57, 0.75, 0.95)
+# Seven for the comparison, spread after the pilot; see the amendments in the protocol.
+SETTINGS: dict[str, tuple[float, ...]] = {
+    **dict.fromkeys((C0, C1, C2_DIST, YOKED_DIST, C2_AGG, YOKED_AGG), FORCES),
+    **dict.fromkeys((C3_AGG, ONLY_DEMAND), TOTALS),
+    **dict.fromkeys((C3_DIST, ONLY_FRICTION), PATTERN),
+    ORACLE: (0.8, 1.0, 1.25, 1.5, 1.8, 2.2, 3.0),
+}
+PROBES: dict[str, tuple[float, ...]] = {
+    n: SETTINGS[n][1:6:2] for n in (C2_DIST, YOKED_DIST, C2_AGG, C3_AGG, C3_DIST)
+}
 COMPARISONS = {
     "P1": (C3_AGG, C1),
     "P2": (C3_DIST, C3_AGG),
@@ -215,15 +224,16 @@ def pilot(output: Path, workers: int | None = None) -> None:
 
 def tune(
     output: Path,
-    settings: Mapping[str, Sequence[float]],
-    probes: Mapping[str, Sequence[float]],
     workers: int | None = None,
+    settings: Mapping[str, Sequence[float]] | None = None,
+    probes: Mapping[str, Sequence[float]] | None = None,
 ) -> None:
     """Choose one law for all C3 and one for all C2, then fix the exposure levels.
 
     ``probes`` are three settings of each tuned controller. ``settings`` are the seven of the
     comparison. They go into ``frozen.json`` with the laws.
     """
+    settings, probes = settings or SETTINGS, probes or PROBES
     designs, which = frozen_detectors(), AdaptiveSet.TUNE
     fixed = run_set(which, {C1: settings[C1]}, Laws(), designs, workers)
     reference = runs_of(fixed, C1)
@@ -241,9 +251,16 @@ def tune(
     def text(law: LoadLaw | StepLaw) -> str:
         return " ".join(f"{k}={v:g}" for k, v in dataclasses.asdict(law).items())
 
-    loads = [score((C3_AGG, C3_DIST), Laws(load=law), text(law)) for law in LOAD_LAWS]
+    loads = [score((C3_AGG, C3_DIST), Laws(load=law), text(law)) for law in CANDIDATES]
     steps = [score((C2_DIST, C2_AGG), Laws(step=law), text(law)) for law in STEP_LAWS]
-    best = Laws(LOAD_LAWS[int(np.argmax(loads))], STEP_LAWS[int(np.argmax(steps))])
+    best = Laws(CANDIDATES[int(np.argmax(loads))], STEP_LAWS[int(np.argmax(steps))])
+    chosen = run_set(
+        which,
+        {n: probes[n] for n in (C3_AGG, C3_DIST, C2_DIST, YOKED_DIST)},
+        best,
+        designs,
+        workers,
+    )
     write_csv(output / "tuning.csv", trials)
     write_csv(output / "tuning_c1.csv", setting_rows(fixed))
     write_summary(
@@ -254,18 +271,36 @@ def tune(
                 k: None if math.isinf(v) else v for k, v in dataclasses.asdict(best.step).items()
             },
             "scores": {
-                "load": dict(zip(map(text, LOAD_LAWS), loads, strict=True)),
+                "load": dict(zip(map(text, CANDIDATES), loads, strict=True)),
                 "step": dict(zip(map(text, STEP_LAWS), steps, strict=True)),
             },
             "settings": {k: list(v) for k, v in settings.items()},
             "exposure_levels_n": {
                 f"{level:g}": float(exposure_for(reference, level)[0]) for level in LEVELS
             },
+            "power": _power([*fixed, *chosen], float(exposure_for(reference, 0.7)[0])),
             "margin": MARGIN,
             "success": SUCCESS,
             "primary": {k: list(v) for k, v in COMPARISONS.items()},
         },
     )
+
+
+def _power(rows: Sequence[Row], exposure: float) -> dict[str, dict[str, float]]:
+    """For the smallest improvement that matters, at Holm's strictest level, on 270 scenarios."""
+    count = ADAPTIVE_SIZE[AdaptiveSet.TUNE]
+    weights = resamples(count)
+    share = count / ADAPTIVE_SIZE[AdaptiveSet.DEVELOP]
+    return {
+        key: power(
+            success_at(runs_of(rows, a), exposure, weights)
+            - success_at(runs_of(rows, b), exposure, weights),
+            MARGIN,
+            share,
+            0.05 / len(COMPARISONS),
+        )
+        for key, (a, b) in COMPARISONS.items()
+    }
 
 
 @dataclasses.dataclass(frozen=True)

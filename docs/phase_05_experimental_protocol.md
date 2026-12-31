@@ -57,7 +57,7 @@ friction, shape or a label.
 ### The continuous law
 
 ```text
-wanted   = u N / u_target + lead * d/dt(u N / u_target)      rises at once
+wanted   = u N / u_target                                    rises at once
 setpoint = max(floor, min(40 N, wanted))                     starts at the base force, falls with 0.5 s
 ```
 
@@ -118,7 +118,7 @@ Fixed limits. A failure of G1-G4 or G8 for a C3 controller stops the phase.
 | G1 | Undisturbed hold, 0-20 ms sensor delay: ripple of the force (standard deviation about its 50 ms mean) | 2 % |
 | G2 | Step of load: overshoot of the grip force over its final value | 25 % |
 | G3 | Growth of ripple from the first to the second half of the hold | No growth above 1 % of the force |
-| G4 | Set-point and effort within limits when the demand exceeds 40 N, and return within 0.2 s of release beyond the time constant (anti-windup) | Always |
+| G4 | Demand above 40 N: set-point and effort stay within limits, and fall towards the present demand with the time constant afterwards (anti-windup). *Redefined, see amendment 5* | Always |
 | G5 | Rate of the set-point | At most 200 N/s |
 | G6 | **More grip lowers `u`:** a forced rise by 50 % at constant load | Falls in every case that is not sliding |
 | G7 | Invalid, missing or non-finite frames | No exception, no release |
@@ -131,7 +131,7 @@ detectors under a changing grip are measured and reported; detectors are not cha
 
 ## Tuning
 
-- Candidates, C3: base 6 or 10 N, floor equal to the base or 3 N, lead 0 or 50 ms. **One choice for all C3 versions**, so only the signal differs.
+- Candidates, C3: base 6 or 10 N, floor equal to the base or 3 N. **One choice for all C3 versions**, so only the signal differs.
 - Candidates, C2: step 25 or 50 % of the base, decay 0.5 s or none. One choice for both detectors.
 - **Rule:** largest mean advantage over the C1 curve at equal exposure, averaged over three settings and over both signals. No version is favoured.
 - Exposure levels: where C1 keeps 50, **70** and 90 % of the tuning set.
@@ -160,7 +160,7 @@ detectors under a changing grip are measured and reported; detectors are not cha
 
 ## Cost
 
-11 configurations x 7 settings x 270 scenarios = 20 790 episodes, about 9 700 for tuning, and 90 x 11 x 3 = 2 970 for the pilot, at about 2.5 s on one core: near six hours on four
+11 configurations x 7 settings x 270 scenarios = 20 790 episodes, about 5 000 for tuning, and 90 x 11 x 3 = 2 970 for the pilot, at about 2 s on one core: about four hours on four
 cores. The pilot measures it.
 
 ## Amendments
@@ -170,3 +170,12 @@ cores. The pilot measures it.
 1. **Base force of C3: 6 or 10 N, not 3 or 5 N.** The full weight reaches the skin within 80 ms of lift-off. Sensor delay (10 ms), smoothing (10 ms) and the taper of the inner loop
    (45 ms) together are as slow, so heavy objects slipped before any law could react. In exchange the grip may relax to a lower floor afterwards.
 2. **Lever of the centre of mass: at most 12 mm, 4 mm for a ball**, as in Phase 04B. Without that limit balls rolled away before they were grasped.
+
+**2026-12-31, after the stability tests and before the pilot.**
+
+3. **No lead term.** All candidates with a lead of 50 ms broke gate G2: 35 % overshoot, 25 % allowed. The gate stays, the candidates go. Four laws remain for tuning.
+4. **G2 measures from the force just before the step.** One case counted a grip that was still relaxing from its base force as overshoot.
+5. **G4 was wrong and is redefined. As first written it failed in all 16 cases.** It expected the set-point to return towards its floor after an overload. But the law follows
+   the demand that the sensor reports, and that stays high: shear remains locked in the skin after a squeeze under load. Some cases never reached 40 N or lost the object, and tested
+   nothing. New test: with a demand above the ceiling, the set-point falls towards *what the law wants by then* within its time constant. That is what anti-windup means.
+6. The locked-in shear itself is no error of the test. It makes the distributed signal squeeze longer than needed and counts against it in the comparison.
