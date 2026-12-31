@@ -19,6 +19,7 @@ import numpy as np
 from tactile_intelligence.detection.detectors import (
     DetectorDesign,
     ForceRatio,
+    Index,
     Logistic,
     RatioRate,
     Scorer,
@@ -143,16 +144,18 @@ def _describe(scorer: Scorer) -> str:
 
 def design(
     task: tuple[str, dict[str, tuple[FeatureSet, FeatureSet]]],
+    make: Callable[[str, FeatureSet], list[tuple[str, Scorer]]] = candidates,
 ) -> tuple[dict[str, DetectorDesign], list[Row], dict[str, bool]]:
     """Choose filter and constants by average precision, then the threshold by its rule.
 
-    ``task`` holds the detector's name and (train, tune) features for every filter.
+    ``task`` holds the detector's name and (train, tune) features for every filter. ``make``
+    returns the variants of a detector, fitted on the training set.
     """
     name, by_filter = task
     trials: list[Row] = []
     best: tuple[float, str, Scorer] | None = None
     for filter_name, (train, tune) in by_filter.items():
-        for label, scorer in candidates(name, train):
+        for label, scorer in make(name, train):
             value = average_precision(scores_of(scorer, tune), tune)
             trials.append(
                 {"detector": name, "filter": filter_name, "constants": label, "tune_ap": value}
@@ -650,7 +653,7 @@ def save_designs(path: Path, designs: Mapping[tuple[str, str], dict[str, Detecto
 def load_designs(path: Path, condition: str, point: str = "strict") -> dict[str, DetectorDesign]:
     """Detectors written by ``save_designs``, by name."""
     kinds: dict[str, Callable[..., Scorer]] = {
-        k.__name__: k for k in (ForceRatio, RatioRate, ShearDistribution, Logistic)
+        k.__name__: k for k in (ForceRatio, RatioRate, ShearDistribution, Logistic, Index)
     }
     found = {}
     for key, value in json.loads(path.read_text()).items():
