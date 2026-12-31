@@ -1,7 +1,91 @@
 # Off-centre grasps on the compliant fingertip: investigation plan
 
-**Status: open.** Check A2 of Phase 03 failed and is still failed. Nothing about the arm, the fingertip or
-the criterion was changed in Phase 04A. This is a plan for Phase 04B and starts only after approval.
+**Status: explained. Check A2 is still failed, with its original criterion.** Phase 04B ran this investigation. Results come first, the plan written before it follows unchanged.
+Tables: `offcentre_*.csv` in `results/phase_04b`. Theory: [rotational_contact_physics.md](rotational_contact_physics.md).
+
+## Results
+
+### Why the off-centre grasp failed
+
+**The fingertip does what compliant skin of this shape and stiffness must do. The prediction it was compared with was incomplete.** Three contributions add up:
+
+1. The old prediction asked for the force at which the patch *gives way*. That is a lower bound.
+2. **A compliant patch turns before it gives way**, and its scale of turning is the permitted 0.05 rad itself.
+3. **Lift-off is dynamic.** The weight arrives within about 40 ms, the object overshoots, and skin that has slid does not slide back.
+
+A separate model of a rigid object between two brush patches, without MuJoCo, contains all three and reproduces the failure:
+
+![Causes](figures/offcentre_causes.png)
+
+Grip force needed to stay within 1 mm and 0.05 rad, over the old prediction (0.3 kg, friction 0.5, lift in 0.6 s):
+
+| Lever | + elastic turning, slow load | + dynamics (reference) | Simulated | Simulated over reference |
+| --- | --- | --- | --- | --- |
+| 3 mm | 1.05 | 1.20 | 1.20 | 1.00 |
+| 6 mm | 1.09 | 1.32 | 1.33 | 1.01 |
+| 10 mm | 1.12 | 1.33 | 1.35 | 1.01 |
+| 14 mm | 1.17 | 1.40 | 1.42 | 1.01 |
+
+Over all 11 cases (other masses, friction, lift times), **46-77 % of the missing force is lift-off dynamics, 20-51 % is elastic turning with partial slip, and 0-8 % is not
+explained.** With a lift four times slower, the factor at 6 mm falls from 1.33 to 1.18.
+
+![Over time](figures/offcentre_timelines.png)
+
+### Each suspected cause, one at a time
+
+Nominal case: 6 mm beside, 1.2 times the old prediction (8.23 N). The object turns by **75 mrad**; the reference says 71; 50 are allowed.
+
+| Cause | Change | Largest turn (mrad) | Verdict |
+| --- | --- | --- | --- |
+| Centre of mass offset | 0 / 3 / 10 mm | 0 / 21 / 970 | **Drives it** |
+| Gravitational moment | 2 / 5 / 8 m/s² | 8 / 20 / 45 | **Drives it** |
+| Lift acceleration | lift in 0.3 / 1.2 / 2.4 s | 380 / 41 / 33 | **Drives it** |
+| Contact patch | tip radius 20 / 80 / 160 mm | 283 / 28 / 11 | **Drives it** |
+| Shear stiffness, rotational compliance | x 0.33 / 0.5 / 2 | 261 / 160 / 32 | **Drives it** |
+| Normal stiffness | x 0.5 / 2 | 27 / 284 | **Drives it**, through the patch size |
+| Pressure distribution | cylinder / sphere | 110 / dropped | Smaller patches are worse |
+| Rotational inertia | x 0.25 / 4 / 16 | 59 / 88 / 83 | Weak |
+| Taxel coupling | 0.25 / 0.5 | 56 / 49 | Moderate; does not remove it |
+| Torsional friction of a taxel | 0.42 mm | 46 | Moderate, but counts the same effect twice |
+| Damping of the skin | ratio 0.2 / 0.35 | 80 / 79 | Weak |
+| Taxel spacing | 3.3 / 1.67 / 1.25 mm | 69 / 75 / 75 | None: 8 x 8 is fine enough |
+| Contact solver | PGS, CG, noslip, impratio, time constant | 73-75 | None |
+| Timestep | 0.5 / 0.25 ms | 75 / 75 | None |
+| Correction for rotating contacts | off, straight lift | 71 on the arm, unchanged | None for turning, but 1.2 mm instead of 0.6 mm of shift |
+| Gripper orientation | arm turned by 45°, four grasps | 20-126, reference 20-129 | As predicted; without the correction, off by up to 2.6 times |
+| Numerical instability | none in any run above | | A damping ratio of 1.4 does make MuJoCo unstable (one solver warning, object not grasped). The default is 0.7 |
+
+A shear stiffness of four times the normal one was planned but cannot be simulated stably with this inertia, and was left out.
+
+![Factors](figures/offcentre_factors.png)
+
+**On the arm it is the same:** at 1.2 times the old prediction, 71, 73 and 82 mrad for 6, 10 and 14 mm, against 75, 75 and 86 on the bench and 70, 72 and 81 by the reference.
+
+### The hypotheses
+
+| | Verdict | Evidence |
+| --- | --- | --- |
+| H1 rotational compliance | **Confirmed**, 20-51 % of the missing force | Halving the shear stiffness doubles the turn |
+| H2 lift-off dynamics | **Confirmed, the largest part** | A lift four times slower more than halves the turn |
+| H3 ratcheting under load cycles | **Refuted** | The peak of the 10th load cycle is 0.98 of the first |
+| H4 patch geometry | **Confirmed** | 283 to 11 mrad from 20 to 160 mm radius |
+| H5 too few taxels | **Refuted** | 12 x 12 and 16 x 16 give the same |
+| H6 something about the arm | **Refuted** | Arm and bench agree within 7 % |
+
+### Physical or an artefact?
+
+**Physically plausible, not a numerical artefact.** Solver, timestep and taxel grid do not matter, and an independent calculation gives the same. That does not prove that rubber
+behaves so in detail: the reference shares the friction law and the spring layer. Two simplifications are known and pull in opposite directions. Real skin is coupled, which reduces the
+turn by up to a third. Real rubber is softer in shear than assumed, which increases it by up to 3.5 times.
+
+**Practical meaning:** to hold an object 6 mm off-centre within 0.05 rad this fingertip needs about a third more force than static friction asks for, or a slower lift.
+
+A warning for reading results: the bench calls a lift `held` when the object has moved by at most 1 mm. It does **not** look at the angle. The object in
+[offcentre_weak.mp4](media/offcentre_weak.mp4) counts as held and has turned by 19°.
+
+---
+
+# The plan, as written before Phase 04B
 
 ## The failure
 

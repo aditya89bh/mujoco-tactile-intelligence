@@ -1,0 +1,33 @@
+# Gripped 6 mm beside the centre of mass with the force that the static model of check A2 asks
+# for. Rigid pads have no rotational compliance, so nothing turns.
+[episode]
+name = "offcentre_rigid"
+
+[episode.object]
+shape = "cuboid"
+size_m = [0.05, 0.05, 0.08]
+mass_kg = 0.3
+friction = 0.5
+centre_of_mass_shift_m = [0.0, 0.006, 0.0]
+
+[episode.gripper]
+max_opening_m = 0.08
+friction_loss_n = 0.0
+
+[episode.controller]
+kind = "c1_force"
+target_force_n = 6.86
+
+
+[task]
+start_at_grasp = true
+release = false
+
+[[task.motions]]
+stage = "lift"
+duration_s = 0.6
+translation_m = [0.0, 0.0, 0.10]
+
+[[task.motions]]
+stage = "hold"
+duration_s = 1.0

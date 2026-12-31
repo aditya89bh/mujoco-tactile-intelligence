@@ -8,6 +8,7 @@ with the picture. Videos need matplotlib and an ``ffmpeg`` executable.
 from __future__ import annotations
 
 import contextlib
+import math
 import subprocess
 from pathlib import Path
 
@@ -24,7 +25,7 @@ from tactile_intelligence.experiments.manipulation import (
     Stage,
     run_manipulation,
 )
-from tactile_intelligence.experiments.metrics import SLIP_DISPLACEMENT_M
+from tactile_intelligence.experiments.metrics import SLIP_DISPLACEMENT_M, SLIP_ROTATION_RAD
 from tactile_intelligence.experiments.trace import Trace
 from tactile_intelligence.visualisation import show_contacts, write_png
 
@@ -35,6 +36,7 @@ MAIN_SIZE = (800, 720)
 SIDE_SIZE = (480, 300)
 # Displacements beyond this leave the plot: the object has been lost.
 PLOT_LIMIT_MM = 5.0
+TURN_LIMIT_DEG = 25.0
 
 
 class SceneCamera:
@@ -98,8 +100,12 @@ def render_video(
     path: Path,
     camera: str = "task",
     side_camera: str = "gripper",
+    turning: bool = False,
 ) -> ManipulationResult:
-    """Run the task once and save an annotated video of it."""
+    """Run the task once and save an annotated video of it.
+
+    ``turning`` plots the object's angle in the hand in place of its displacement.
+    """
     cell = PandaCell(config, visuals=True)
     main = SceneCamera(cell, *MAIN_SIZE, forces=True)
     side = SceneCamera(cell, *SIDE_SIZE, forces=True)
@@ -121,7 +127,7 @@ def render_video(
         side.close()
     if result.trace is None:
         raise ValueError(f"the task cannot be planned: {result.detail}")
-    plots = _Plots(result, (SIDE_SIZE[0], MAIN_SIZE[1] - SIDE_SIZE[1]))
+    plots = _Plots(result, (SIDE_SIZE[0], MAIN_SIZE[1] - SIDE_SIZE[1]), turning)
     images = (
         np.hstack([left, np.vstack([right, plots.at(index * every)])])
         for index, (left, right) in enumerate(frames)
@@ -155,15 +161,28 @@ def in_hand_displacement_mm(trace: Trace) -> NDArray[np.float64]:
     return shift
 
 
+def in_hand_turn_deg(trace: Trace) -> NDArray[np.float64]:
+    """Angle about the closing axis since the lift began; NaN unless the object is carried."""
+    matrices = trace["truth/object_rotation_in_gripper"].reshape(-1, 3, 3)
+    carried = np.isin(trace["phase"], [*CARRY, Stage.PLACE])
+    turn = np.full(len(matrices), np.nan)
+    if carried.any():
+        angle = np.unwrap(np.arctan2(matrices[carried, 2, 1], matrices[carried, 1, 1]))
+        turn[carried] = np.degrees(np.abs(angle - angle[0]))
+    return turn
+
+
 class _Plots:
     """Two plots drawn once; each frame shows them up to its own time."""
 
-    def __init__(self, result: ManipulationResult, size: tuple[int, int]) -> None:
+    def __init__(
+        self, result: ManipulationResult, size: tuple[int, int], turning: bool = False
+    ) -> None:
         assert result.trace is not None
         trace = result.trace
         self._steps = trace["phase"].size
-        self._empty, boxes = _draw(result.config, trace, size, curves=False)
-        self._full, _ = _draw(result.config, trace, size, curves=True)
+        self._empty, boxes = _draw(result.config, trace, size, curves=False, turning=turning)
+        self._full, _ = _draw(result.config, trace, size, curves=True, turning=turning)
         self._left, self._right = boxes[0][0], boxes[0][1]
         self._rows = [slice(round(top), round(bottom)) for _, _, top, bottom in boxes]
 
@@ -178,7 +197,12 @@ class _Plots:
 
 
 def _draw(
-    config: ManipulationConfig, trace: Trace, size: tuple[int, int], *, curves: bool
+    config: ManipulationConfig,
+    trace: Trace,
+    size: tuple[int, int],
+    *,
+    curves: bool,
+    turning: bool = False,
 ) -> tuple[Image, list[tuple[float, float, float, float]]]:
     """The plots as pixels, and each plot's left, right, top and bottom pixel."""
     import matplotlib
@@ -195,20 +219,26 @@ def _draw(
     )
     time, target = trace["time_s"], config.episode.controller.target_force_n
     normal = trace["truth/pad_normal_n"].mean(axis=1)
-    shift = np.minimum(in_hand_displacement_mm(trace), PLOT_LIMIT_MM * 1.2)
+    if turning:
+        title, threshold = "Object angle in the hand (degrees)", math.degrees(SLIP_ROTATION_RAD)
+        shift, name, limit = in_hand_turn_deg(trace), "allowed ", TURN_LIMIT_DEG
+    else:
+        title, threshold = "Object displacement in the hand (mm)", SLIP_DISPLACEMENT_M * 1e3
+        shift, name, limit = in_hand_displacement_mm(trace), "slip limit ", PLOT_LIMIT_MM
+    shift = np.minimum(shift, 1.2 * limit)
     controller = "C1 closed loop" if config.episode.controller.kind == "c1_force" else "C0 fixed"
     style(force, f"Grip force per finger (N), {controller}", "", "")
-    style(slip, "Object displacement in the hand (mm)", "time (s)", "")
+    style(slip, title, "time (s)", "")
     force.axhline(target, color=MUTED, linewidth=1, linestyle=(0, (4, 3)))
     force.text(time[-1], target, "target ", ha="right", va="bottom", fontsize=8, color=INK)
-    threshold = SLIP_DISPLACEMENT_M * 1e3
     slip.axhline(threshold, color=MUTED, linewidth=1, linestyle=(0, (4, 3)))
-    slip.text(time[-1], threshold, "slip limit ", ha="right", va="bottom", fontsize=8, color=INK)
+    slip.text(time[-1], threshold, name, ha="right", va="bottom", fontsize=8, color=INK)
     if curves:
         force.plot(time, normal, color=BLUE, linewidth=2)
         slip.plot(time, shift, color=BLUE, linewidth=2)
     force.set_ylim(0, 1.35 * max(target, float(normal.max())))
-    slip.set_ylim(-0.1, PLOT_LIMIT_MM if np.nanmax(shift) > threshold else 1.5 * threshold)
+    # The same scale for every turning object, so that videos can stand side by side.
+    slip.set_ylim(-0.1, limit if turning or np.nanmax(shift) > threshold else 1.5 * threshold)
     force.set_xlim(time[0], time[-1])
     figure.tight_layout()
     canvas = FigureCanvasAgg(figure)

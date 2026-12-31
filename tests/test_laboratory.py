@@ -111,3 +111,16 @@ def test_plots_reveal_the_trace_up_to_the_present(capsys: pytest.CaptureFixture[
 def test_figures_are_drawn_from_the_committed_results(tmp_path: Path) -> None:
     laboratory_figures.run(Path(__file__).parents[1] / "results/phase_02", tmp_path)
     assert len(list(tmp_path.glob("*.png"))) == 4
+
+
+def test_only_the_compliant_fingertip_lets_an_off_centre_object_turn() -> None:
+    from tactile_intelligence.laboratory_media import in_hand_turn_deg
+
+    largest = {}
+    for pads in ("rigid", "compliant"):
+        config = load_manipulation(Path(f"configs/laboratory/offcentre_{pads}.toml"))
+        result = run_manipulation(config)
+        assert result.trace is not None
+        largest[pads] = float(np.nanmax(in_hand_turn_deg(result.trace)))
+    assert largest["rigid"] < 0.01
+    assert largest["compliant"] == pytest.approx(18.4, abs=1.0)

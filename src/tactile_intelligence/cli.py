@@ -68,6 +68,9 @@ def _parser() -> argparse.ArgumentParser:
     lab = commands.add_parser("lab", help="run one task in the Panda laboratory")
     lab.add_argument("config", type=Path)
     lab.add_argument("--video", type=Path, help="save an annotated mp4 (needs ffmpeg)")
+    lab.add_argument(
+        "--turning", action="store_true", help="plot the angle in the hand, not the displacement"
+    )
     lab.add_argument("--still", type=Path, help="save a png")
     lab.add_argument("--camera", default=None, help="named camera, such as overview or top")
     lab.add_argument("--time", type=float, default=0.0, help="simulated time of the still")
@@ -114,7 +117,9 @@ def _laboratory(options: argparse.Namespace) -> None:
         )
         return
     if options.video:
-        result = laboratory_media.render_video(config, options.video, options.camera or "task")
+        result = laboratory_media.render_video(
+            config, options.video, options.camera or "task", turning=options.turning
+        )
     elif options.view:
         shown = visualisation.view_task(config)
         if shown is None:
