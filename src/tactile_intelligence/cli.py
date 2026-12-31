@@ -51,6 +51,7 @@ STUDIES = {
     "adaptive-comparison": ("phase_05", "adaptive_comparison"),
     "adaptive-tables": ("phase_05", "adaptive_tables"),
     "adaptive-sensors": ("phase_05", "adaptive_sensors"),
+    "adaptive-limits": ("phase_05", "adaptive_limits"),
     "adaptive-latency": ("phase_05", "adaptive_latency"),
     "adaptive-examples": ("phase_05", "adaptive_examples"),
 }

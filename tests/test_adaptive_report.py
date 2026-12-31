@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 from pathlib import Path
 from typing import Any
 
@@ -16,6 +17,7 @@ from tactile_intelligence.experiments.adaptive_batch import (
     ORACLE,
     derangement,
 )
+from tactile_intelligence.experiments.adaptive_episodes import run_adaptive
 from tactile_intelligence.experiments.adaptive_scenarios import (
     ADAPTIVE_SIZE,
     AdaptiveSet,
@@ -147,3 +149,18 @@ def test_every_computing_controller_is_timed(tmp_path: Path) -> None:
     assert {r["controller"] for r in rows} == set(study.load_frozen().settings) - set(DONORS)
     assert all(0 < float(r["median_ms"]) <= float(r["slowest_ms"]) for r in rows)
     assert {int(r["decisions"]) for r in rows} == {950}
+
+
+@pytest.mark.physics
+def test_known_friction_and_late_knowledge_change_what_they_should() -> None:
+    from tactile_intelligence.studies.adaptive_limits import KNOWN, make
+
+    laws = study.load_frozen().laws
+    config = sample_adaptive(AdaptiveSet.PILOT, 4).config  # sudden shear
+    early, late = (make(n, 1.5, config, laws) for n in ("need 0.2 s ahead", "need 50 ms late"))
+    # Both wait for the lift at their first planned force, never beyond the ceiling.
+    assert 1.0 <= late.setpoint_n <= early.setpoint_n <= 40.0  # type: ignore[attr-defined]
+    same = dataclasses.replace(config, object=dataclasses.replace(config.object, friction=0.2))
+    known, plain = make(KNOWN, 0.5, same, laws), make(C3_AGG, 0.5, same, laws)
+    seen = [run_adaptive(same, c).outcome for c in (known, plain)]
+    assert seen[0] == seen[1]  # with the assumed friction true, both are one controller
