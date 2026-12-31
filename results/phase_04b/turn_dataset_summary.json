@@ -1,0 +1,41 @@
+{
+  "turn-train": {
+    "episodes": 162,
+    "gross_slip": 80,
+    "failure": 106,
+    "warnable": 46,
+    "failure_before_gross_slip": 96
+  },
+  "turn-tune": {
+    "episodes": 108,
+    "gross_slip": 46,
+    "failure": 67,
+    "warnable": 34,
+    "failure_before_gross_slip": 58
+  },
+  "turn-validate": {
+    "episodes": 216,
+    "gross_slip": 104,
+    "failure": 140,
+    "warnable": 63,
+    "failure_before_gross_slip": 122
+  },
+  "turn-flatter": {
+    "episodes": 108,
+    "gross_slip": 48,
+    "failure": 59,
+    "warnable": 30,
+    "failure_before_gross_slip": 48
+  },
+  "versions": {
+    "tactile_intelligence": "0.1.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.6.0",
+    "python": "3.12.3",
+    "platform": "Linux-x86_64"
+  },
+  "git": {
+    "commit": "a32dbfb52dbf3a1d640ae4b4fafff267ca4971a3",
+    "dirty": false
+  }
+}
