@@ -12,6 +12,7 @@ import dataclasses
 import itertools
 import json
 import math
+import pickle
 import time
 from collections.abc import Mapping, Sequence
 from pathlib import Path
@@ -40,6 +41,7 @@ from tactile_intelligence.experiments.adaptive_batch import (
     C3_AGG,
     C3_DIST,
     CONTROLLERS,
+    DONORS,
     ONLY_DEMAND,
     ONLY_FRICTION,
     ORACLE,
@@ -49,6 +51,7 @@ from tactile_intelligence.experiments.adaptive_batch import (
     run_set,
 )
 from tactile_intelligence.experiments.adaptive_scenarios import ADAPTIVE_SIZE, AdaptiveSet
+from tactile_intelligence.experiments.provenance import git_revision
 from tactile_intelligence.experiments.statistics import holm
 from tactile_intelligence.interfaces import FloatArray
 from tactile_intelligence.studies.adaptive_validation import CANDIDATES, frozen_detectors
@@ -323,10 +326,39 @@ def load_frozen(path: Path = FROZEN) -> Frozen:
     )
 
 
+def run_in_parts(
+    which: AdaptiveSet, rules: Frozen, store: Path, workers: int | None = None
+) -> list[dict[str, Any]]:
+    """``run_set`` controller by controller, kept on disk, so a stop costs one part.
+
+    A part is used again only for the same rules and the same commit. Nothing is printed
+    about results on the way.
+    """
+    stamp = repr((which, rules, git_revision()))
+    store.mkdir(parents=True, exist_ok=True)
+    yoked = {donor: name for name, donor in DONORS.items()}
+    designs = frozen_detectors()
+    rows: list[dict[str, Any]] = []
+    for name in (n for n in rules.settings if n not in DONORS):
+        group = {n: rules.settings[n] for n in (name, yoked.get(name)) if n in rules.settings}
+        path = store / f"{name.replace(' ', '_')}.pickle"
+        if path.exists():
+            made, part = pickle.loads(path.read_bytes())
+            if made != stamp:
+                raise RuntimeError(f"{path} belongs to other rules or another commit")
+        else:
+            part = run_set(which, group, rules.laws, designs, workers)
+            unfinished = path.with_suffix(".tmp")
+            unfinished.write_bytes(pickle.dumps((stamp, part)))
+            unfinished.rename(path)
+        rows += part
+    return rows
+
+
 def develop(output: Path, workers: int | None = None, frozen: Path = FROZEN) -> None:
     """The comparison. Run once, from a clean checkout."""
     rules = load_frozen(frozen)
-    rows = run_set(AdaptiveSet.DEVELOP, rules.settings, rules.laws, frozen_detectors(), workers)
+    rows = run_in_parts(AdaptiveSet.DEVELOP, rules, output / "parts", workers)
     write_csv(output / "episodes.csv", rows)
     analyse(output, rows, rules)
 
@@ -531,8 +563,6 @@ def _both_succeed(rows: Sequence[Row], runs: Mapping[str, Runs], middle: float) 
 
 def _donor_drops(rows: Sequence[Row]) -> dict[str, float]:
     """Share of yoked episodes whose schedule ends early because the donor dropped its object."""
-    from tactile_intelligence.experiments.adaptive_batch import DONORS
-
     dropped = {(r["controller"], r["setting"], r["scenario"]): r["dropped"] for r in rows}
     return {
         name: float(

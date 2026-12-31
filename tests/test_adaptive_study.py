@@ -5,6 +5,7 @@ from __future__ import annotations
 import dataclasses
 import math
 from collections import Counter
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -21,6 +22,7 @@ from tactile_intelligence.analysis.curves import (
     success_at,
 )
 from tactile_intelligence.controllers.adaptive import ScheduledForceController
+from tactile_intelligence.experiments import adaptive_batch
 from tactile_intelligence.experiments.adaptive_batch import (
     C1,
     INNER,
@@ -303,3 +305,41 @@ def test_power_grows_with_the_set_and_matches_the_normal_approximation() -> None
     assert same["power"] == pytest.approx(0.705, abs=0.02)
     assert twice["power"] > 0.9
     assert same["detectable"] == pytest.approx(2.80 * 0.04, rel=0.03)
+
+
+def test_a_run_in_parts_equals_one_run_and_resumes(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    from tactile_intelligence.studies import adaptive_benchmark as study
+    from tactile_intelligence.studies.adaptive_validation import frozen_detectors
+
+    def cheap(task: BatchTask) -> tuple[dict[str, object], tuple[tuple[float, float], ...]]:
+        """No physics: which scenario ran, and whose steps it received."""
+        row = {
+            "controller": task.controller,
+            "setting": task.setting,
+            "scenario": task.index,
+            "donated": task.donated,
+        }
+        return row, ((float(task.index), task.setting),)
+
+    monkeypatch.setattr(adaptive_batch, "run_task", cheap)
+    names = (C1, adaptive_batch.C2_AGG, adaptive_batch.YOKED_AGG)
+    rules = study.Frozen(Laws(), dict.fromkeys(names, (9.0, 12.0)), {})
+    whole = adaptive_batch.run_set(
+        AdaptiveSet.PILOT, rules.settings, rules.laws, frozen_detectors(), 1
+    )
+
+    def by_run(rows: list[dict[str, object]]) -> list[str]:
+        return sorted(map(repr, rows))
+
+    assert by_run(study.run_in_parts(AdaptiveSet.PILOT, rules, tmp_path, 1)) == by_run(whole)
+
+    def never(*_: object) -> None:
+        raise AssertionError("finished parts must not run again")
+
+    monkeypatch.setattr(study, "run_set", never)
+    assert by_run(study.run_in_parts(AdaptiveSet.PILOT, rules, tmp_path, 1)) == by_run(whole)
+    other = dataclasses.replace(rules, levels={"0.7": 1.0})
+    with pytest.raises(RuntimeError, match="other rules"):
+        study.run_in_parts(AdaptiveSet.PILOT, other, tmp_path, 1)
