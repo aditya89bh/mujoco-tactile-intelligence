@@ -14,7 +14,7 @@ from typing import Any, Literal, Protocol
 
 import numpy as np
 
-from tactile_intelligence.detection.features import FEATURES, FeatureExtractor
+from tactile_intelligence.detection.features import ALL_FEATURES, FEATURES, FeatureExtractor
 from tactile_intelligence.detection.filters import FILTERS
 from tactile_intelligence.interfaces import FloatArray, Observation
 
@@ -24,7 +24,7 @@ MERGE_S = 0.05
 
 
 def column(features: FloatArray, name: str) -> FloatArray:
-    return np.asarray(features[..., FEATURES.index(name)])
+    return np.asarray(features[..., ALL_FEATURES.index(name)])
 
 
 class Scorer(Protocol):
@@ -67,6 +67,16 @@ class ShearDistribution:
 
 
 @dataclass(frozen=True)
+class Index:
+    """R1: one feature as it is. ``mobilised`` is the estimated share of friction in use."""
+
+    name: str = "mobilised"
+
+    def score(self, features: FloatArray) -> FloatArray:
+        return np.maximum(column(features, self.name), 0.0)
+
+
+@dataclass(frozen=True)
 class Logistic:
     """D5: logistic regression on standardised features. The score is a probability."""
 
@@ -77,7 +87,7 @@ class Logistic:
     intercept: float
 
     def score(self, features: FloatArray) -> FloatArray:
-        chosen = features[..., [FEATURES.index(n) for n in self.names]]
+        chosen = features[..., [ALL_FEATURES.index(n) for n in self.names]]
         logit = (chosen - np.array(self.centre)) / np.array(self.scale) @ np.array(self.weights)
         # Clipped where the probability is 0 or 1 to machine precision.
         return np.asarray(1 / (1 + np.exp(-np.clip(logit + self.intercept, -30, 30))))
@@ -99,7 +109,7 @@ def fit_logistic(
         raise ValueError("the penalty must be positive, or separable data has no solution")
     if not 0 < positive.mean() < 1:
         raise ValueError("training data needs both classes")
-    x = features[:, [FEATURES.index(n) for n in names]]
+    x = features[:, [ALL_FEATURES.index(n) for n in names]]
     w = np.ones(len(x)) if weights is None else weights
     w = w / w.sum()
     centre = w @ x
@@ -124,6 +134,12 @@ def fit_logistic(
         tuple(beta[1:].tolist()),
         float(beta[0]),
     )
+
+
+def needs_rotational(scorer: Scorer) -> bool:
+    """Whether a detector reads features beyond those of Phase 04A."""
+    names = scorer.names if isinstance(scorer, Logistic) else ()
+    return isinstance(scorer, Index) or any(name not in FEATURES for name in names)
 
 
 class Alarm:
@@ -190,7 +206,10 @@ class SlipDetector:
         valid = np.stack([f.valid for f in frames])[None]
         if self._extractor is None:
             self._extractor = FeatureExtractor(
-                frames[0].positions_m, FILTERS[self._design.filter_name], self._sample_s
+                frames[0].positions_m,
+                FILTERS[self._design.filter_name],
+                self._sample_s,
+                rotational=needs_rotational(self._design.scorer),
             )
         if not carrying:
             self._extractor.observe(values, valid, unloaded=unloaded)

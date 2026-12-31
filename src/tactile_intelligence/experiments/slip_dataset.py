@@ -181,12 +181,17 @@ def save(episode: SlipEpisode, directory: Path) -> Path:
     return path
 
 
-def load(path: Path) -> SlipEpisode:
+def stored_values(path: Path) -> dict[str, Any]:
+    """Constructor arguments of the episode in a file."""
     with np.load(path) as stored:
         values = {name: stored[name] for name in stored.files}
     events = SlipEvents(*(float(v) for v in values.pop("events")))
     plain = {k: v.item() if v.ndim == 0 else v for k, v in values.items()}
-    return SlipEpisode(events=events, **plain)
+    return {"events": events, **plain}
+
+
+def load(path: Path) -> SlipEpisode:
+    return SlipEpisode(**stored_values(path))
 
 
 def _record_to(task: tuple[SlipScenario, Path]) -> dict[str, Any]:

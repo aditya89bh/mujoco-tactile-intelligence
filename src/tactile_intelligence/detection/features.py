@@ -54,6 +54,20 @@ SPATIOTEMPORAL = (
 # The solver raises the normal force slightly during sliding. Only the control uses these.
 NORMAL_ONLY = ("normal_change", "normal_rate", "normal_shake")
 FEATURES = (*AGGREGATE, *SPATIAL, *SPATIOTEMPORAL, *NORMAL_ONLY)
+# Added in Phase 04B and computed on request. They do not depend on the direction of the shear,
+# so they see an object that turns between the pads.
+ROTATIONAL = (
+    "mobilised",
+    "moment_use",
+    "spin_share",
+    "even_use",
+    "mobilised_rate",
+    "moment_use_rate",
+    "even_use_rate",
+)
+# What a six-axis load cell behind the pad can tell about moments, without any taxel.
+CELL = ("cell_moment", "cell_wrench", "cell_moment_rate", "cell_wrench_rate")
+ALL_FEATURES = (*FEATURES, *ROTATIONAL, *CELL)
 
 RATE_SAMPLES = 10
 SHAKE_SAMPLES = 20
@@ -61,6 +75,9 @@ _TINY = 1e-9
 # Assumed lower bound of the friction coefficient. Until the edge has slid there is no
 # better estimate, and without a bound the first moments of a lift look like slip.
 LOWEST_FRICTION = 0.2
+# Radius (m) of the skin's own contact patch on a flat face at 1 N. It grows with the fourth
+# root of the force. Property of the fingertip, not of the object.
+PATCH_RADIUS_AT_1N = 0.004224
 
 
 def slip_progress(normal: FloatArray, shear: FloatArray, loaded: BoolArray) -> FloatArray:
@@ -107,6 +124,23 @@ def remove_tilt(ratio: FloatArray, normal: FloatArray, positions_m: FloatArray) 
     return np.asarray(ratio - slope_y[..., None] * y - slope_z[..., None] * z)
 
 
+def remove_curvature(ratio: FloatArray, normal: FloatArray, positions_m: FloatArray) -> FloatArray:
+    """Local shear vector per normal force without the tilt caused by a curved object.
+
+    ``ratio`` is (..., taxels, 2). A smooth surface tilts the contact normals by a field that
+    is linear in the position, with the symmetric matrix of its curvature: a sphere, a
+    cylinder in any direction, a saddle. An object that turns produces the antisymmetric
+    part. Only the symmetric part of the linear fit is removed, so turning stays visible.
+    """
+    share = normal / np.maximum(normal.sum(axis=-1), _TINY)[..., None]
+    arm = positions_m - (share @ positions_m)[..., None, :]
+    deviation = ratio - np.einsum("...t,...tk->...k", share, ratio)[..., None, :]
+    spread = np.einsum("...t,...ta,...tb->...ab", share, arm, arm) + 1e-10 * np.eye(2)
+    slope = np.einsum("...t,...tk,...ta->...ka", share, deviation, arm) @ np.linalg.inv(spread)
+    symmetric = (slope + np.swapaxes(slope, -1, -2)) / 2
+    return np.asarray(ratio - np.einsum("...ka,...ta->...tk", symmetric, arm))
+
+
 def slip_uniformity(level: FloatArray, normal: FloatArray) -> FloatArray:
     """1 when every taxel carries the same shear per normal force; 0 when they differ widely.
 
@@ -138,8 +172,16 @@ class FeatureExtractor:
         positions_m: FloatArray,
         make_filter: Callable[[], Filter] = Unfiltered,
         sample_s: float = 0.002,
+        *,
+        rotational: bool = False,
     ) -> None:
         self._positions = positions_m
+        self._rotational = rotational
+        self._peak_vector: FloatArray = np.full((1, 1), LOWEST_FRICTION)
+        self._turning_rates = {
+            name: SavitzkyGolay(RATE_SAMPLES, 1, 1)
+            for name in ("mobilised", "moment_use", "even_use", "cell_moment", "cell_wrench")
+        }
         self._pitch = math.sqrt(
             float(np.prod(np.ptp(positions_m, axis=0))) / max(1, len(positions_m) - 1)
         )
@@ -194,7 +236,10 @@ class FeatureExtractor:
         return np.asarray((normal @ self._positions) / total[..., None])
 
     def update(self, values: FloatArray, valid: BoolArray) -> FloatArray:
-        """Features of the newest sample, (grasps, features), in the order of ``FEATURES``."""
+        """Features of the newest sample, (grasps, features), in the order of ``FEATURES``.
+
+        With ``rotational`` they continue in the order of ``ALL_FEATURES``.
+        """
         if self._reference is None:
             raise RuntimeError("start the extractor at the lift")
         # A lost element is reported with its last value, but a dead one never had one.
@@ -290,8 +335,63 @@ class FeatureExtractor:
             "normal_rate": self._rates["normal"].update(relative) * rate,
             "normal_shake": self._wobble("normal", relative),
         }
+        names: tuple[str, ...] = FEATURES
+        if self._rotational:
+            features |= self._turning(normal, shear, loaded, arm, moment, ratio, in_contact)
+            names = ALL_FEATURES
         # Both pads hold the same object, so their mean describes the grasp.
-        return np.stack([features[name].mean(axis=-1) for name in FEATURES], axis=-1)
+        return np.stack([features[name].mean(axis=-1) for name in names], axis=-1)
+
+    def _turning(
+        self,
+        normal: FloatArray,
+        shear: FloatArray,
+        loaded: BoolArray,
+        arm: FloatArray,
+        moment: FloatArray,
+        ratio: FloatArray,
+        in_contact: BoolArray,
+    ) -> dict[str, FloatArray]:
+        """Features that treat shear as vectors around the centre of pressure."""
+        pressing = np.maximum(normal.sum(axis=-1), _TINY)
+        vectors = np.where(loaded[..., None], shear / np.maximum(normal, _TINY)[..., None], 0.0)
+        vectors = remove_curvature(vectors, normal, self._positions)
+        size = np.where(loaded, np.linalg.norm(vectors, axis=-1), 0.0)
+        mean = (normal * size).sum(axis=-1) / pressing
+        # Many small random vectors have a mean length too.
+        floor = 0.0 if self._noise is None else 1.3 * self._noise[0] * loaded.sum(-1) / pressing
+        enough = in_contact & (mean > 0.05 + floor) & (loaded.sum(axis=-1) >= 5)
+        well = loaded & (normal > 0.15 * normal.max(axis=-1, keepdims=True))
+        highest = np.where(enough, _quantile(size, well, 0.9), 0.0)
+        self._peak_vector = np.maximum(self._peak_vector, highest)
+        limit = self._peak_vector
+
+        distance = np.linalg.norm(arm, axis=-1)
+        corrected = normal * (arm[..., 0] * vectors[..., 1] - arm[..., 1] * vectors[..., 0])
+        turning = np.abs(corrected.sum(axis=-1))
+        lever = (normal * distance).sum(axis=-1)
+        scatter = np.sqrt((normal * (size - mean[..., None]) ** 2).sum(axis=-1) / pressing)
+        even = np.clip(1 - scatter / np.maximum(mean, _TINY), 0.0, 1.0)
+
+        # 8/15 of the patch radius is the lever of the largest friction moment.
+        radius = PATCH_RADIUS_AT_1N * pressing**0.25
+        cell = np.where(in_contact, np.abs(moment) / (pressing * radius * 8 / 15), 0.0)
+        found = {
+            "mobilised": np.where(enough, np.minimum(mean / limit, 1.5), 0.0),
+            "moment_use": np.where(
+                enough, np.minimum(turning / np.maximum(limit * lever, _TINY), 1.5), 0.0
+            ),
+            "spin_share": np.where(
+                enough, turning / np.maximum((normal * size * distance).sum(axis=-1), _TINY), 0.0
+            ),
+            "even_use": np.where(enough, even, 0.0),
+            "cell_moment": cell,
+            "cell_wrench": np.hypot(ratio, cell),
+        }
+        rate = 1 / self._sample_s
+        for name, derivative in self._turning_rates.items():
+            found[f"{name}_rate"] = derivative.update(found[name]) * rate
+        return found
 
     def _wobble(self, name: str, value: FloatArray) -> FloatArray:
         """Deviation of what remains when slow changes are taken out."""

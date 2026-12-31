@@ -38,6 +38,7 @@ STUDIES = {
     "false-alarms": ("phase_04", "false_alarms"),
     "off-centre": ("phase_04b", "offcentre"),
     "fingertip-designs": ("phase_04b", "rotation_gates"),
+    "turn-recording": ("phase_04b", "turn_recording"),
 }
 
 

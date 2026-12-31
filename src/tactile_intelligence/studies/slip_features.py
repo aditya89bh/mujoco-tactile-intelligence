@@ -22,6 +22,8 @@ from tactile_intelligence.experiments.slip_dataset import (
     reported_frames,
 )
 from tactile_intelligence.experiments.slip_scenarios import SET_SIZE, SlipSet
+from tactile_intelligence.experiments.turn_dataset import load_turn
+from tactile_intelligence.experiments.turn_scenarios import TURN_SIZE, TurnSet
 from tactile_intelligence.interfaces import FloatArray
 from tactile_intelligence.simulation.taxels import taxel_grid
 from tactile_intelligence.studies.tactile_calibration import IMPERFECT
@@ -118,7 +120,10 @@ def truth_of(episode: SlipEpisode) -> Truth:
 
 
 def extract(
-    episodes: list[SlipEpisode], condition: SensorCondition, filters: list[str]
+    episodes: list[SlipEpisode],
+    condition: SensorCondition,
+    filters: list[str],
+    rotational: bool = False,
 ) -> dict[str, NDArray[np.float32]]:
     """Run the online extractor over whole episodes side by side."""
     start, grasp = episodes[0].start, episodes[0].grasp
@@ -134,7 +139,10 @@ def extract(
     result = {}
     for name in filters:
         extractor = FeatureExtractor(
-            sensor_positions(), (FILTERS | SPATIAL_FILTERS)[name], SAMPLE_S
+            sensor_positions(),
+            (FILTERS | SPATIAL_FILTERS)[name],
+            SAMPLE_S,
+            rotational=rotational,
         )
         for step in range(start):
             extractor.observe(values[:, step], valid[:, step], unloaded=step < grasp)
@@ -148,11 +156,11 @@ def extract(
 
 
 def _task(
-    task: tuple[list[Path], str, list[str]],
+    task: tuple[list[Path], str, list[str], bool],
 ) -> tuple[dict[str, NDArray[np.float32]], FeatureSet]:
-    paths, condition, filters = task
-    episodes = [load(p) for p in paths]
-    found = extract(episodes, CONDITIONS[condition], filters)
+    paths, condition, filters, rotational = task
+    episodes = [load_turn(p) if p.name.startswith("turn-") else load(p) for p in paths]
+    found = extract(episodes, CONDITIONS[condition], filters, rotational)
     start = episodes[0].start
     about = FeatureSet(
         np.zeros((len(episodes), 0, 0), dtype=np.float32),
@@ -167,15 +175,20 @@ def _task(
     return found, about
 
 
-def compute(
-    requests: list[tuple[SlipSet, str, list[str]]], recordings: Path, workers: int | None = None
-) -> dict[tuple[SlipSet, str, str], FeatureSet]:
+def compute[S: (SlipSet, TurnSet)](
+    requests: list[tuple[S, str, list[str]]],
+    recordings: Path,
+    workers: int | None = None,
+    *,
+    rotational: bool = False,
+) -> dict[tuple[S, str, str], FeatureSet]:
     """Feature sets for (set, condition, filters) requests, keyed by set, condition, filter."""
+    sizes: dict[str, int] = {str(k): n for k, n in (*SET_SIZE.items(), *TURN_SIZE.items())}
     tasks, owners = [], []
     for which, condition, filters in requests:
-        paths = [recordings / which / f"{which}-{i:03d}.npz" for i in range(SET_SIZE[which])]
+        paths = [recordings / which / f"{which}-{i:03d}.npz" for i in range(sizes[which])]
         for at in range(0, len(paths), CHUNK):
-            tasks.append((paths[at : at + CHUNK], condition, filters))
+            tasks.append((paths[at : at + CHUNK], condition, filters, rotational))
             owners.append((which, condition))
     done = parallel_map(_task, tasks, workers)
     result = {}
