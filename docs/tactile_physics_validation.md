@@ -163,8 +163,9 @@ What is known about the failure:
   (`slow_moment.csv`). This test was added after the failure, to find its cause. It does not
   replace A2.
 
-A valid check needs a prediction with elastic rotation and lift-off dynamics, fixed before it is
-run. That is a decision for the start of the next phase that uses the arm.
+**Phase 04B explained it:** with elastic rotation and lift-off dynamics in the prediction, simulation and theory agree
+([investigation](offcentre_grasp_investigation.md), [gates under rotation](fingertip_design_validation.md)). A2 stays failed as written, and
+the fingertip stays unapproved on the arm.
 
 **The correction for rotating joints is still needed, and more so.** Without it the object creeps by
 4.5 to 8.1 mm during the five motions, against 1 to 2 mm on rigid pads. With it, 53 µm of

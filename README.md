@@ -5,7 +5,7 @@ objects without dropping or over-squeezing them? This repository studies that qu
 in [MuJoCo](https://mujoco.org), with strong conventional baselines and negative
 results included.
 
-> **Status: Phase 04A of 12, simulation only.** There is a validated gripper bench, a
+> **Status: Phase 04B of 12, simulation only.** There is a validated gripper bench, a
 > Franka Panda in an industrial laboratory cell, two baseline controllers, a compliant
 > tactile fingertip that is validated on the bench but not on the arm, and slip detectors
 > tested on the bench, none of which met its target. Adaptive control, two further
@@ -18,7 +18,9 @@ Videos: [pick and place](docs/media/pick_and_place.mp4) ·
 [push resisted](docs/media/disturbance_held.mp4) ·
 [push, drop and recovery](docs/media/disturbance_drop.mp4) ·
 [partial to gross slip](docs/media/tactile_gross_slip.mp4) ·
-[slip detector](docs/media/slip_detected.mp4)
+[slip detector](docs/media/slip_detected.mp4) ·
+off-centre grasp on [rigid](docs/media/panda_offcentre_rigid.mp4) and
+[compliant](docs/media/panda_offcentre_compliant.mp4) pads
 
 ## Findings so far
 
@@ -43,12 +45,20 @@ Videos: [pick and place](docs/media/pick_and_place.mp4) ·
 7. **No slip detector met the target set in advance.** Taxels recognise slip better than total
    force (precision-recall AUC 0.39 against 0.25). Slow overloads can be seen coming, at the price
    of about 11 false alarms per minute. Sudden ones cannot.
+8. **A soft fingertip lets an off-centre object turn before it slips.** That is why the arm check
+   failed: compliance and the dynamics of lift-off, not a numerical artefact. Rigid pads hide it.
+   Seven other fingertip designs were tested; none passes every gate.
+9. **Slip warnings come too late for turning.** 122 of 140 lost objects had turned too far before
+   gross slip or without it. A measured moment helps more than the taxel pattern.
 
 ![Partial slip: what the sensor reports and what the simulator knows](docs/figures/slip_progression.png)
 
 ![A detector warns before gross slip](docs/figures/slip_detected.png)
 
-Details: [Phase 04A report](docs/phase_04a_report.md),
+![Why an off-centre grasp needs more force](docs/figures/offcentre_causes.png)
+
+Details: [Phase 04B report](docs/phase_04b_report.md),
+[Phase 04A report](docs/phase_04a_report.md),
 [Phase 03 report](docs/phase_03_report.md),
 [Phase 02 report](docs/phase_02_report.md),
 [Phase 01 report](docs/phase_01_report.md).
@@ -132,8 +142,10 @@ scripts/check.sh
 | Slip detection: [literature](docs/slip_detection_research.md), [protocol](docs/detector_evaluation_protocol.md) | Verified references; rules fixed before any detector |
 | [Detectors](docs/slip_detection_algorithms.md), [features](docs/tactile_feature_analysis.md), [filters](docs/signal_processing.md) | What was built, what helps, what failed |
 | [Warning times](docs/detection_latency_analysis.md), [generalisation](docs/detector_generalisation.md) | Time left to react; other sensors, objects and skins |
-| [Off-centre grasps](docs/offcentre_grasp_investigation.md) | Investigation plan for the failed arm check |
-| Reports: [01](docs/phase_01_report.md), [02](docs/phase_02_report.md), [03](docs/phase_03_report.md), [04A](docs/phase_04a_report.md) | Results, limitations, open questions |
+| [Off-centre grasps](docs/offcentre_grasp_investigation.md), [theory of turning](docs/rotational_contact_physics.md) | Why the arm check failed; closed forms and a dynamic reference |
+| [Fingertip designs](docs/fingertip_design_validation.md), [slip by turning](docs/rotational_slip_analysis.md) | Gates and eight designs; signals and detectors under rotation |
+| [Phase 05 protocol](docs/phase_05_experimental_protocol.md) | Proposal, not implemented |
+| Reports: [01](docs/phase_01_report.md), [02](docs/phase_02_report.md), [03](docs/phase_03_report.md), [04A](docs/phase_04a_report.md), [04B](docs/phase_04b_report.md) | Results, limitations, open questions |
 
 ## Licence
 

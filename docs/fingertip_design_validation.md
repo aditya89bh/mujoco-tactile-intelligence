@@ -1,6 +1,6 @@
 # Fingertip designs under rotation: gates and candidates
 
-Fixed before any revised design was simulated. Results are in a separate section and never replace a criterion.
+Fixed before any revised design was simulated. [Results](#results) follow at the end and never replace a criterion.
 
 **What was already known when this was written:**
 
@@ -58,6 +58,71 @@ wrong or the old prediction was.
 | 13 fine | 16 x 16 taxels | Whether the grid is the problem |
 
 **Not candidates, because no physical reason was found:** more shear stiffness than normal stiffness, and more damping. The taxels'
-damping gives the held object about 11 % of critical damping in rotation, already the upper end for rubber with a loss factor of 0.1-0.3. Both are
+damping gives the held object about 11-14 % of critical damping in rotation, already the upper end for rubber with a loss factor of 0.1-0.3. Both are
 shown as sensitivities only. A flat pad without any crown is excluded: all taxels would carry the same force and translational slip would
 have no precursor.
+
+---
+
+# Results
+
+Tables: `design_*.csv` in `results/phase_04b`.
+
+## On the bench: no design passes every gate
+
+| Design | Gates failed under rotation | Gates of Phase 03 failed |
+| --- | --- | --- |
+| 6 current | T2, T3, T12 | none |
+| 7 flatter | T3, T12, T14 | G6 |
+| 8 nearly flat | T7, T12, T14 | none |
+| 9 coupled | T2, T3, T5, T7, T12, T14 | G9 |
+| 10 strongly coupled | T2, T3, T5, T7, T8, T12, T14 | G9 |
+| 11 thin layer | T2, T6, T8, T11 | G6, G12 |
+| 12 soft in shear | T2, T3, T4, T8 | G1 |
+| 13 fine | T3, T7, T8, T12 | none |
+
+**By rule 2 the rigid pads stay the default on the arm.** No gate was loosened and no design was added.
+
+Design 6 in detail:
+
+| Gate | Result | Criterion | |
+| --- | --- | --- | --- |
+| T1 equilibrium | below 0.1 % | 1 % | pass |
+| T2 twist | 3 % at 10 and 20 N, **45 % at 2 N** | 10 % | **fail** |
+| T3 moment capacity | 0.96-0.98, **0.88 at 2 N** | 0.95-1.05 | **fail** |
+| T4 shear and moment | up to 1.05 | 0.93-1.07 | pass |
+| T5 reading | 0.3 % | 1 % | pass |
+| T7 progression | 0.026 | 0.05 | pass |
+| T8 transition | 1.08 | 0.97-1.10 | pass |
+| T9 creep | 0.004 mrad/s | 1 mrad/s | pass |
+| T11 load cycles | 0.98, no warnings | 1.05 | pass |
+| T12 timestep | **3.8 %** in one of six lifts | 2 % | **fail** |
+| T13 energy | never negative | -1 % | pass |
+| T14 lift | up to 1.08 | 0.80-1.20 | pass |
+
+T1, T6 and T10 are within their bands for all designs except T6 of design 11.
+
+## What the failures mean
+
+- **T2 and T3 of design 6 are a fault of the test, not of the fingertip.** At 2 N the patch is so soft that the probe's own inertia turns a slow ramp into a swing. With
+  a light probe (2e-5 kg m²), added as a diagnosis *after* the failure, angles agree within 2 % (7.5 % at 2 N) and capacity is 0.976-0.995. **The gate stays failed:** it was
+  fixed first, and a better test is for a next version.
+- **T12 is genuine.** In the lift that ends closest to the friction limit (6 mm, 1.3 times static), 1 ms and 0.5 ms give 52.7 and 54.7 mrad. The angle grows
+  steeply there, so small differences are magnified. Six of eight designs fail it. A simulation at 0.5 ms would be the remedy, at twice the cost.
+- **Coupled skin could not pass T2, T7 and T14**, since brush model and reference have no coupling. Those three say "different", not "wrong". It also
+  fails gates that do not depend on them (T5, T12).
+- **Zeros in the table for designs 12 and 13** mean that no limit was found in the tested range, not that it is zero. Design 12 is so soft that objects shift by over 1 mm elastically.
+- **Design 11 ratchets**: the angle of the 10th load cycle is 1.44 times the first.
+
+## What the designs would bring
+
+Largest turn at 1.3 times the static requirement, 6 mm beside:
+
+| Design | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Turn (mrad) | 53 | 30 | 15 | 45 | 37 | 40 | 190 |
+
+**Flatter tips are the promising direction, as theory said:** half the turn at twice the radius. Their misses are close (G6 5.4 % instead of 5 %, T3 0.94 instead of 0.95).
+Against a flat face the pressure is more even, though, so a nearly flat tip should leave less partial slip to observe before gross slip. **Design 12, the more realistic one for rubber, turns
+most.** The current fingertip is a favourable assumption.
+

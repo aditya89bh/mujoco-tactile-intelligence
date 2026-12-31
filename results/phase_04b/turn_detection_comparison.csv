@@ -1,0 +1,13 @@
+detector,against,target,primary,pr_auc,pr_auc_low,pr_auc_high,in_time,in_time_low,in_time_high,in_time_warnable,in_time_warnable_low,in_time_warnable_high,false_per_min,false_per_min_low,false_per_min_high
+R2 rotational,forces and moment,gross slip,True,0.122167,-0.00435627,0.238154,0.0673077,0.00952381,0.130844,0.0793651,0.0,0.163941,0.535915,-1.39962,3.21934
+R2 rotational,forces and moment,loss of hold,False,-0.082489,nan,nan,0.0,0.0,0.0,0.0,0.0,0.0,0.888503,-0.838831,3.60656
+R2 rotational,D5 redesigned,gross slip,False,0.15818,0.106541,0.1859,-0.0961538,-0.177586,-0.0178532,-0.206349,-0.320772,-0.103436,-1.07183,-3.16912,1.32503
+R2 rotational,D5 redesigned,loss of hold,False,0.0602091,nan,nan,-0.056338,-0.0985939,-0.0214248,-0.228571,-0.388923,-0.1,-0.296168,-2.14567,2.02065
+R2 rotational,04A D5 all,gross slip,False,0.189477,0.0621551,0.297617,-0.278846,-0.371708,-0.182692,-0.460317,-0.586207,-0.327862,-19.5609,-23.5617,-15.654
+R2 rotational,04A D5 all,loss of hold,False,-0.0204904,nan,nan,-0.330986,-0.408178,-0.253514,-0.514286,-0.677419,-0.346919,-11.5505,-15.3944,-8.24507
+D5 redesigned,04A D5 all,gross slip,False,0.0312974,-0.0966098,0.159847,-0.182692,-0.284314,-0.0796351,-0.253968,-0.396905,-0.106652,-18.4891,-22.7853,-14.5196
+D5 redesigned,04A D5 all,loss of hold,False,-0.0806994,nan,nan,-0.274648,-0.353335,-0.195652,-0.285714,-0.484848,-0.0967358,-11.2544,-15.6787,-7.39547
+R1 mobilised friction,forces and moment,gross slip,False,0.00987436,-0.134507,0.150945,0.0288462,-0.0619607,0.122454,0.0952381,-0.0535958,0.235344,0.535915,-1.05886,2.01064
+R1 mobilised friction,forces and moment,loss of hold,False,-0.209283,nan,nan,0.0422535,0.0135135,0.0774648,0.171429,0.0571429,0.310345,0.888503,-0.309185,2.22483
+forces and moment,forces only,gross slip,False,0.320836,0.23929,0.397966,0.134615,0.0754717,0.20202,0.174603,0.0908752,0.272727,0.803873,0.0,1.89312
+forces and moment,forces only,loss of hold,False,0.261476,nan,nan,0.0,0.0,0.0,0.0,0.0,0.0,0.296168,0.0,0.953493

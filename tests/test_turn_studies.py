@@ -2,21 +2,25 @@
 
 from __future__ import annotations
 
+import csv
 import dataclasses
+import json
 import math
 from pathlib import Path
 
 import numpy as np
 import pytest
 
-from tactile_intelligence.config import load_config
+from tactile_intelligence.config import FingertipConfig, load_config
 from tactile_intelligence.detection.detectors import Index
 from tactile_intelligence.detection.evaluation import Truth
 from tactile_intelligence.detection.features import ALL_FEATURES, CELL
 from tactile_intelligence.experiments.tactile_episodes import record_episode
 from tactile_intelligence.experiments.turn_dataset import record_turn
-from tactile_intelligence.experiments.turn_scenarios import TurnSet
+from tactile_intelligence.experiments.turn_scenarios import Turning, TurnSet
 from tactile_intelligence.interfaces import FloatArray
+from tactile_intelligence.studies import turn_detection
+from tactile_intelligence.studies.offcentre import TurnCase, timeline, twist_curve
 from tactile_intelligence.studies.output import Row
 from tactile_intelligence.studies.slip_detection import (
     POINTS,
@@ -61,7 +65,7 @@ def turning_set(seed: int, episodes: int = 24) -> FeatureSet:
     return FeatureSet(
         features.astype(np.float32), truths, [str(i) for i in range(episodes)],
         [("cuboid", "cylinder", "sphere")[i // 2 % 3] for i in range(episodes)],
-        ["slow"] * episodes, np.full(episodes, 0.5),
+        [list(Turning)[i % len(Turning)] for i in range(episodes)], np.full(episodes, 0.5),
         np.zeros((episodes, time.size), dtype=np.float32), 0.65,
     )  # fmt: skip
 
@@ -167,3 +171,85 @@ def test_panel_shows_the_turn_of_an_off_centre_object() -> None:
     panel.show(1.2)
     titles = [axes.get_title(loc="left") for axes in panel.figure.axes]
     assert "True turn of the object in the hand (degrees)" in titles
+
+
+RESULTS = Path("results/phase_04b")
+
+
+def _rows(name: str) -> list[dict[str, str]]:
+    with (RESULTS / name).open(newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def test_figures_are_drawn_from_the_committed_results(tmp_path: Path) -> None:
+    pytest.importorskip("matplotlib")
+    from tactile_intelligence.studies import turn_figures
+
+    turn_figures.run(RESULTS, tmp_path)
+    assert len(list(tmp_path.glob("*.png"))) == 8
+
+
+def test_committed_study_keeps_the_failed_arm_check() -> None:
+    """The verdicts of the reports. If one of these changes, so must the documents."""
+    checks = {r["check"]: r["passed"] for r in _rows("design_arm_checks.csv")}
+    assert checks["A2"] == "False"
+    failed = {r["design"] for r in _rows("design_gates.csv") if r["passed"] == "False"}
+    assert failed == {r["design"] for r in _rows("design_gates.csv")}
+    verdict = json.loads((RESULTS / "turn_detection_summary.json").read_text())
+    assert verdict["any_passes"] is False
+
+
+def test_committed_lifts_agree_with_the_independent_reference() -> None:
+    for row in _rows("offcentre_split.csv"):
+        assert float(row["bench_over_reference"]) == pytest.approx(1.0, abs=0.03)
+        assert float(row["bench_over_static"]) > 1.1
+
+
+def test_committed_factors_show_no_numerical_cause() -> None:
+    rows = _rows("offcentre_factors.csv")
+    [nominal] = [float(r["largest_turn_mrad"]) for r in rows if r["factor"] == "nominal"]
+    numerical = [r for r in rows if r["factor"] in ("contact solver", "timestep")]
+    assert len(numerical) == 7
+    for row in numerical:
+        assert float(row["largest_turn_mrad"]) == pytest.approx(nominal, rel=0.03)
+
+
+def test_evaluation_writes_both_targets_and_a_paired_comparison(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    train, tune = turning_set(0), turning_set(1)
+    designs = frozen_designs(FROZEN)
+    for name in NEW:
+        made, *_ = design((name, {"none": (train, tune)}), variants)
+        for condition in turn_detection.DESIGN_CONDITIONS:
+            designs[condition, name] = made
+    filters = {d["strict"].filter_name for d in designs.values()}
+    conditions = (*turn_detection.DESIGN_CONDITIONS, *turn_detection.OTHER_CONDITIONS)
+    fresh = turning_set(2)
+    data = {(w, c, f): fresh for w in TurnSet for c in conditions for f in filters}
+    monkeypatch.setattr(
+        turn_detection,
+        "_mobilised_reference",
+        lambda part, *_: part.features[..., ALL_FEATURES.index("mobilised")].astype(np.float64),
+    )
+    turn_detection.evaluate(tmp_path, designs, data, tmp_path, workers=1)
+    with (tmp_path / "turn_detection_comparison.csv").open(newline="") as stream:
+        compared = list(csv.DictReader(stream))
+    primary = [r for r in compared if r["primary"] == "True"]
+    assert [(r["detector"], r["against"]) for r in primary] == [
+        ("R2 rotational", "forces and moment")
+    ]
+    with (tmp_path / "turn_detection.csv").open(newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    assert {r["target"] for r in rows} == {"gross slip", "loss of hold"}
+    assert any(r["condition"] == "privileged" for r in rows)
+
+
+def test_curves_for_the_figures_follow_the_theory() -> None:
+    rows = twist_curve(("6", FingertipConfig()))
+    middle = rows[len(rows) // 2]
+    assert middle["rig_mrad"] == pytest.approx(middle["brush_mrad"], rel=0.03)
+    assert middle["closed_form_mrad"] == pytest.approx(middle["brush_mrad"], rel=0.15)
+    lift = timeline(TurnCase(level="nominal", hold_s=0.2))
+    assert abs(lift[-1]["turn_mrad"]) == pytest.approx(abs(lift[-1]["reference_mrad"]), rel=0.15)
+    assert abs(lift[-1]["rigid_pads_mrad"]) < 0.01

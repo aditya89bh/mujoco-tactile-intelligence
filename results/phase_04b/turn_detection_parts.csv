@@ -1,0 +1,193 @@
+detector,by,part,target,events,warnable,pr_auc,in_time,in_time_warnable,before_onset,detected,false_per_min,unjustified_per_min,quiet_episodes_alarmed
+04A D1 force ratio,shape,cuboid,gross slip,37,24,0.19515,0.027027,0.0416667,0.027027,0.027027,0.0,0.0,0.0
+04A D1 force ratio,shape,cuboid,loss of hold,47,13,0.178196,0.0212766,0.0769231,0.0212766,0.0212766,0.0,0.0,0.0
+04A D1 force ratio,shape,cylinder,gross slip,37,27,0.178952,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D1 force ratio,shape,cylinder,loss of hold,46,16,0.139942,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D1 force ratio,shape,sphere,gross slip,30,12,0.0461423,0.0,0.0,0.0,0.0333333,0.863359,0.863359,0.0238095
+04A D1 force ratio,shape,sphere,loss of hold,49,6,0.0520038,0.0,0.0,0.0,0.0,0.990524,0.990524,0.0434783
+04A D1 force ratio,loading,held still,gross slip,2,0,0.00156131,0.0,nan,0.0,0.0,0.0,0.0,0.0
+04A D1 force ratio,loading,held still,loss of hold,6,0,0.00256525,0.0,nan,0.0,0.0,0.0,0.0,0.0
+04A D1 force ratio,loading,turned while lifting,gross slip,19,13,0.798337,0.0,0.0,0.0,0.0526316,0.0,0.0,0.0
+04A D1 force ratio,loading,turned while lifting,loss of hold,24,3,0.994238,0.0,0.0,0.0,0.0,nan,nan,nan
+04A D1 force ratio,loading,moment,gross slip,59,26,0.0510554,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D1 force ratio,loading,moment,loss of hold,85,9,0.0864844,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D1 force ratio,loading,moment and shear,gross slip,12,12,0.292758,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D1 force ratio,loading,moment and shear,loss of hold,15,11,0.360915,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D1 force ratio,loading,shear,gross slip,12,12,0.255853,0.0833333,0.0833333,0.0833333,0.0833333,1.85391,1.85391,0.0833333
+04A D1 force ratio,loading,shear,loss of hold,12,12,0.240012,0.0833333,0.0833333,0.0833333,0.0833333,1.85391,1.85391,0.0833333
+04A D2 ratio rate,shape,cuboid,gross slip,37,24,0.0915573,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D2 ratio rate,shape,cuboid,loss of hold,47,13,0.110238,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D2 ratio rate,shape,cylinder,gross slip,37,27,0.0950869,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D2 ratio rate,shape,cylinder,loss of hold,46,16,0.105387,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D2 ratio rate,shape,sphere,gross slip,30,12,0.0652255,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D2 ratio rate,shape,sphere,loss of hold,49,6,0.0752214,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D2 ratio rate,loading,held still,gross slip,2,0,0.0319508,0.0,nan,0.0,0.0,0.0,0.0,0.0
+04A D2 ratio rate,loading,held still,loss of hold,6,0,0.0519702,0.0,nan,0.0,0.0,0.0,0.0,0.0
+04A D2 ratio rate,loading,turned while lifting,gross slip,19,13,0.68105,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D2 ratio rate,loading,turned while lifting,loss of hold,24,3,0.990165,0.0,0.0,0.0,0.0,nan,nan,nan
+04A D2 ratio rate,loading,moment,gross slip,59,26,0.0565375,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D2 ratio rate,loading,moment,loss of hold,85,9,0.085566,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D2 ratio rate,loading,moment and shear,gross slip,12,12,0.0822306,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D2 ratio rate,loading,moment and shear,loss of hold,15,11,0.126177,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D2 ratio rate,loading,shear,gross slip,12,12,0.121649,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D2 ratio rate,loading,shear,loss of hold,12,12,0.134441,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D3 distribution,shape,cuboid,gross slip,37,24,0.310896,0.0540541,0.0833333,0.189189,0.216216,0.0,0.0,0.0
+04A D3 distribution,shape,cuboid,loss of hold,47,13,0.263016,0.0425532,0.153846,0.148936,0.148936,0.0,0.0,0.0
+04A D3 distribution,shape,cylinder,gross slip,37,27,0.267137,0.0,0.0,0.108108,0.162162,0.770515,0.770515,0.0285714
+04A D3 distribution,shape,cylinder,loss of hold,46,16,0.266142,0.0,0.0,0.0652174,0.0652174,0.836237,0.836237,0.0384615
+04A D3 distribution,shape,sphere,gross slip,30,12,0.0488416,0.0333333,0.0833333,0.0333333,0.0666667,2.59008,1.72672,0.0714286
+04A D3 distribution,shape,sphere,loss of hold,49,6,0.0675573,0.0204082,0.166667,0.0204082,0.0204082,2.97157,1.98105,0.130435
+04A D3 distribution,loading,held still,gross slip,2,0,0.00151352,0.0,nan,0.0,0.0,0.0,0.0,0.0
+04A D3 distribution,loading,held still,loss of hold,6,0,0.00321242,0.0,nan,0.0,0.0,0.0,0.0,0.0
+04A D3 distribution,loading,turned while lifting,gross slip,19,13,0.787409,0.0,0.0,0.0526316,0.105263,0.0,0.0,0.0
+04A D3 distribution,loading,turned while lifting,loss of hold,24,3,0.986231,0.0,0.0,0.0,0.0,nan,nan,nan
+04A D3 distribution,loading,moment,gross slip,59,26,0.0496001,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D3 distribution,loading,moment,loss of hold,85,9,0.117522,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D3 distribution,loading,moment and shear,gross slip,12,12,0.310992,0.166667,0.166667,0.166667,0.166667,0.0,0.0,0.0
+04A D3 distribution,loading,moment and shear,loss of hold,15,11,0.534733,0.133333,0.181818,0.133333,0.133333,0.0,0.0,0.0
+04A D3 distribution,loading,shear,gross slip,12,12,0.603766,0.0833333,0.0833333,0.75,1.0,7.41565,5.56174,0.333333
+04A D3 distribution,loading,shear,loss of hold,12,12,0.576754,0.0833333,0.0833333,0.75,0.75,7.41565,5.56174,0.333333
+04A D4 distribution and rate,shape,cuboid,gross slip,37,24,0.156518,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D4 distribution and rate,shape,cuboid,loss of hold,47,13,0.176142,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D4 distribution and rate,shape,cylinder,gross slip,37,27,0.159269,0.027027,0.037037,0.027027,0.027027,0.0,0.0,0.0
+04A D4 distribution and rate,shape,cylinder,loss of hold,46,16,0.169474,0.0,0.0,0.0217391,0.0217391,0.0,0.0,0.0
+04A D4 distribution and rate,shape,sphere,gross slip,30,12,0.0676117,0.0,0.0,0.0333333,0.0333333,0.0,0.0,0.0
+04A D4 distribution and rate,shape,sphere,loss of hold,49,6,0.0776484,0.0,0.0,0.0204082,0.0204082,0.0,0.0,0.0
+04A D4 distribution and rate,loading,held still,gross slip,2,0,0.0132002,0.0,nan,0.0,0.0,0.0,0.0,0.0
+04A D4 distribution and rate,loading,held still,loss of hold,6,0,0.0198044,0.0,nan,0.0,0.0,0.0,0.0,0.0
+04A D4 distribution and rate,loading,turned while lifting,gross slip,19,13,0.717174,0.0526316,0.0769231,0.105263,0.105263,0.0,0.0,0.0
+04A D4 distribution and rate,loading,turned while lifting,loss of hold,24,3,0.987279,0.0,0.0,0.0833333,0.0833333,nan,nan,nan
+04A D4 distribution and rate,loading,moment,gross slip,59,26,0.0581237,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D4 distribution and rate,loading,moment,loss of hold,85,9,0.116898,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D4 distribution and rate,loading,moment and shear,gross slip,12,12,0.138751,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D4 distribution and rate,loading,moment and shear,loss of hold,15,11,0.256956,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D4 distribution and rate,loading,shear,gross slip,12,12,0.399118,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D4 distribution and rate,loading,shear,loss of hold,12,12,0.365185,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D5 aggregate,shape,cuboid,gross slip,37,24,0.190524,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D5 aggregate,shape,cuboid,loss of hold,47,13,0.181676,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D5 aggregate,shape,cylinder,gross slip,37,27,0.149376,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D5 aggregate,shape,cylinder,loss of hold,46,16,0.151546,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D5 aggregate,shape,sphere,gross slip,30,12,0.0609826,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D5 aggregate,shape,sphere,loss of hold,49,6,0.0620845,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D5 aggregate,loading,held still,gross slip,2,0,0.00177394,0.0,nan,0.0,0.0,0.0,0.0,0.0
+04A D5 aggregate,loading,held still,loss of hold,6,0,0.00278451,0.0,nan,0.0,0.0,0.0,0.0,0.0
+04A D5 aggregate,loading,turned while lifting,gross slip,19,13,0.779835,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D5 aggregate,loading,turned while lifting,loss of hold,24,3,0.993086,0.0,0.0,0.0,0.0,nan,nan,nan
+04A D5 aggregate,loading,moment,gross slip,59,26,0.0569297,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D5 aggregate,loading,moment,loss of hold,85,9,0.104781,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D5 aggregate,loading,moment and shear,gross slip,12,12,0.261753,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D5 aggregate,loading,moment and shear,loss of hold,15,11,0.355256,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D5 aggregate,loading,shear,gross slip,12,12,0.257587,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D5 aggregate,loading,shear,loss of hold,12,12,0.247491,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+04A D5 all,shape,cuboid,gross slip,37,24,0.373496,0.540541,0.708333,0.891892,0.891892,18.8112,18.0274,0.571429
+04A D5 all,shape,cuboid,loss of hold,47,13,0.323393,0.404255,0.384615,0.87234,0.87234,11.9549,11.9549,0.4
+04A D5 all,shape,cylinder,gross slip,37,27,0.396736,0.486486,0.62963,0.810811,0.864865,22.3449,19.2629,0.6
+04A D5 all,shape,cylinder,loss of hold,46,16,0.37866,0.347826,0.5,0.847826,0.891304,15.0523,12.5436,0.461538
+04A D5 all,shape,sphere,gross slip,30,12,0.381908,0.4,0.916667,0.866667,0.933333,21.584,16.4038,0.5
+04A D5 all,shape,sphere,loss of hold,49,6,0.29561,0.244898,0.833333,0.571429,0.632653,10.8958,7.92419,0.347826
+04A D5 all,loading,held still,gross slip,2,0,0.23744,0.0,nan,1.0,1.0,7.50563,6.75507,0.195652
+04A D5 all,loading,held still,loss of hold,6,0,0.00288512,0.0,nan,0.166667,0.166667,6.77405,6.02138,0.190476
+04A D5 all,loading,turned while lifting,gross slip,19,13,0.845472,0.526316,0.769231,0.842105,0.947368,588.235,294.118,0.4
+04A D5 all,loading,turned while lifting,loss of hold,24,3,0.983293,0.0,0.0,0.708333,0.75,nan,nan,nan
+04A D5 all,loading,moment,gross slip,59,26,0.390926,0.457627,0.846154,0.949153,0.949153,37.1353,33.346,1.0
+04A D5 all,loading,moment,loss of hold,85,9,0.349885,0.364706,0.666667,0.847059,0.894118,19.6805,18.6965,1.0
+04A D5 all,loading,moment and shear,gross slip,12,12,0.409351,1.0,1.0,1.0,1.0,22.3339,18.6116,1.0
+04A D5 all,loading,moment and shear,loss of hold,15,11,0.584905,1.0,1.0,1.0,1.0,18.284,14.2209,1.0
+04A D5 all,loading,shear,gross slip,12,12,0.282647,0.0833333,0.0833333,0.25,0.416667,9.26956,5.56174,0.166667
+04A D5 all,loading,shear,loss of hold,12,12,0.225067,0.0833333,0.0833333,0.25,0.25,9.26956,5.56174,0.166667
+D5 redesigned,shape,cuboid,gross slip,37,24,0.500821,0.243243,0.375,0.513514,0.540541,3.13521,1.5676,0.114286
+D5 redesigned,shape,cuboid,loss of hold,47,13,0.388225,0.0638298,0.230769,0.212766,0.234043,1.70784,0.853922,0.08
+D5 redesigned,shape,cylinder,gross slip,37,27,0.535524,0.351351,0.444444,0.702703,0.756757,2.31154,1.54103,0.0285714
+D5 redesigned,shape,cylinder,loss of hold,46,16,0.421325,0.0869565,0.25,0.195652,0.195652,1.67247,1.67247,0.0
+D5 redesigned,shape,sphere,gross slip,30,12,0.33206,0.3,0.666667,0.766667,0.833333,1.72672,0.863359,0.047619
+D5 redesigned,shape,sphere,loss of hold,49,6,0.102763,0.0204082,0.166667,0.0612245,0.0816327,0.990524,0.990524,0.0434783
+D5 redesigned,loading,held still,gross slip,2,0,0.295635,0.0,nan,1.0,1.0,0.0,0.0,0.0
+D5 redesigned,loading,held still,loss of hold,6,0,0.0110506,0.0,nan,0.0,0.0,0.0,0.0,0.0
+D5 redesigned,loading,turned while lifting,gross slip,19,13,0.843166,0.736842,1.0,0.894737,1.0,0.0,0.0,0.0
+D5 redesigned,loading,turned while lifting,loss of hold,24,3,0.982215,0.0833333,0.666667,0.333333,0.416667,nan,nan,nan
+D5 redesigned,loading,moment,gross slip,59,26,0.44085,0.135593,0.269231,0.610169,0.610169,1.51573,0.757863,0.027027
+D5 redesigned,loading,moment,loss of hold,85,9,0.262697,0.0,0.0,0.0117647,0.0117647,0.984026,0.984026,0.0
+D5 redesigned,loading,moment and shear,gross slip,12,12,0.50199,0.75,0.75,0.916667,0.916667,9.30579,3.72232,0.416667
+D5 redesigned,loading,moment and shear,loss of hold,15,11,0.723339,0.4,0.545455,0.733333,0.733333,4.06311,2.03156,0.222222
+D5 redesigned,loading,shear,gross slip,12,12,0.288836,0.0,0.0,0.166667,0.416667,3.70782,3.70782,0.0833333
+D5 redesigned,loading,shear,loss of hold,12,12,0.206799,0.0,0.0,0.166667,0.166667,3.70782,3.70782,0.0833333
+R1 mobilised friction,shape,cuboid,gross slip,37,24,0.688391,0.108108,0.166667,0.540541,0.702703,0.783801,0.0,0.0285714
+R1 mobilised friction,shape,cuboid,loss of hold,47,13,0.334082,0.0212766,0.0769231,0.148936,0.148936,0.0,0.0,0.0
+R1 mobilised friction,shape,cylinder,gross slip,37,27,0.528671,0.27027,0.37037,0.648649,0.702703,0.770515,0.770515,0.0285714
+R1 mobilised friction,shape,cylinder,loss of hold,46,16,0.29352,0.108696,0.3125,0.173913,0.195652,0.836237,0.836237,0.0384615
+R1 mobilised friction,shape,sphere,gross slip,30,12,0.179728,0.1,0.25,0.2,0.233333,2.59008,1.72672,0.047619
+R1 mobilised friction,shape,sphere,loss of hold,49,6,0.0537732,0.0,0.0,0.0,0.0,2.97157,1.98105,0.0869565
+R1 mobilised friction,loading,held still,gross slip,2,0,0.0419389,0.0,nan,0.0,0.0,0.0,0.0,0.0
+R1 mobilised friction,loading,held still,loss of hold,6,0,0.00960541,0.0,nan,0.0,0.0,0.0,0.0,0.0
+R1 mobilised friction,loading,turned while lifting,gross slip,19,13,0.858801,0.210526,0.307692,0.421053,0.473684,294.118,0.0,0.2
+R1 mobilised friction,loading,turned while lifting,loss of hold,24,3,0.988962,0.0,0.0,0.0833333,0.125,nan,nan,nan
+R1 mobilised friction,loading,moment,gross slip,59,26,0.473533,0.101695,0.230769,0.457627,0.576271,0.757863,0.757863,0.0
+R1 mobilised friction,loading,moment,loss of hold,85,9,0.113469,0.0,0.0,0.0,0.0,0.984026,0.984026,0.0
+R1 mobilised friction,loading,moment and shear,gross slip,12,12,0.6628,0.0833333,0.0833333,0.333333,0.333333,0.0,0.0,0.0
+R1 mobilised friction,loading,moment and shear,loss of hold,15,11,0.620582,0.0,0.0,0.133333,0.133333,0.0,0.0,0.0
+R1 mobilised friction,loading,shear,gross slip,12,12,0.496564,0.5,0.5,0.916667,1.0,5.56174,3.70782,0.25
+R1 mobilised friction,loading,shear,loss of hold,12,12,0.479148,0.5,0.5,0.916667,0.916667,5.56174,3.70782,0.25
+R2 rotational,shape,cuboid,gross slip,37,24,0.66273,0.243243,0.25,0.486486,0.486486,0.783801,0.0,0.0285714
+R2 rotational,shape,cuboid,loss of hold,47,13,0.500366,0.0,0.0,0.297872,0.361702,0.0,0.0,0.0
+R2 rotational,shape,cylinder,gross slip,37,27,0.629756,0.216216,0.222222,0.621622,0.648649,0.0,0.0,0.0
+R2 rotational,shape,cylinder,loss of hold,46,16,0.506006,0.0,0.0,0.26087,0.282609,0.0,0.0,0.0
+R2 rotational,shape,sphere,gross slip,30,12,0.442507,0.133333,0.333333,0.633333,0.733333,3.45344,2.59008,0.0238095
+R2 rotational,shape,sphere,loss of hold,49,6,0.0945691,0.0,0.0,0.0,0.0204082,3.9621,2.97157,0.0434783
+R2 rotational,loading,held still,gross slip,2,0,0.417699,0.0,nan,0.5,0.5,0.0,0.0,0.0
+R2 rotational,loading,held still,loss of hold,6,0,0.0794856,0.0,nan,0.0,0.0,0.0,0.0,0.0
+R2 rotational,loading,turned while lifting,gross slip,19,13,0.816881,0.526316,0.769231,0.736842,0.894737,294.118,0.0,0.2
+R2 rotational,loading,turned while lifting,loss of hold,24,3,0.985415,0.0,0.0,0.416667,0.5,nan,nan,nan
+R2 rotational,loading,moment,gross slip,59,26,0.631694,0.152542,0.153846,0.711864,0.711864,0.0,0.0,0.0
+R2 rotational,loading,moment,loss of hold,85,9,0.324857,0.0,0.0,0.188235,0.223529,0.0,0.0,0.0
+R2 rotational,loading,moment and shear,gross slip,12,12,0.525564,0.166667,0.166667,0.25,0.25,0.0,0.0,0.0
+R2 rotational,loading,moment and shear,loss of hold,15,11,0.642061,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+R2 rotational,loading,shear,gross slip,12,12,0.278992,0.0,0.0,0.0,0.0833333,7.41565,5.56174,0.0833333
+R2 rotational,loading,shear,loss of hold,12,12,0.205432,0.0,0.0,0.0,0.0,7.41565,5.56174,0.0833333
+control: normal force,shape,cuboid,gross slip,37,24,0.0491276,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+control: normal force,shape,cuboid,loss of hold,47,13,0.0580899,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+control: normal force,shape,cylinder,gross slip,37,27,0.267795,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+control: normal force,shape,cylinder,loss of hold,46,16,0.090403,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+control: normal force,shape,sphere,gross slip,30,12,0.0519899,0.0,0.0,0.0,0.0,0.863359,0.863359,0.0238095
+control: normal force,shape,sphere,loss of hold,49,6,0.0485472,0.0,0.0,0.0,0.0,0.990524,0.990524,0.0434783
+control: normal force,loading,held still,gross slip,2,0,0.00825049,0.0,nan,0.0,0.0,0.0,0.0,0.0
+control: normal force,loading,held still,loss of hold,6,0,0.00376375,0.0,nan,0.0,0.0,0.0,0.0,0.0
+control: normal force,loading,turned while lifting,gross slip,19,13,0.82707,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+control: normal force,loading,turned while lifting,loss of hold,24,3,0.992459,0.0,0.0,0.0,0.0,nan,nan,nan
+control: normal force,loading,moment,gross slip,59,26,0.115616,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+control: normal force,loading,moment,loss of hold,85,9,0.0914195,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+control: normal force,loading,moment and shear,gross slip,12,12,0.169898,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+control: normal force,loading,moment and shear,loss of hold,15,11,0.0680854,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+control: normal force,loading,shear,gross slip,12,12,0.0493467,0.0,0.0,0.0,0.0,1.85391,1.85391,0.0833333
+control: normal force,loading,shear,loss of hold,12,12,0.0236777,0.0,0.0,0.0,0.0,1.85391,1.85391,0.0833333
+forces and moment,shape,cuboid,gross slip,37,24,0.47041,0.216216,0.25,0.432432,0.432432,1.5676,1.5676,0.0571429
+forces and moment,shape,cuboid,loss of hold,47,13,0.473617,0.0,0.0,0.319149,0.319149,0.0,0.0,0.0
+forces and moment,shape,cylinder,gross slip,37,27,0.438908,0.135135,0.185185,0.405405,0.405405,0.770515,0.770515,0.0285714
+forces and moment,shape,cylinder,loss of hold,46,16,0.409669,0.0,0.0,0.23913,0.23913,0.836237,0.836237,0.0384615
+forces and moment,shape,sphere,gross slip,30,12,0.429833,0.0333333,0.0,0.333333,0.366667,0.0,0.0,0.0
+forces and moment,shape,sphere,loss of hold,49,6,0.217056,0.0,0.0,0.0,0.0204082,0.0,0.0,0.0
+forces and moment,loading,held still,gross slip,2,0,0.193334,0.0,nan,0.5,0.5,0.750563,0.750563,0.0217391
+forces and moment,loading,held still,loss of hold,6,0,0.0348715,0.0,nan,0.0,0.0,0.752672,0.752672,0.0238095
+forces and moment,loading,turned while lifting,gross slip,19,13,0.825431,0.473684,0.692308,0.578947,0.631579,0.0,0.0,0.0
+forces and moment,loading,turned while lifting,loss of hold,24,3,0.993709,0.0,0.0,0.458333,0.5,nan,nan,nan
+forces and moment,loading,moment,gross slip,59,26,0.494734,0.0847458,0.0769231,0.491525,0.491525,1.51573,1.51573,0.0540541
+forces and moment,loading,moment,loss of hold,85,9,0.408447,0.0,0.0,0.176471,0.176471,0.0,0.0,0.0
+forces and moment,loading,moment and shear,gross slip,12,12,0.29653,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+forces and moment,loading,moment and shear,loss of hold,15,11,0.424973,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+forces and moment,loading,shear,gross slip,12,12,0.242795,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+forces and moment,loading,shear,loss of hold,12,12,0.233773,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+forces only,shape,cuboid,gross slip,37,24,0.175461,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+forces only,shape,cuboid,loss of hold,47,13,0.170155,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+forces only,shape,cylinder,gross slip,37,27,0.149718,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+forces only,shape,cylinder,loss of hold,46,16,0.145617,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+forces only,shape,sphere,gross slip,30,12,0.0619371,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+forces only,shape,sphere,loss of hold,49,6,0.0608224,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+forces only,loading,held still,gross slip,2,0,0.00201514,0.0,nan,0.0,0.0,0.0,0.0,0.0
+forces only,loading,held still,loss of hold,6,0,0.00287956,0.0,nan,0.0,0.0,0.0,0.0,0.0
+forces only,loading,turned while lifting,gross slip,19,13,0.778218,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+forces only,loading,turned while lifting,loss of hold,24,3,0.99395,0.0,0.0,0.0,0.0,nan,nan,nan
+forces only,loading,moment,gross slip,59,26,0.0542882,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+forces only,loading,moment,loss of hold,85,9,0.098304,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+forces only,loading,moment and shear,gross slip,12,12,0.247315,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+forces only,loading,moment and shear,loss of hold,15,11,0.336103,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+forces only,loading,shear,gross slip,12,12,0.246442,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+forces only,loading,shear,loss of hold,12,12,0.234785,0.0,0.0,0.0,0.0,0.0,0.0,0.0

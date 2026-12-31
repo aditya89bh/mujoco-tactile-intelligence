@@ -1,0 +1,13 @@
+condition,detector,filter,constants,tune_ap,threshold_strict,threshold_risk,meets_limit_strict,meets_limit_risk
+ideal,R1 mobilised friction,none,mobilised,0.505254,0.905296,0.809847,True,True
+ideal,D5 redesigned,none,penalty 0.0001,0.605906,0.555689,0.509544,True,True
+ideal,R2 rotational,none,penalty 0.0001,0.647848,0.678557,0.610844,True,True
+ideal,forces only,none,penalty 0.0001,0.237775,0.920521,0.920521,True,True
+ideal,forces and moment,none,penalty 0.0001,0.363184,0.739427,0.739427,True,True
+ideal,control: normal force,none,penalty 0.0001,0.189525,0.79885,0.79885,True,True
+moderate,R1 mobilised friction,none,mobilised,0.427788,0.795447,0.760227,True,True
+moderate,D5 redesigned,none,penalty 0.0001,0.52325,0.569855,0.480494,True,True
+moderate,R2 rotational,none,penalty 0.0001,0.570129,0.896953,0.754767,True,True
+moderate,forces only,exponential 15 ms,penalty 0.0001,0.20408,0.802462,0.802462,True,True
+moderate,forces and moment,none,penalty 0.0001,0.314322,0.80325,0.80325,True,True
+moderate,control: normal force,exponential 15 ms,penalty 0.1,0.0745301,0.403835,0.403835,True,True
