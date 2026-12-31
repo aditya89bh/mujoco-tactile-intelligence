@@ -116,11 +116,13 @@ def differences(primary: Rows, secondary: Rows, margin: float, output: Path) -> 
     def draw(
         axes: Axes, row: dict[str, str], y: float, colour: str, marker: str, label: str
     ) -> None:
+        if label:  # also where the first comparison has no value
+            axes.plot([], [], marker, color=colour, markersize=8, mec="white", label=label)
         if row["low"] in ("", "nan"):
             return
         value, low, high = (100 * float(row[k]) for k in ("difference", "low", "high"))
         axes.plot([low, high], [y, y], color=colour, linewidth=2)
-        axes.plot(value, y, marker, color=colour, markersize=8, mec="white", label=label)
+        axes.plot(value, y, marker, color=colour, markersize=8, mec="white")
 
     looks = ((AQUA, "^"), (BLUE, "o"), (ORANGE, "s"))
     for k, row in enumerate(primary):
