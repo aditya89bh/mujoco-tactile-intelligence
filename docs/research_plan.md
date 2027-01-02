@@ -39,6 +39,7 @@ the noslip solver.
 | C2 | Reactive slip feedback | slip detector | 05 (done) |
 | C3 | Adaptive tactile feedback | shear and normal force | 05 (done) |
 | C4 | Multi-signal adaptive | several tactile signals | 05 (as C3 distributed and its two ablations) |
+| C4 feed-forward, C5, C6 | Anticipatory: planned motion; with reaction; with a margin | planned motion, shear and normal force | 05B (done) |
 | Oracle | Privileged reference | ground truth | 05 (done) |
 
 Reinforcement learning is out of scope.
@@ -59,6 +60,10 @@ These are stated before the work so that they can fail.
 at high force. H2 was answered in Phase 04. H3 found no advantage of C2 to lose: at the tested delay its
 warnings came too late, and shorter delays were not tested with it.
 
+**After Phase 05B.** The robot's own plan recovers none of the oracle's advantage at equal force when used plainly (C4), and about
+a tenth with a safety margin (C6). C6 needs 14 % less force than C1 at 80 % kept, a secondary result to be confirmed.
+From 05B on, "C4" means the feed-forward controller, not the multi-signal one of Phase 05.
+
 ## Phases
 
 Commit counts are planning estimates, not quotas.
@@ -71,7 +76,7 @@ Commit counts are planning estimates, not quotas.
 | 04A (done) | Slip detection and signal processing | 30 with 04B | Detectors scored on labelled episodes; none met the target |
 | 04B (done) | Off-centre grasps on the compliant fingertip | | Cause of the failed arm check known; fingertip still not approved there |
 | 05 (done) | Adaptive controllers C2-C4 and the oracle, on the bench ([report](phase_05_report.md)) | 35 | Small gain of C3 over C1; none from the taxel pattern or from slip warnings |
-| 05B (added with approval) | Anticipatory grip: the robot's planned motion as information, on a bench that really moves ([protocol](phase_05b_experimental_protocol.md)) | 15-20 | Share of the oracle's advantage that permitted information recovers is known |
+| 05B (done, added with approval) | Anticipatory grip: the robot's planned motion as information, on a bench that really moves ([report](phase_05b_report.md)) | 15-20 | Share of the oracle's advantage known: none for plain feed-forward, about a tenth with a margin |
 | 06 | Warehouse sorting station | 30 | Repeated sorting cycles |
 | 07 | Delicate object handling station | 30 | Force-limited handling |
 | 08 | ROS 2 Jazzy integration | 45 | Launch tests pass on Ubuntu 24.04 |

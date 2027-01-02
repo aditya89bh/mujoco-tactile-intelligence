@@ -5,12 +5,12 @@ objects without dropping or over-squeezing them? This repository studies that qu
 in [MuJoCo](https://mujoco.org), with strong conventional baselines and negative
 results included.
 
-> **Status: Phase 05 of 12, simulation only.** There is a validated gripper bench, a
+> **Status: Phase 05B of 12, simulation only.** There is a validated gripper bench, a
 > Franka Panda in an industrial laboratory cell, two baseline controllers, a compliant
 > tactile fingertip that is validated on the bench but not on the arm, slip detectors, none
-> of which met its target, and adaptive grip controllers compared on the bench. Two further
-> stations and ROS 2 are planned, not implemented. Nothing here has been compared with
-> hardware.
+> of which met its target, and adaptive and anticipatory grip controllers compared on the
+> bench. Two further stations and ROS 2 are planned, not implemented. Nothing here has been
+> compared with hardware.
 
 ![Panda in the tactile laboratory](docs/media/laboratory_overview.png)
 
@@ -21,6 +21,8 @@ Videos: [pick and place](docs/media/pick_and_place.mp4) ·
 [slip detector](docs/media/slip_detected.mp4) ·
 adaptive grip that [holds](docs/media/grip_adaptive_success.mp4) and
 [fails](docs/media/grip_adaptive_failure.mp4) ·
+gripping ahead of a planned stop [holds](docs/media/anticipation_success.mp4) and
+[cannot foresee a pull](docs/media/anticipation_is_blind.mp4) ·
 off-centre grasp on [rigid](docs/media/panda_offcentre_rigid.mp4) and
 [compliant](docs/media/panda_offcentre_compliant.mp4) pads
 
@@ -59,6 +61,14 @@ off-centre grasp on [rigid](docs/media/panda_offcentre_rigid.mp4) and
     warnings is worse than the same squeezes at borrowed times.**
 12. **Time is what is missing.** An oracle that knows the load 0.2 s ahead keeps 94.8 %. Told
     the same things 50 ms late, it loses most of its advantage (exploratory).
+13. **Knowing its own planned motion does not let the robot keep more objects at the same force.**
+    Feed-forward and fixed force both keep 72.9 % of 324 objects (difference 0.0 points, 95 %
+    interval -2.1 to 2.1).
+14. **With a safety margin, anticipation saves force:** 12.0 N instead of 14.0 N to keep 80 %
+    (-14 %, interval 7 to 21 %). This is a secondary result that needs confirmation. It recovers
+    about a tenth of the oracle's advantage, and nothing against pushes from outside.
+
+![Success against grip force, with and without anticipation](docs/figures/motion_curves.png)
 
 ![Success against grip force](docs/figures/adaptive_curves.png)
 
@@ -68,7 +78,8 @@ off-centre grasp on [rigid](docs/media/panda_offcentre_rigid.mp4) and
 
 ![Why an off-centre grasp needs more force](docs/figures/offcentre_causes.png)
 
-Details: [Phase 05 report](docs/phase_05_report.md),
+Details: [Phase 05B report](docs/phase_05b_report.md),
+[Phase 05 report](docs/phase_05_report.md),
 [Phase 04B report](docs/phase_04b_report.md),
 [Phase 04A report](docs/phase_04a_report.md),
 [Phase 03 report](docs/phase_03_report.md),
@@ -157,7 +168,8 @@ scripts/check.sh
 | [Off-centre grasps](docs/offcentre_grasp_investigation.md), [theory of turning](docs/rotational_contact_physics.md) | Why the arm check failed; closed forms and a dynamic reference |
 | [Fingertip designs](docs/fingertip_design_validation.md), [slip by turning](docs/rotational_slip_analysis.md) | Gates and eight designs; signals and detectors under rotation |
 | Adaptive grip: [protocol](docs/phase_05_experimental_protocol.md), [controllers](docs/adaptive_controller_design.md), [stability](docs/adaptive_controller_stability.md) | Rules fixed before the comparison; laws and their mathematics; tests |
-| Reports: [01](docs/phase_01_report.md), [02](docs/phase_02_report.md), [03](docs/phase_03_report.md), [04A](docs/phase_04a_report.md), [04B](docs/phase_04b_report.md), [05](docs/phase_05_report.md) | Results, limitations, open questions |
+| Anticipatory grip: [protocol](docs/phase_05b_experimental_protocol.md) | Permitted information, equations, rules and amendments |
+| Reports: [01](docs/phase_01_report.md), [02](docs/phase_02_report.md), [03](docs/phase_03_report.md), [04A](docs/phase_04a_report.md), [04B](docs/phase_04b_report.md), [05](docs/phase_05_report.md), [05B](docs/phase_05b_report.md) | Results, limitations, open questions |
 
 ## Licence
 
