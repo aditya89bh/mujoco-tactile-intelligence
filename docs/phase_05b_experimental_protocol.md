@@ -213,3 +213,6 @@ is added in search of a better one. No arm experiments and no warehouse work in 
      22.2 N) are therefore shown next to the primary one, and the report must not rest on the
      primary point alone.
    - Tuning was stopped once by a time limit and continued from its stored parts, at the same commit.
+3. **Before the extra studies were run.** They use, for every controller, the setting nearest to
+   1.25 times the primary exposure (13.9 N) in tuning. At the primary exposure the controllers rest
+   on their lower bound most of the time, and faults of the loop or of the knowledge would not show.

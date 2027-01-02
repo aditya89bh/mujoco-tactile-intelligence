@@ -51,6 +51,7 @@ from tactile_intelligence.studies.motion_validation import scenario, steadiness
 from tactile_intelligence.studies.output import Row, write_csv, write_summary
 
 STAGES = ("load on the pads", "sensor frame", "smoothed", "wanted", "set-point", "grip force")
+STUDIED_AT = 1.25  # of the primary exposure
 
 
 @dataclasses.dataclass(frozen=True)
@@ -260,12 +261,17 @@ def _gate(task: tuple[Variant, str, float, str, Rules]) -> Row:
 
 
 def middle_settings(rules: Rules, tuned: list[dict[str, str]]) -> dict[str, float]:
-    """The setting of each controller whose exposure in tuning is nearest to the primary one."""
+    """The setting of each controller whose exposure in tuning is nearest to ``STUDIED_AT``.
+
+    At the primary exposure itself the adaptive controllers rest on the law's lower bound most
+    of the time, which would hide faults of the loop and of the knowledge.
+    """
+    wanted = STUDIED_AT * rules.exposure_n
     return {
         name: float(
             min(
                 (r for r in tuned if r["controller"] == name),
-                key=lambda r: abs(float(r["exposure_n"]) - rules.exposure_n),
+                key=lambda r: abs(float(r["exposure_n"]) - wanted),
             )["setting"]
         )
         for name in (C1, C3_AGG, C4, C5, C6)

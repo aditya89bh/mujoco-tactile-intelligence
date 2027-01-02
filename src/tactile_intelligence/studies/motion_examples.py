@@ -1,6 +1,6 @@
 """Single episodes of Phase 05B to look at, as curves and videos. They prove nothing.
 
-Pilot scenarios, each controller at its tuned setting nearest to the primary exposure. A case
+Pilot scenarios, each controller at the setting of the extra studies (``STUDIED_AT``). A case
 is always the first scenario of its kind, so that nobody picks a pretty one.
 """
 
