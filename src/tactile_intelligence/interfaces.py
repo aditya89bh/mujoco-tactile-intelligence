@@ -30,6 +30,19 @@ class GripMode(StrEnum):
 
 
 @dataclass(frozen=True)
+class MotionPreview:
+    """The motion the robot is about to command, as its own planner knows it.
+
+    Rows are ``step_s`` apart and the first is now. Columns: acceleration of the pads' centre
+    along world y and z (m/s^2), then angle, rate and angular acceleration of the gripper
+    about its closing axis. It says nothing about the object or about forces from outside.
+    """
+
+    step_s: float
+    rows: FloatArray  # (n, 5)
+
+
+@dataclass(frozen=True)
 class GripRequest:
     """What the task layer asks of a grip controller."""
 
@@ -37,6 +50,8 @@ class GripRequest:
     target_force_n: float
     # The gripper lifts or holds the object. The task layer commands that and so knows it.
     carrying: bool = False
+    # Only a task layer that plans its motion can offer this.
+    preview: MotionPreview | None = None
 
 
 @dataclass(frozen=True)
