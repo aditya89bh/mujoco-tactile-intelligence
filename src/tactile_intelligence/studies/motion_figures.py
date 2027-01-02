@@ -8,6 +8,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.axes import Axes
+from matplotlib.figure import Figure
 
 from tactile_intelligence.experiments.adaptive_batch import C1, C3_AGG, ORACLE
 from tactile_intelligence.experiments.motion_episodes import C4, C5, C6, CONTROLLERS
@@ -46,9 +47,18 @@ def _below(axes: Axes, y: float = -0.17, columns: int = 6) -> None:
     )  # fmt: skip
 
 
+def _under(figure: Figure, axes: Axes) -> None:
+    """One legend for several panels, which must not push them apart."""
+    handles, labels = axes.get_legend_handles_labels()
+    figure.legend(
+        handles, labels, frameon=False, fontsize=8, labelcolor=INK,
+        loc="outside lower center", ncols=len(labels),
+    )  # fmt: skip
+
+
 def curves(rows: Rows, exposure: float, output: Path) -> None:
     """Over all scenarios, and apart for what the robot can and cannot foresee."""
-    figure, panels = plt.subplots(1, 3, figsize=(13.2, 4.5), sharey=True)
+    figure, panels = plt.subplots(1, 3, figsize=(13.2, 4.5), sharey=True, layout="constrained")
     for axes, (title, family) in zip(
         panels,
         (
@@ -78,7 +88,7 @@ def curves(rows: Rows, exposure: float, output: Path) -> None:
         style(axes, title, EXPOSURE, KEPT if axes is panels[0] else "")
         axes.set_xlim(0, 32)
         axes.set_ylim(0, 102)
-    _below(panels[1])
+    _under(figure, panels[0])
     save(figure, output)
 
 
@@ -174,10 +184,13 @@ def kinds(rows: Rows, output: Path) -> None:
 
 def timelines(rows: Rows, output: Path) -> None:
     """Planned acceleration, grip force and motion in the hand, in single scenarios."""
-    cases = [TIMELINE, *(c for c in dict.fromkeys(r["case"] for r in rows) if c != TIMELINE)]
+    scenario = {r["case"]: r["scenario"] for r in rows}
+    cases = [c for c in scenario if c != TIMELINE]
+    if scenario[TIMELINE] not in {scenario[c] for c in cases}:
+        cases.insert(0, TIMELINE)
     figure, panels = plt.subplots(
         3, len(cases), figsize=(4.4 * len(cases), 7.0), sharex=True, squeeze=False,
-        height_ratios=(0.7, 1, 0.8),
+        height_ratios=(0.7, 1, 0.8), layout="constrained",
     )  # fmt: skip
     for column, case in enumerate(cases):
         motion, force, moved = panels[:, column]
@@ -209,7 +222,7 @@ def timelines(rows: Rows, output: Path) -> None:
         style(force, "", "", "grip force (N per finger)" if column == 0 else "")
         style(moved, "", "time since the lift (s)", "motion / limit" if column == 0 else "")
     legend(panels[0, 0], loc="lower left")
-    _below(panels[2, len(cases) // 2], -0.25)
+    _under(figure, panels[2, 0])
     for line in panels[:2]:
         low = min(axes.get_ylim()[0] for axes in line)
         high = max(axes.get_ylim()[1] for axes in line)
@@ -255,10 +268,10 @@ def latency(chain: Rows, variants: Rows, output: Path) -> None:
 
 def sensitivity(rows: Rows, output: Path) -> None:
     """Success when one thing is wrong, relative to the same controller without it."""
-    figure, axes = plt.subplots(figsize=(10.6, 6.6))
+    figure, axes = plt.subplots(figsize=(10.6, 7.6))
     cases = [c for c in dict.fromkeys(r["case"] for r in rows) if c != "as it is"]
     axes.axvline(0, color=MUTED, linewidth=1)
-    names = (C1, C3_AGG, C4, C5)
+    names = (C1, C3_AGG, C4, C5, C6)
     for name in names:
         colour, marker, _ = LOOKS[name]
         labelled = False
@@ -267,9 +280,10 @@ def sensitivity(rows: Rows, output: Path) -> None:
             if not found:
                 continue
             value, low, high = (100 * float(found[0][v]) for v in ("change", "low", "high"))
-            y = k + 0.18 * (names.index(name) - 1.5)
+            y = k + 0.16 * (names.index(name) - 2)
             axes.plot([low, high], [y, y], color=colour, linewidth=2)
-            axes.plot(value, y, marker, color=colour, markersize=7, mec="white",
+            axes.plot(value, y, marker, color=colour, markersize=7,
+                      mec=colour if name == C6 else "white", mfc="white" if name == C6 else colour,
                       label="" if labelled else name)  # fmt: skip
             labelled = True
     axes.set_yticks(range(len(cases)), cases)

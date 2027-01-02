@@ -1,0 +1,7 @@
+part,median_ms,p99_ms,slowest_ms,share_of_period
+load estimation alone,0.0662475,0.108169,0.210804,0.0331237
+whole decision of C1 fixed force,0.0019665,0.00271769,0.0324,0.00098325
+whole decision of C3 aggregate,0.0742015,0.112986,0.158146,0.0371008
+whole decision of C4 feed-forward,0.118554,0.229471,0.290394,0.0592768
+whole decision of C5 hybrid,0.112321,0.202664,0.40091,0.0561605
+whole decision of C6 robust hybrid,0.122155,0.183849,0.277882,0.0610777
