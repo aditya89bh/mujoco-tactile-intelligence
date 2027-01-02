@@ -216,3 +216,7 @@ is added in search of a better one. No arm experiments and no warehouse work in 
 3. **Before the extra studies were run.** They use, for every controller, the setting nearest to
    1.25 times the primary exposure (13.9 N) in tuning. At the primary exposure the controllers rest
    on their lower bound most of the time, and faults of the loop or of the knowledge would not show.
+4. **Found when the extra studies were first started.** The steadiness check assumed a control period
+   of 2 ms and failed for the variants with 1 and 10 ms; it now uses the real one. Results at 2 ms are
+   the same. The low ceiling was 12 N, below the tuned 15 N at the lift, which the law refuses; it is
+   18 N instead. The example episodes stay at the settings nearest to the primary exposure.

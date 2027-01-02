@@ -75,7 +75,7 @@ CASES = (
     Case("friction 40 % lower", friction_factor=0.6),
     Case("sensor noise x 5", noise_factor=5.0),
     Case("sensor delay 30 ms", sensor_delay_s=0.03),
-    Case("gripper saturates at 12 N", ceiling_n=12.0),
+    Case("gripper saturates at 18 N", ceiling_n=18.0),
 )
 
 

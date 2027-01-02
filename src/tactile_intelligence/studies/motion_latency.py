@@ -260,13 +260,16 @@ def _gate(task: tuple[Variant, str, float, str, Rules]) -> Row:
     )
 
 
-def middle_settings(rules: Rules, tuned: list[dict[str, str]]) -> dict[str, float]:
-    """The setting of each controller whose exposure in tuning is nearest to ``STUDIED_AT``.
+def middle_settings(
+    rules: Rules, tuned: list[dict[str, str]], at: float = STUDIED_AT
+) -> dict[str, float]:
+    """The setting of each controller whose exposure in tuning is nearest to ``at`` times
+    the primary one.
 
     At the primary exposure itself the adaptive controllers rest on the law's lower bound most
     of the time, which would hide faults of the loop and of the knowledge.
     """
-    wanted = STUDIED_AT * rules.exposure_n
+    wanted = at * rules.exposure_n
     return {
         name: float(
             min(

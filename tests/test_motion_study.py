@@ -40,6 +40,7 @@ from tactile_intelligence.studies.motion_latency import (
     Variant,
     _chain,
     _computing,
+    _gate,
     by_case,
     crossing,
 )
@@ -202,6 +203,12 @@ def test_the_chain_of_delays_is_in_order_and_computing_is_measured() -> None:
     assert times[1] - times[0] == pytest.approx(10, abs=6)
     parts = _computing(RULES, dict.fromkeys(CONTROLLERS, 1.0), repeats=1)
     assert all(0 < r["median_ms"] <= r["p99_ms"] <= r["slowest_ms"] for r in parts)
+
+
+@pytest.mark.parametrize("period_s", [0.001, 0.01])
+def test_the_steadiness_gate_follows_the_control_period(period_s: float) -> None:
+    row = _gate((Variant("period", period_s=period_s), C3_AGG, 1.1, "none", RULES))
+    assert not row["dropped"] and 0 < row["ripple"] < 0.02
 
 
 def test_deadline_bursts_have_the_wanted_share_and_repeat() -> None:

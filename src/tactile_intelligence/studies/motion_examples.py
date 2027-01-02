@@ -1,6 +1,6 @@
 """Single episodes of Phase 05B to look at, as curves and videos. They prove nothing.
 
-Pilot scenarios, each controller at the setting of the extra studies (``STUDIED_AT``). A case
+Pilot scenarios, each controller at its tuned setting nearest to the primary exposure. A case
 is always the first scenario of its kind, so that nobody picks a pretty one.
 """
 
@@ -103,7 +103,7 @@ def run(output: Path, workers: int | None = None, frozen: Path = FROZEN) -> None
     from tactile_intelligence.studies.figures import read
 
     rules = load_rules(frozen)
-    settings = middle_settings(rules, read(frozen.parent / "tuning_settings.csv"))
+    settings = middle_settings(rules, read(frozen.parent / "tuning_settings.csv"), 1.0)
     count = MOTION_SIZE[MotionSet.PILOT]
     found = parallel_map(_kept, [(i, settings, rules) for i in range(count)], workers)
     drawn = [sample_motion(MotionSet.PILOT, i) for i in range(count)]

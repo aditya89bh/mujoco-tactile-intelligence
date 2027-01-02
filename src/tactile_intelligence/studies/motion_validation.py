@@ -29,7 +29,6 @@ from tactile_intelligence.studies.adaptive_validation import (
     FAULTS,
     LIMITS,
     LOADS,
-    PERIOD_S,
     _with_fault,
     case,
 )
@@ -85,11 +84,12 @@ def steadiness(result: AdaptiveResult, load: str, motion: str) -> dict[str, Any]
     """What gates G1, G2, G3 and G5 look at."""
     series = result.series
     time, force, setpoint = series["time_s"], series["force_n"], series["setpoint_n"]
+    period = float(time[1] - time[0])
     parts, overshoot = [0.0, 0.0], 0.0
     if not result.outcome["dropped"]:
         settled = force[time >= 1.65]
         half = len(settled) // 2
-        parts = [ripple(p, PERIOD_S) / float(p.mean()) for p in (settled[:half], settled[half:])]
+        parts = [ripple(p, period) / float(p.mean()) for p in (settled[:half], settled[half:])]
         # Highest force over the highest set-point: a peak of the plan is no overshoot.
         top = float(setpoint.max())
         overshoot = float(force[time >= SEQUENCE.lift_s + 0.2].max()) / top - 1
@@ -103,7 +103,7 @@ def steadiness(result: AdaptiveResult, load: str, motion: str) -> dict[str, Any]
         "growth": parts[1] - parts[0],
         "overshoot": overshoot,
         "largest_setpoint_n": float(setpoint.max()),
-        "setpoint_rate_n_s": float(np.abs(np.diff(setpoint)).max() / (time[1] - time[0])),
+        "setpoint_rate_n_s": float(np.abs(np.diff(setpoint)).max() / period),
         "kept": result.outcome["kept_0.05"],
         "dropped": result.outcome["dropped"],
         "warnings": result.outcome["warnings"],
