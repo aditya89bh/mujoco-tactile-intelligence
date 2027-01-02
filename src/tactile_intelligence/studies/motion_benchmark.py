@@ -12,7 +12,8 @@ import itertools
 import json
 import pickle
 import time
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -47,7 +48,7 @@ from tactile_intelligence.experiments.provenance import git_revision
 from tactile_intelligence.experiments.statistics import holm
 from tactile_intelligence.interfaces import FloatArray
 from tactile_intelligence.studies.adaptive_benchmark import SUCCESS, runs_of
-from tactile_intelligence.studies.adaptive_validation import CANDIDATES
+from tactile_intelligence.studies.motion_validation import LAWS
 from tactile_intelligence.studies.output import Row, write_csv, write_summary
 
 MARGIN = 0.10  # success, points
@@ -162,7 +163,7 @@ def ranges(rows: Sequence[Row]) -> dict[str, tuple[float, float]]:
 def pilot(output: Path, workers: int | None = None) -> None:
     """Feasibility, repeatability, run time and coverage. No comparison is claimed from it."""
     settings = {n: v[1:6:2] for n, v in SETTINGS.items()}
-    law, anticipation = CANDIDATES[1], AnticipationLaw()
+    law, anticipation = LAWS[1], AnticipationLaw()
     began = time.perf_counter()
     rows = run_all(MotionSet.PILOT, settings, law, anticipation, workers)
     spent = time.perf_counter() - began
@@ -183,18 +184,51 @@ def pilot(output: Path, workers: int | None = None) -> None:
     )
 
 
+def stored(
+    path: Path, stamp: str, make: Callable[[], list[dict[str, Any]]]
+) -> list[dict[str, Any]]:
+    """Runs ``make`` once and keeps the rows, so that a stop costs one part.
+
+    A part is used again only for the same rules and the same commit.
+    """
+    if path.exists():
+        made, rows = pickle.loads(path.read_bytes())
+        if made != stamp:
+            raise RuntimeError(f"{path} belongs to other rules or another commit")
+        return list(rows)
+    rows = make()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    unfinished = path.with_suffix(".tmp")
+    unfinished.write_bytes(pickle.dumps((stamp, rows)))
+    unfinished.rename(path)
+    return rows
+
+
 def tune(output: Path, workers: int | None = None) -> None:
     """Choose the common law, then the lead, then fix exposure and power."""
     which = MotionSet.TUNE
+    store = output / "tuning_parts"
+    stamp = repr((which, SETTINGS, LAWS, LEADS_S, git_revision()))
     probes = {n: SETTINGS[n][1:6:2] for n in (C3_AGG, C4, C5)}
     plain = AnticipationLaw()
-    fixed = run_all(which, {C1: SETTINGS[C1]}, CANDIDATES[0], plain, workers)
+
+    def part(name: str, settings: Mapping[str, Sequence[float]], law: LoadLaw, lead: float) -> Any:
+        return stored(
+            store / f"{name}.pickle",
+            stamp,
+            lambda: run_all(which, settings, law, AnticipationLaw(lead_s=lead), workers),
+        )
+
+    fixed = part("c1", {C1: SETTINGS[C1]}, LAWS[0], plain.lead_s)
     reference = runs_of(fixed, C1)
     trials: list[Row] = []
 
     def trial(names: Sequence[str], law: LoadLaw, lead_s: float) -> tuple[float, list[Any]]:
-        rows = run_all(
-            which, {n: probes[n] for n in names}, law, AnticipationLaw(lead_s=lead_s), workers
+        rows = part(
+            f"{law.base_n:g}_{law.floor_n:g}_{lead_s:g}",
+            {n: probes[n] for n in names},
+            law,
+            lead_s,
         )
         gains = {n: advantage(runs_of(rows, n), reference) for n in names}
         for row in setting_rows(rows):
@@ -209,9 +243,9 @@ def tune(output: Path, workers: int | None = None) -> None:
             )
         return float(np.mean(list(gains.values()))), rows
 
-    tried = [trial((C3_AGG, C4, C5), law, 0.10) for law in CANDIDATES]
+    tried = [trial((C3_AGG, C4, C5), law, 0.10) for law in LAWS]
     best = int(np.argmax([score for score, _ in tried]))
-    law = CANDIDATES[best]
+    law = LAWS[best]
     leads: dict[float, float] = {}
     for lead in LEADS_S:
         if lead == plain.lead_s:  # already run with this law
@@ -223,9 +257,9 @@ def tune(output: Path, workers: int | None = None) -> None:
     lead = max(LEADS_S, key=lambda v: leads[v])
     anticipation = AnticipationLaw(lead_s=lead)
     write_csv(output / "tuning.csv", trials)
-    final = fixed + run_all(
-        which, {n: v for n, v in SETTINGS.items() if n != C1}, law, anticipation, workers
-    )
+    final = list(fixed)
+    for name in CONTROLLERS[1:]:
+        final += part(f"final {name}", {name: SETTINGS[name]}, law, lead)
     write_csv(output / "tuning_episodes.csv", final)
     write_csv(output / "tuning_settings.csv", setting_rows(final))
     runs = {n: runs_of(final, n) for n in CONTROLLERS}
@@ -247,8 +281,7 @@ def tune(output: Path, workers: int | None = None) -> None:
             "lowest_exposure_all_cover": covered,
             "scores": {
                 "law": {
-                    f"{c.base_n:g}/{c.floor_n:g}": s
-                    for c, (s, _) in zip(CANDIDATES, tried, strict=True)
+                    f"{c.base_n:g}/{c.floor_n:g}": s for c, (s, _) in zip(LAWS, tried, strict=True)
                 },
                 "lead": {f"{k:g}": v for k, v in leads.items()},
             },
@@ -277,26 +310,20 @@ def develop(
     rules = load_rules(frozen)
     stamp = repr((rules, git_revision()))
     store = output / "parts"
-    store.mkdir(parents=True, exist_ok=True)
     rows: list[dict[str, Any]] = []
     for name in only or CONTROLLERS:
-        path = store / f"{name.replace(' ', '_')}.pickle"
-        if path.exists():
-            made, part = pickle.loads(path.read_bytes())
-            if made != stamp:
-                raise RuntimeError(f"{path} belongs to other rules or another commit")
-        else:
-            part = run_all(
+        rows += stored(
+            store / f"{name}.pickle",
+            stamp,
+            partial(
+                run_all,
                 MotionSet.DEVELOP,
                 {name: rules.settings[name]},
                 rules.law,
                 rules.anticipation,
                 workers,
-            )
-            unfinished = path.with_suffix(".tmp")
-            unfinished.write_bytes(pickle.dumps((stamp, part)))
-            unfinished.rename(path)
-        rows += part
+            ),
+        )
     if only is None:
         write_csv(output / "episodes.csv", rows)
         analyse(output, rows, rules)

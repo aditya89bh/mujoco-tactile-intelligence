@@ -15,10 +15,10 @@ from typing import Any
 import numpy as np
 
 from tactile_intelligence.config import DisturbanceConfig, ExperimentConfig
-from tactile_intelligence.controllers.adaptive import CEILING_N
+from tactile_intelligence.controllers.adaptive import CEILING_N, LoadLaw
 from tactile_intelligence.controllers.anticipation import AnticipatingController, AnticipationLaw
 from tactile_intelligence.environments.moving_bench import MovingBench
-from tactile_intelligence.experiments.adaptive_episodes import ripple
+from tactile_intelligence.experiments.adaptive_episodes import AdaptiveResult, ripple
 from tactile_intelligence.experiments.batch import parallel_map
 from tactile_intelligence.experiments.motion_episodes import C4, C5, C6, make, run_motion
 from tactile_intelligence.experiments.motion_plan import Pulse, move
@@ -26,7 +26,6 @@ from tactile_intelligence.experiments.motion_scenarios import SEQUENCE, Kind, Mo
 from tactile_intelligence.interfaces import Observation
 from tactile_intelligence.studies.adaptive_validation import (
     _EMPTY_FAULT,
-    CANDIDATES,
     FAULTS,
     LIMITS,
     LOADS,
@@ -37,6 +36,15 @@ from tactile_intelligence.studies.adaptive_validation import (
 from tactile_intelligence.studies.output import Row, write_csv, write_summary
 
 NAMES = (C4, C5, C6)
+# The candidates of Phase 05, and two with a firm grip at the lift: see the amendments.
+LAWS = (
+    LoadLaw(6.0, 6.0),
+    LoadLaw(6.0, 3.0),
+    LoadLaw(10.0, 10.0),
+    LoadLaw(10.0, 3.0),
+    LoadLaw(15.0, 10.0),
+    LoadLaw(15.0, 3.0),
+)
 TARGETS = (0.5, 1.0)
 LEADS_S = (0.05, 0.10, 0.15)
 DELAYS_S = (0.0, 0.01, 0.02)
@@ -58,8 +66,23 @@ def _response(task: tuple[str, float, int, float, str, str, float]) -> Row:
     """Ripple, growth and overshoot of the grip force in one episode."""
     name, target, law, lead, load, motion, delay = task
     made = scenario(case("cylinder", LOADS[load], delay_s=delay), motion)
-    controller = make(name, target, made, CANDIDATES[law], AnticipationLaw(lead_s=lead))
+    controller = make(name, target, made, LAWS[law], AnticipationLaw(lead_s=lead))
     result = run_motion(made, controller)
+    return {
+        "controller": name,
+        "target": target,
+        "base_n": LAWS[law].base_n,
+        "floor_n": LAWS[law].floor_n,
+        "lead_s": lead,
+        "load": load,
+        "motion": motion,
+        "delay_ms": 1e3 * delay,
+        **steadiness(result, load, motion),
+    }
+
+
+def steadiness(result: AdaptiveResult, load: str, motion: str) -> dict[str, Any]:
+    """What gates G1, G2, G3 and G5 look at."""
     series = result.series
     time, force, setpoint = series["time_s"], series["force_n"], series["setpoint_n"]
     parts, overshoot = [0.0, 0.0], 0.0
@@ -76,19 +99,11 @@ def _response(task: tuple[str, float, int, float, str, str, float]) -> Row:
             peak = float(force[time >= SEQUENCE.lift_s + 0.2].max())
             overshoot = peak / final - 1 if peak > 1.01 * before else 0.0
     return {
-        "controller": name,
-        "target": target,
-        "base_n": CANDIDATES[law].base_n,
-        "floor_n": CANDIDATES[law].floor_n,
-        "lead_s": lead,
-        "load": load,
-        "motion": motion,
-        "delay_ms": 1e3 * delay,
         "ripple": max(parts),
         "growth": parts[1] - parts[0],
         "overshoot": overshoot,
         "largest_setpoint_n": float(setpoint.max()),
-        "setpoint_rate_n_s": float(np.abs(np.diff(setpoint)).max()) / PERIOD_S,
+        "setpoint_rate_n_s": float(np.abs(np.diff(setpoint)).max() / (time[1] - time[0])),
         "kept": result.outcome["kept_0.05"],
         "dropped": result.outcome["dropped"],
         "warnings": result.outcome["warnings"],
@@ -103,7 +118,7 @@ def _saturation(task: tuple[str, float, int, float]) -> Row:
         "cuboid", (DisturbanceConfig(begin, last, (0.0, 0.0, -pull), shape="ramp"),), friction=0.9
     )
     made = scenario(config, "still")
-    controller = make(name, target, made, CANDIDATES[law], AnticipationLaw())
+    controller = make(name, target, made, LAWS[law], AnticipationLaw())
     assert isinstance(controller, AnticipatingController)
     wanted: list[float] = []
     lift = SEQUENCE.settle_s + SEQUENCE.grasp_s
@@ -117,7 +132,7 @@ def _saturation(task: tuple[str, float, int, float]) -> Row:
     end = SEQUENCE.lift_s + begin + last
     late = np.array(wanted[1:])[: len(time) - 1][time[1:] >= end + 0.1]
     rest = float(late.max()) if late.size else float("nan")
-    later = setpoint[time >= end + 0.1 + CANDIDATES[law].release_s]
+    later = setpoint[time >= end + 0.1 + LAWS[law].release_s]
     top = float(setpoint.max())
     reached = bool(top >= 0.999 * CEILING_N and not result.outcome["dropped"])
     allowed = rest + math.exp(-1) * (CEILING_N - rest)
@@ -125,8 +140,8 @@ def _saturation(task: tuple[str, float, int, float]) -> Row:
     return {
         "controller": name,
         "target": target,
-        "base_n": CANDIDATES[law].base_n,
-        "floor_n": CANDIDATES[law].floor_n,
+        "base_n": LAWS[law].base_n,
+        "floor_n": LAWS[law].floor_n,
         "pull_n": pull,
         "largest_setpoint_n": top,
         "largest_effort_n": effort,
@@ -145,7 +160,7 @@ def _fault(task: tuple[str, str, str]) -> Row:
     """A sensor fault from the middle of the lift on, before the object is fully identified."""
     name, fault, motion = task
     made = scenario(case("cylinder", LOADS["ramp of shear"]), motion)
-    controller = make(name, 1.0, made, CANDIDATES[1], AnticipationLaw())
+    controller = make(name, 1.0, made, LAWS[1], AnticipationLaw())
     since = SEQUENCE.settle_s + SEQUENCE.grasp_s + 0.3
     try:
         result = run_motion(made, controller, alter=_with_fault(fault, since))
@@ -205,7 +220,7 @@ def gates(responses: list[Row], saturated: list[Row], faults: list[Row]) -> dict
 
 
 def run(output: Path, workers: int | None = None) -> None:
-    laws = range(len(CANDIDATES))
+    laws = range(len(LAWS))
     cases = [
         (n, t, law, 0.1, load, "still", 0.01)
         for n, t, law, load in itertools.product(NAMES, TARGETS, laws, LOADS)
