@@ -1,0 +1,45 @@
+{
+  "episodes": 972,
+  "complete": true,
+  "warnings": 0,
+  "finite": true,
+  "repeats_identical": true,
+  "exposure_ranges_n": {
+    "C1 fixed force": [
+      4.484891489156253,
+      15.945297980296145
+    ],
+    "C3 aggregate": [
+      5.838621268165523,
+      20.999332374363195
+    ],
+    "C4 feed-forward": [
+      5.076058475511839,
+      19.03537038699623
+    ],
+    "C5 hybrid": [
+      6.046804959520883,
+      21.835406207742455
+    ],
+    "C6 robust hybrid": [
+      8.057923451677029,
+      27.165833746683436
+    ],
+    "Oracle": [
+      4.747736855965673,
+      10.481490831194504
+    ]
+  },
+  "wall_s_per_episode": 0.5248011659876545,
+  "versions": {
+    "tactile_intelligence": "0.1.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.6.0",
+    "python": "3.12.3",
+    "platform": "Linux-x86_64"
+  },
+  "git": {
+    "commit": "dcdeabc3e492880c8c5f342ad0dd881dbb10b36b",
+    "dirty": false
+  }
+}

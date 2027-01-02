@@ -194,4 +194,11 @@ is added in search of a better one. No arm experiments and no warehouse work in 
 
 ## Amendments
 
-None yet.
+1. **After the pilot, before tuning.** The pilot was complete, repeatable and free of warnings,
+   and took 0.52 s per episode on four cores. It showed that most failures of C3 to C6 fall within
+   70-90 ms of the start of the lift: nothing is known about the object yet, and the grip at the
+   lift (6 N in the pilot) is too small for heavy or off-centre ones. C1 does not have this
+   problem at high settings, because its swept force is also its force at the lift. Two
+   candidates with 15 N at the lift (lower bound 10 or 3 N) are therefore added to the four common
+   laws. They apply to C3, C4, C5 and C6 alike, and pass the same stability gates. Tuning takes
+   about 11 700 episodes, 1.7 h.
