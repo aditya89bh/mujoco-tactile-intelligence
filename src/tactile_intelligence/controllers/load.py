@@ -52,6 +52,9 @@ class GraspLoad:
     normal_n: float
     demand_n: float
     friction: float
+    # What both pads together do to the object, in gripper axes: force along y and z, and
+    # the moment about the closing axis through the pads' centre.
+    wrench: tuple[float, float, float] = (0.0, 0.0, 0.0)
 
     @property
     def utilisation(self) -> float:
@@ -72,6 +75,18 @@ def aggregate_demand(values: FloatArray, positions_m: FloatArray) -> FloatArray:
     moment = (arm[..., 0] * shear[..., 1] - arm[..., 1] * shear[..., 0]).sum(axis=-1)
     lever = 8 / 15 * PATCH_RADIUS_AT_1N * normal**0.25
     return np.asarray(np.hypot(np.linalg.norm(shear.sum(axis=-2), axis=-1), moment / lever))
+
+
+def grasp_wrench(values: FloatArray, positions_m: FloatArray) -> tuple[float, float, float]:
+    """Sum over (left, right). The right pad faces the other way: its y and x are reversed."""
+    shear = values[..., 1:]
+    force = shear.sum(axis=-2)
+    moment = (positions_m[:, 0] * shear[..., 1] - positions_m[:, 1] * shear[..., 0]).sum(axis=-1)
+    return (
+        float(force[0, 0] - force[1, 0]),
+        float(force[0, 1] + force[1, 1]),
+        float(moment[0] - moment[1]),
+    )
 
 
 def pattern_demand(
@@ -151,6 +166,7 @@ class LoadEstimator:
             float(demand.sum() / max(float((demand / friction).sum()), _TINY))
             if demand.sum() > 0
             else float(friction.mean()),
+            grasp_wrench(smooth, positions),
         )
 
     def _read(

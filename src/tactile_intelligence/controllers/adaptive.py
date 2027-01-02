@@ -169,11 +169,15 @@ class LoadController(SetpointController):
             slope = float(self._slope.update(wanted)) / self._period_s  # type: ignore[arg-type]
             wanted += self._law.lead_s * max(slope, 0.0)
         # Beyond the ceiling the demand must not count, or the release would start late.
-        self.wanted_n = wanted = min(wanted, self._ceiling_n)
+        self.wanted_n = wanted = min(self._combine(wanted, since_lift_s), self._ceiling_n)
         if wanted >= self.setpoint_n:
             return wanted
         share = 1 - math.exp(-self._period_s / self._law.release_s)
         return self.setpoint_n + share * (wanted - self.setpoint_n)
+
+    def _combine(self, reactive_n: float, since_lift_s: float) -> float:
+        """Lets subclasses add what they know to the force that the sensed load calls for."""
+        return reactive_n
 
 
 class StepController(SetpointController):
