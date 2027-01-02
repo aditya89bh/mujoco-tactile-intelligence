@@ -15,7 +15,7 @@ import numpy as np
 
 from tactile_intelligence.config import ControllerConfig
 from tactile_intelligence.controllers.adaptive import CEILING_N, LoadController, LoadLaw
-from tactile_intelligence.controllers.load import AGGREGATE, GraspLoad
+from tactile_intelligence.controllers.load import AGGREGATE, SMOOTHING_SAMPLES, GraspLoad
 from tactile_intelligence.detection.features import LOWEST_FRICTION, PATCH_RADIUS_AT_1N
 from tactile_intelligence.interfaces import (
     FloatArray,
@@ -135,6 +135,7 @@ class AnticipatingController(LoadController):
         reactive: bool,
         known: ObjectEstimate | None = None,
         ceiling_n: float = CEILING_N,
+        smoothing_samples: float = SMOOTHING_SAMPLES,
     ) -> None:
         """``known`` replaces the identification by prior knowledge of the object."""
         self._plan_law = anticipation
@@ -143,7 +144,9 @@ class AnticipatingController(LoadController):
         self._identifier = ObjectIdentifier(
             config.period_s, anticipation.average_s, anticipation.sensed_late_s
         )
-        super().__init__(config, max_effort_n, target, law, AGGREGATE, ceiling_n)
+        super().__init__(
+            config, max_effort_n, target, law, AGGREGATE, ceiling_n, smoothing_samples
+        )
 
     def reset(self) -> None:
         super().reset()

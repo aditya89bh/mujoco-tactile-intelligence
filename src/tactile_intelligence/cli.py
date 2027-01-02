@@ -59,6 +59,8 @@ STUDIES = {
     "motion-pilot": ("phase_05b", "motion_pilot"),
     "motion-tuning": ("phase_05b", "motion_tuning"),
     "motion-comparison": ("phase_05b", "motion_comparison"),
+    "motion-latency": ("phase_05b", "motion_latency"),
+    "motion-sensitivity": ("phase_05b", "motion_sensitivity"),
 }
 
 

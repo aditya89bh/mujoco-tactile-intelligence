@@ -7,21 +7,29 @@ motion. Loads from outside are never part of the preview.
 from __future__ import annotations
 
 import dataclasses
+from collections import deque
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
 import numpy as np
 
-from tactile_intelligence.controllers.adaptive import LoadLaw, ScheduledForceController
+from tactile_intelligence.config import ControllerConfig
+from tactile_intelligence.controllers.adaptive import (
+    CEILING_N,
+    LoadController,
+    LoadLaw,
+    ScheduledForceController,
+)
 from tactile_intelligence.controllers.anticipation import (
     AnticipatingController,
     AnticipationLaw,
     ObjectEstimate,
 )
+from tactile_intelligence.controllers.load import AGGREGATE, SMOOTHING_SAMPLES
 from tactile_intelligence.environments.base import EnvironmentCommand
 from tactile_intelligence.environments.moving_bench import MovingBench
-from tactile_intelligence.experiments.adaptive_batch import C1, C3_AGG, INNER, ORACLE, Laws, build
+from tactile_intelligence.experiments.adaptive_batch import C1, C3_AGG, INNER, ORACLE
 from tactile_intelligence.experiments.adaptive_episodes import (
     COLUMNS,
     AdaptiveResult,
@@ -71,22 +79,36 @@ def make(
     law: LoadLaw,
     anticipation: AnticipationLaw,
     known: ObjectEstimate | None = None,
+    *,
+    inner: ControllerConfig = INNER,
+    smoothing_samples: float = SMOOTHING_SAMPLES,
+    ceiling_n: float = CEILING_N,
 ) -> GripController:
     """``setting`` is what is swept: force, target utilisation, or safety of the oracle."""
     config = scenario.config
     effort = config.gripper.max_force_n
-    if name in (C1, C3_AGG):
-        return build(name, setting, config, Laws(load=law), {})
+    if name == C1:
+        return ScheduledForceController(inner, effort, setting, lambda _: setting, ceiling_n)
+    if name == C3_AGG:
+        return LoadController(inner, effort, setting, law, AGGREGATE, ceiling_n, smoothing_samples)
     if name == ORACLE:
         schedule = oracle_from(scenario, setting)
         base = min(max(schedule(0.0), 1.0), 40.0)
-        return ScheduledForceController(INNER, effort, base, schedule, floor_n=1.0)
+        return ScheduledForceController(inner, effort, base, schedule, ceiling_n, floor_n=1.0)
     if name == C6:
         anticipation = dataclasses.replace(anticipation, **MARGINS)
     if name not in (C4, C5, C6):
         raise ValueError(f"unknown controller {name!r}")
     return AnticipatingController(
-        INNER, effort, setting, law, anticipation, reactive=name != C4, known=known
+        inner,
+        effort,
+        setting,
+        law,
+        anticipation,
+        reactive=name != C4,
+        known=known,
+        ceiling_n=ceiling_n,
+        smoothing_samples=smoothing_samples,
     )
 
 
@@ -107,13 +129,15 @@ def run_motion(
     alter: Alter | None = None,
     alter_preview: Callable[[MotionPreview], MotionPreview] | None = None,
     busy: Callable[[int], bool] | None = None,
+    computing_periods: int = 0,
     on_control: Callable[[MovingBench, Observation, float], None] | None = None,
 ) -> AdaptiveResult:
     """Grasp, let go of the nest, lift, move.
 
     ``announced`` is the plan the controller is told of, if the robot does not execute what it
     announces. In a period for which ``busy`` is true the decision misses its deadline: the
-    last effort stays and that observation is never processed.
+    last effort stays and that observation is never processed. ``computing_periods`` is how many
+    periods later than its observation a decision takes effect.
     """
     config = scenario.config
     plan = scenario.plan
@@ -133,6 +157,7 @@ def run_motion(
     rows: list[tuple[float, ...]] = []
     start: tuple[FloatArray, FloatArray] | None = None
     effort, lost = 0.0, 0
+    waiting: deque[float] = deque([0.0] * computing_periods)
     for step in range(steps):
         since = (step - lift_from) * dt
         carrying = step >= lift_from
@@ -154,7 +179,10 @@ def run_motion(
                     carrying,
                     preview,
                 )
-                effort = controller.update(alter(seen) if alter is not None else seen, request)
+                waiting.append(
+                    controller.update(alter(seen) if alter is not None else seen, request)
+                )
+                effort = waiting.popleft()
             if carrying:
                 normal, used = meter.contact()
                 position, rotation = meter.pose()

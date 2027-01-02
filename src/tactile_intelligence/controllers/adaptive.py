@@ -12,7 +12,12 @@ from dataclasses import dataclass
 
 from tactile_intelligence.config import ControllerConfig
 from tactile_intelligence.controllers.force import ForceController
-from tactile_intelligence.controllers.load import GraspLoad, LoadEstimator, SignalChoice
+from tactile_intelligence.controllers.load import (
+    SMOOTHING_SAMPLES,
+    GraspLoad,
+    LoadEstimator,
+    SignalChoice,
+)
 from tactile_intelligence.detection.detectors import DetectorDesign, SlipDetector
 from tactile_intelligence.detection.filters import SavitzkyGolay
 from tactile_intelligence.interfaces import GripMode, GripRequest, Observation
@@ -132,12 +137,13 @@ class LoadController(SetpointController):
         law: LoadLaw,
         choice: SignalChoice,
         ceiling_n: float = CEILING_N,
+        smoothing_samples: float = SMOOTHING_SAMPLES,
     ) -> None:
         if not target > 0:
             raise ValueError("the target utilisation must be positive")
         self._target = target
         self._law = law
-        self._estimator = LoadEstimator(choice)
+        self._estimator = LoadEstimator(choice, smoothing_samples)
         super().__init__(config, max_effort_n, law.base_n, ceiling_n)
         self._floor_n = law.floor_n
 

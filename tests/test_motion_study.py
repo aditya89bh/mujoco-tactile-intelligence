@@ -28,12 +28,23 @@ from tactile_intelligence.experiments.scenarios import SHAPES
 from tactile_intelligence.studies import motion_benchmark
 from tactile_intelligence.studies.adaptive_benchmark import runs_of
 from tactile_intelligence.studies.motion_benchmark import (
+    FAMILIES,
     Rules,
     analyse,
     checks,
     read_episodes,
     recovered,
 )
+from tactile_intelligence.studies.motion_latency import (
+    STAGES,
+    Variant,
+    _chain,
+    _computing,
+    by_case,
+    crossing,
+)
+from tactile_intelligence.studies.motion_sensitivity import Case, _announced
+from tactile_intelligence.studies.motion_sensitivity import _episode as _sensitivity_episode
 from tactile_intelligence.studies.motion_validation import _fault, _response, gates
 from tactile_intelligence.studies.output import Row
 
@@ -173,3 +184,77 @@ def test_kinds_are_spread_over_shapes() -> None:
     drawn = [sample_motion(MotionSet.DEVELOP, i) for i in range(54)]
     pairs = {(s.kind, s.config.object.shape) for s in drawn}
     assert pairs == set(itertools.product(Kind, SHAPES))
+
+
+def test_crossing_times_order_the_stages() -> None:
+    time = np.arange(0, 0.6, 0.002)
+    early, late = (np.clip((time - t) / 0.02, 0, 1) for t in (0.20, 0.24))
+    assert crossing(time, early, 0.2) == pytest.approx(0.010, abs=0.0021)
+    assert crossing(time, 1 - late, 0.2) == pytest.approx(0.050, abs=0.0021)
+
+
+@pytest.mark.physics
+def test_the_chain_of_delays_is_in_order_and_computing_is_measured() -> None:
+    found = _chain(("step of shear", 1.0, RULES))
+    times = [found[s] for s in STAGES]
+    assert times == sorted(times)
+    # The configured delay lies between the pads and the frame.
+    assert times[1] - times[0] == pytest.approx(10, abs=6)
+    parts = _computing(RULES, dict.fromkeys(CONTROLLERS, 1.0), repeats=1)
+    assert all(0 < r["median_ms"] <= r["p99_ms"] <= r["slowest_ms"] for r in parts)
+
+
+def test_deadline_bursts_have_the_wanted_share_and_repeat() -> None:
+    variant = Variant("late", missed_share=0.3, missed_in_a_row=10)
+    missed, again = variant.busy(1), variant.busy(1)
+    assert missed is not None and again is not None
+    hits = [missed(k) for k in range(1000)]
+    assert hits == [again(k) for k in range(1000)]
+    assert all(len(set(hits[k : k + 10])) == 1 for k in range(0, 1000, 10))
+    assert 0.15 < np.mean(hits) < 0.45
+    assert Variant("never").busy(1) is None
+
+
+@pytest.mark.physics
+@pytest.mark.parametrize(
+    "case",
+    [
+        Case("as it is"),
+        Case("wrong mass", told=True, mass_factor=0.7),
+        Case("late", announced_late_s=0.1),
+        Case("cancelled", cancelled=True),
+    ],
+    ids=lambda c: c.name,
+)
+def test_cases_of_wrong_knowledge_run(case: Case) -> None:
+    row = _sensitivity_episode((case, C5, 1.0, 4, RULES))
+    assert row["case"] == case.name and row["finite"] and row["warnings"] == 0
+
+
+def test_an_announcement_can_differ_from_the_motion() -> None:
+    made = sample_motion(MotionSet.TUNE, 4)
+    true = made.plan
+    start = made.pulses[0].start_s
+    weak = _announced(made, Case("weak", announced_size=0.5)).preview(start).rows
+    assert np.abs(weak[:, 0]).max() == pytest.approx(
+        0.5 * np.abs(true.preview(start).rows[:, 0]).max(), rel=1e-3
+    )
+    late = _announced(made, Case("late", announced_late_s=0.1))
+    assert late.preview(start + 0.1).rows[:30, 0] == pytest.approx(
+        true.preview(start).rows[:30, 0], abs=1e-9
+    )
+    assert not _announced(made, Case("none", announced_size=0.0)).preview(start).rows.any()
+
+
+def test_paired_changes_are_against_the_named_case() -> None:
+    rows: list[Row] = [
+        {
+            "case": case, "controller": C5, "kept_0.05": kept, "exposure_n": 9.0,
+            "family": family,
+        }
+        for case, chances in (("as it is", (1, 1, 1, 0)), ("bad", (1, 0, 0, 0)))
+        for kept, family in zip(chances, FAMILIES, strict=True)
+    ]  # fmt: skip
+    found = {r["case"]: r for r in by_case(rows, "case", "as it is")}
+    assert found["bad"]["change"] == -0.5 and found["as it is"]["change"] == 0
+    assert found["bad"]["low"] < -0.5 < found["bad"]["high"]
