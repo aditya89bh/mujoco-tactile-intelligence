@@ -1,0 +1,135 @@
+{
+  "load_law": {
+    "base_n": 15.0,
+    "floor_n": 10.0,
+    "release_s": 0.5,
+    "lead_s": 0.0
+  },
+  "anticipation_law": {
+    "lead_s": 0.15,
+    "identify_s": 0.6,
+    "average_s": 0.05,
+    "sensed_late_s": 0.03,
+    "gyration_m": 0.025,
+    "mass_margin": 0.0,
+    "offset_margin_y_m": 0.0,
+    "offset_margin_z_m": 0.0,
+    "lead_margin_s": 0.0
+  },
+  "settings": {
+    "C1 fixed force": [
+      3.0,
+      4.5,
+      6.0,
+      8.0,
+      11.0,
+      16.0,
+      24.0
+    ],
+    "C3 aggregate": [
+      0.45,
+      0.6,
+      0.8,
+      1.1,
+      1.5,
+      2.0,
+      2.8
+    ],
+    "C4 feed-forward": [
+      0.45,
+      0.6,
+      0.8,
+      1.1,
+      1.5,
+      2.0,
+      2.8
+    ],
+    "C5 hybrid": [
+      0.45,
+      0.6,
+      0.8,
+      1.1,
+      1.5,
+      2.0,
+      2.8
+    ],
+    "C6 robust hybrid": [
+      0.45,
+      0.6,
+      0.8,
+      1.1,
+      1.5,
+      2.0,
+      2.8
+    ],
+    "Oracle": [
+      0.8,
+      1.0,
+      1.25,
+      1.5,
+      1.8,
+      2.2,
+      3.0
+    ]
+  },
+  "exposure_n": 11.11553622845503,
+  "exposure_where_c1_keeps_70": 11.11553622845503,
+  "lowest_exposure_all_cover": 10.551269211333171,
+  "scores": {
+    "law": {
+      "6/6": -0.06285630560466053,
+      "6/3": -0.08051724599489374,
+      "10/10": 0.0340532393482276,
+      "10/3": -0.012240931132936506,
+      "15/10": 0.037743261191735135,
+      "15/3": -0.03013717543509606
+    },
+    "lead": {
+      "0.05": 0.03630199737055859,
+      "0.1": 0.03996447568209458,
+      "0.15": 0.04050516526604817
+    }
+  },
+  "power": {
+    "P1": {
+      "standard_error": 0.00863867344305655,
+      "power": 1.0,
+      "detectable": 0.027951300719484828
+    },
+    "P2": {
+      "standard_error": 0.0014809737094226066,
+      "power": 1.0,
+      "detectable": 0.004791840064633317
+    },
+    "P3": {
+      "standard_error": 0.011820613304944974,
+      "power": 0.9999999993435819,
+      "detectable": 0.03824678862480038
+    }
+  },
+  "primary": {
+    "P1": [
+      "C4 feed-forward",
+      "C1 fixed force"
+    ],
+    "P2": [
+      "C5 hybrid",
+      "C3 aggregate"
+    ],
+    "P3": [
+      "C5 hybrid",
+      "C4 feed-forward"
+    ]
+  },
+  "versions": {
+    "tactile_intelligence": "0.1.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.6.0",
+    "python": "3.12.3",
+    "platform": "Linux-x86_64"
+  },
+  "git": {
+    "commit": "4330a6f0f531a29ece94dc12c792ab30777a5221",
+    "dirty": false
+  }
+}

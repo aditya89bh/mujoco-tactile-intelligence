@@ -202,3 +202,14 @@ is added in search of a better one. No arm experiments and no warehouse work in 
    candidates with 15 N at the lift (lower bound 10 or 3 N) are therefore added to the four common
    laws. They apply to C3, C4, C5 and C6 alike, and pass the same stability gates. Tuning takes
    about 11 700 episodes, 1.7 h.
+2. **After tuning, before the development set was opened.** No rule changes. Recorded here:
+   - Frozen: 15 N at the lift, lower bound 10 N, `lead` 0.15 s. Scores: 0.038 for this law, 0.034 for
+     10/10; 0.041, 0.040 and 0.036 for the leads 0.15, 0.10 and 0.05 s. The leads hardly differ.
+   - Primary exposure 11.1 N, where C1 keeps 70 % of the tuning set. Standard errors 0.9, 0.1 and
+     1.2 points for P1, P2, P3; power for 10 points above 99 %. The size of 324 is kept.
+   - A weakness seen now: with a lower bound of 10 N, C3, C4 and C5 use little more than that bound
+     at 11.1 N, so they have little room to differ there. The primary point stays as the rule gave
+     it. The planned secondary comparisons at 1.25, 1.5 and 2 times this exposure (13.9, 16.7 and
+     22.2 N) are therefore shown next to the primary one, and the report must not rest on the
+     primary point alone.
+   - Tuning was stopped once by a time limit and continued from its stored parts, at the same commit.

@@ -1,0 +1,43 @@
+controller,fault,load,error,setpoint_before_n,lowest_after_n,highest_after_n,finite,kept,dropped
+C4 feed-forward,no tactile frames,still,,7.6212,7.6212,11.4632,True,True,False
+C4 feed-forward,no tactile frames,stop,,7.6212,7.6212,11.4632,True,True,False
+C4 feed-forward,all invalid,still,,7.6212,7.59693,11.9022,True,True,False
+C4 feed-forward,all invalid,stop,,7.6212,7.59693,11.9022,True,True,False
+C4 feed-forward,not a number,still,,7.6212,7.59693,11.9022,True,True,False
+C4 feed-forward,not a number,stop,,7.6212,7.59693,11.9022,True,True,False
+C4 feed-forward,one finger lost,still,,7.6212,7.59741,11.9438,True,True,False
+C4 feed-forward,one finger lost,stop,,7.6212,7.59741,11.9438,True,True,False
+C4 feed-forward,30 % lost at random,still,,7.6212,7.54598,8.68667,True,True,False
+C4 feed-forward,30 % lost at random,stop,,7.6212,7.54598,10.007,True,False,False
+C4 feed-forward,intermittent,still,,7.6212,7.56,8.63151,True,True,False
+C4 feed-forward,intermittent,stop,,7.6212,7.56,10.0151,True,False,False
+C4 feed-forward,stuck,still,,7.6212,7.55915,9.54994,True,True,False
+C4 feed-forward,stuck,stop,,7.6212,7.55915,10.7757,True,True,False
+C5 hybrid,no tactile frames,still,,8.75476,8.75476,13.1321,True,True,False
+C5 hybrid,no tactile frames,stop,,8.75476,8.75476,13.1321,True,True,False
+C5 hybrid,all invalid,still,,8.75476,8.73347,13.1002,True,True,False
+C5 hybrid,all invalid,stop,,8.75476,8.73347,13.1002,True,True,False
+C5 hybrid,not a number,still,,8.75476,8.73347,13.1002,True,True,False
+C5 hybrid,not a number,stop,,8.75476,8.73347,13.1002,True,True,False
+C5 hybrid,one finger lost,still,,8.75476,8.73753,13.1063,True,True,False
+C5 hybrid,one finger lost,stop,,8.75476,8.73753,13.1063,True,True,False
+C5 hybrid,30 % lost at random,still,,8.75476,8.40745,18.0048,True,True,False
+C5 hybrid,30 % lost at random,stop,,8.75476,8.49771,18.7295,True,True,False
+C5 hybrid,intermittent,still,,8.75476,8.42468,17.9979,True,True,False
+C5 hybrid,intermittent,stop,,8.75476,8.50549,18.7503,True,True,False
+C5 hybrid,stuck,still,,8.75476,8.47978,9.78421,True,True,False
+C5 hybrid,stuck,stop,,8.75476,8.68182,11.0522,True,True,False
+C6 robust hybrid,no tactile frames,still,,10.3613,10.3613,16.0533,True,True,False
+C6 robust hybrid,no tactile frames,stop,,10.3613,10.3613,23.7568,True,True,False
+C6 robust hybrid,all invalid,still,,10.3613,10.3353,16.444,True,True,False
+C6 robust hybrid,all invalid,stop,,10.3613,10.3353,24.3029,True,True,False
+C6 robust hybrid,not a number,still,,10.3613,10.3353,16.444,True,True,False
+C6 robust hybrid,not a number,stop,,10.3613,10.3353,24.3029,True,True,False
+C6 robust hybrid,one finger lost,still,,10.3613,10.3358,16.49,True,True,False
+C6 robust hybrid,one finger lost,stop,,10.3613,10.3358,24.3676,True,True,False
+C6 robust hybrid,30 % lost at random,still,,10.3613,10.307,17.9995,True,True,False
+C6 robust hybrid,30 % lost at random,stop,,10.3613,10.307,23.7979,True,True,False
+C6 robust hybrid,intermittent,still,,10.3613,10.3234,17.9641,True,True,False
+C6 robust hybrid,intermittent,stop,,10.3613,10.3234,23.7891,True,True,False
+C6 robust hybrid,stuck,still,,10.3613,10.3126,13.0984,True,True,False
+C6 robust hybrid,stuck,stop,,10.3613,10.3126,25.0065,True,True,False
