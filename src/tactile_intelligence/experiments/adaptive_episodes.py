@@ -16,6 +16,7 @@ import numpy as np
 from tactile_intelligence.config import ExperimentConfig
 from tactile_intelligence.environments.base import EnvironmentCommand
 from tactile_intelligence.environments.bench import GripperBench
+from tactile_intelligence.environments.moving_bench import MovingBench
 from tactile_intelligence.experiments.adaptive_scenarios import needed_over_time
 from tactile_intelligence.experiments.metrics import (
     CONTACT_LOSS_S,
@@ -39,13 +40,13 @@ CEILING_N = 40.0
 ANGLES_RAD = (SLIP_ROTATION_RAD, 0.1, 0.2)
 RISE_SHARE, RISE_WINDOW_S, SAFE_USE = 0.05, 0.05, 0.8
 RIPPLE_WINDOW_S = 0.05
-_COLUMNS = ("time_s", "force_n", "setpoint_n", "mobilised", "shift_m", "turn_rad", "effort_n")
+COLUMNS = ("time_s", "force_n", "setpoint_n", "mobilised", "shift_m", "turn_rad", "effort_n")
 
 
 class GraspMeter:
     """Privileged state of the grasp, read directly from the solver."""
 
-    def __init__(self, bench: GripperBench, taxels: int) -> None:
+    def __init__(self, bench: GripperBench | MovingBench, taxels: int) -> None:
         self._model, self._data = bench.model, bench.data
         model = self._model
         self._object = int(model.body(OBJECT).id)
@@ -83,7 +84,7 @@ class GraspMeter:
 
 @dataclass(frozen=True)
 class AdaptiveResult:
-    """``series`` holds one row per control period of the carry, columns ``_COLUMNS``."""
+    """``series`` holds one row per control period of the carry, columns ``COLUMNS``."""
 
     outcome: dict[str, Any]
     series: dict[str, FloatArray] = field(repr=False)
@@ -160,7 +161,7 @@ def run_adaptive(
             external_wrench(config.disturbances, hold_time) if push is None else push(hold_time)
         )
         env.step(EnvironmentCommand(effort, point.lift_m), wrench)
-    series = dict(zip(_COLUMNS, np.array(rows).T, strict=True))
+    series = dict(zip(COLUMNS, np.array(rows).T, strict=True))
     warnings = int(sum(w.number for w in env.data.warning))
     outcome = _outcome(series, lost, period, config) | {
         "warnings": warnings,
@@ -172,6 +173,17 @@ def run_adaptive(
 def _outcome(
     series: dict[str, FloatArray], lost: int, period_s: float, config: ExperimentConfig
 ) -> dict[str, Any]:
+    return grasp_outcome(series, lost, period_s, config, needed_over_time(config))
+
+
+def grasp_outcome(
+    series: dict[str, FloatArray],
+    lost: int,
+    period_s: float,
+    config: ExperimentConfig,
+    needs: tuple[FloatArray, FloatArray],
+) -> dict[str, Any]:
+    """``needs``: time since the lift and the static grip needed then."""
     force, setpoint = series["force_n"], series["setpoint_n"]
     count = len(force)
     planned = round((config.sequence.lift_s + config.sequence.hold_s) / period_s)
@@ -188,7 +200,7 @@ def _outcome(
     if failed.size and (first is None or failed[0] < first):
         first = int(failed[0])
     before = force[: max(first, 1)] if first is not None else force
-    time, needed = needed_over_time(config)
+    time, needed = needs
     need = np.interp(series["time_s"][: len(kept)], time, needed)
     hold = series["time_s"] >= config.sequence.lift_s
     rises, cost = _unnecessary(series, period_s)
