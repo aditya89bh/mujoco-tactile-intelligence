@@ -1,0 +1,72 @@
+{
+  "episodes": 13608,
+  "complete": true,
+  "warnings": 0,
+  "finite": true,
+  "exposure_n": 11.11553622845503,
+  "success_at_exposure": {
+    "C1 fixed force": 0.7286653178657008,
+    "C3 aggregate": 0.711896592661935,
+    "C4 feed-forward": 0.7286895706152711,
+    "C5 hybrid": 0.722959502065765,
+    "C6 robust hybrid": 0.7558246412809345,
+    "Oracle": 0.9873096364897355
+  },
+  "exposure_ranges_n": {
+    "C1 fixed force": [
+      2.979908286937881,
+      23.83069318259089
+    ],
+    "C3 aggregate": [
+      10.394865591288957,
+      28.455240829060536
+    ],
+    "C4 feed-forward": [
+      10.370297139347857,
+      26.539321037824177
+    ],
+    "C5 hybrid": [
+      10.405204735425494,
+      29.326140962463533
+    ],
+    "C6 robust hybrid": [
+      10.65129616619636,
+      33.02639691626239
+    ],
+    "Oracle": [
+      3.2553954418760798,
+      13.91043889550534
+    ]
+  },
+  "primary": {
+    "P1": {
+      "demonstrated": false,
+      "meaningful": false,
+      "equivalent": true,
+      "p_holm": 0.9695030496950305
+    },
+    "P2": {
+      "demonstrated": false,
+      "meaningful": false,
+      "equivalent": true,
+      "p_holm": 0.06359364063593641
+    },
+    "P3": {
+      "demonstrated": false,
+      "meaningful": false,
+      "equivalent": true,
+      "p_holm": 0.9555044495550445
+    }
+  },
+  "versions": {
+    "tactile_intelligence": "0.1.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.6.0",
+    "python": "3.12.3",
+    "platform": "Linux-x86_64"
+  },
+  "git": {
+    "commit": "fb46e2f7a1e6e05051853dc3c59f206e59b98fee",
+    "dirty": false
+  }
+}

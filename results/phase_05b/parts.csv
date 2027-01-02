@@ -1,0 +1,201 @@
+by,part,scenarios,first,second,first_value,second_value,difference,low,high,p,covered
+family,mixed,54,C4 feed-forward,C1 fixed force,0.454374,0.486786,-0.032412,-0.0913661,0.013089,0.211947,1.0
+family,mixed,54,C5 hybrid,C3 aggregate,0.449427,0.449626,-0.000199436,-0.0013637,4.95718e-05,0.742814,1.0
+family,mixed,54,C5 hybrid,C4 feed-forward,0.449427,0.454374,-0.00494741,-0.0269936,0.0219102,0.904774,1.0
+family,mixed,54,C5 hybrid,C1 fixed force,0.449427,0.486786,-0.0373594,-0.0936174,0.00630393,0.111972,1.0
+family,mixed,54,C3 aggregate,C1 fixed force,0.449626,0.486786,-0.03716,-0.0933414,0.00717297,0.12147,1.0
+family,mixed,54,C6 robust hybrid,C5 hybrid,0.493146,0.449427,0.0437193,0.0,0.0972968,0.0509873,1.0
+family,mixed,54,C6 robust hybrid,C3 aggregate,0.493146,0.449626,0.0435199,-2.36983e-07,0.0970953,0.0539865,1.0
+family,mixed,54,C6 robust hybrid,C1 fixed force,0.493146,0.486786,0.0063599,-0.0428805,0.0471597,0.711322,1.0
+family,mixed,54,Oracle,C1 fixed force,0.972765,0.486786,0.485979,0.367229,0.590544,0.000499875,1.0
+family,mixed,54,Oracle,C5 hybrid,0.972765,0.449427,0.523339,0.398631,0.633867,0.000499875,1.0
+family,predictable,162,C4 feed-forward,C1 fixed force,0.828829,0.811253,0.0175756,-0.0129179,0.0477802,0.258435,1.0
+family,predictable,162,C5 hybrid,C3 aggregate,0.811402,0.783011,0.0283906,0.00569103,0.0555934,0.00699825,1.0
+family,predictable,162,C5 hybrid,C4 feed-forward,0.811402,0.828829,-0.017427,-0.0362763,-0.00132822,0.0349913,1.0
+family,predictable,162,C5 hybrid,C1 fixed force,0.811402,0.811253,0.000148549,-0.0318873,0.0357234,0.975756,1.0
+family,predictable,162,C3 aggregate,C1 fixed force,0.783011,0.811253,-0.0282421,-0.0538674,-0.00383878,0.0184954,1.0
+family,predictable,162,C6 robust hybrid,C5 hybrid,0.864022,0.811402,0.0526205,0.0170206,0.0899232,0.003,0.99975
+family,predictable,162,C6 robust hybrid,C3 aggregate,0.864022,0.783011,0.0810111,0.0469001,0.117115,0.0005,0.99975
+family,predictable,162,C6 robust hybrid,C1 fixed force,0.864022,0.811253,0.052769,0.0189508,0.088876,0.001,0.99975
+family,predictable,162,Oracle,C1 fixed force,0.994717,0.811253,0.183464,0.127978,0.237717,0.000499875,1.0
+family,predictable,162,Oracle,C5 hybrid,0.994717,0.811402,0.183315,0.116308,0.249659,0.000499875,1.0
+family,undisturbed,36,C4 feed-forward,C1 fixed force,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+family,undisturbed,36,C5 hybrid,C3 aggregate,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+family,undisturbed,36,C5 hybrid,C4 feed-forward,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+family,undisturbed,36,C5 hybrid,C1 fixed force,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+family,undisturbed,36,C3 aggregate,C1 fixed force,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+family,undisturbed,36,C6 robust hybrid,C5 hybrid,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+family,undisturbed,36,C6 robust hybrid,C3 aggregate,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+family,undisturbed,36,C6 robust hybrid,C1 fixed force,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+family,undisturbed,36,Oracle,C1 fixed force,nan,1.0,nan,nan,nan,nan,0.262
+family,undisturbed,36,Oracle,C5 hybrid,nan,1.0,nan,nan,nan,nan,0.262
+family,unpredictable,72,C4 feed-forward,C1 fixed force,0.570446,0.588651,-0.0182045,-0.0615764,0.0205941,0.362409,1.0
+family,unpredictable,72,C5 hybrid,C3 aggregate,0.587189,0.588973,-0.00178376,-0.00340937,-0.000428604,0.00849788,1.0
+family,unpredictable,72,C5 hybrid,C4 feed-forward,0.587189,0.570446,0.0167431,-0.0310924,0.0596179,0.470382,1.0
+family,unpredictable,72,C5 hybrid,C1 fixed force,0.587189,0.588651,-0.00146142,-0.054034,0.0475088,0.91977,1.0
+family,unpredictable,72,C3 aggregate,C1 fixed force,0.588973,0.588651,0.000322341,-0.052678,0.0499284,0.976756,1.0
+family,unpredictable,72,C6 robust hybrid,C5 hybrid,0.57903,0.587189,-0.00815906,-0.028103,0.0161792,0.476881,1.0
+family,unpredictable,72,C6 robust hybrid,C3 aggregate,0.57903,0.588973,-0.00994282,-0.0310394,0.0155717,0.415896,1.0
+family,unpredictable,72,C6 robust hybrid,C1 fixed force,0.57903,0.588651,-0.00962048,-0.0558393,0.0309785,0.67833,1.0
+family,unpredictable,72,Oracle,C1 fixed force,0.965745,0.588651,0.377094,0.272414,0.483359,0.000499875,1.0
+family,unpredictable,72,Oracle,C5 hybrid,0.965745,0.587189,0.378555,0.27124,0.490266,0.000499875,1.0
+load,abrupt stop,18,C4 feed-forward,C1 fixed force,0.838552,0.727997,0.110554,0.0266987,0.216355,0.0169958,1.0
+load,abrupt stop,18,C5 hybrid,C3 aggregate,0.837765,0.736468,0.101297,-0.0013736,0.244418,0.12097,1.0
+load,abrupt stop,18,C5 hybrid,C4 feed-forward,0.837765,0.838552,-0.000786972,-0.0891526,0.104781,0.912272,1.0
+load,abrupt stop,18,C5 hybrid,C1 fixed force,0.837765,0.727997,0.109767,-0.00138068,0.259453,0.0789803,1.0
+load,abrupt stop,18,C3 aggregate,C1 fixed force,0.736468,0.727997,0.00847053,-0.0100794,0.0458997,0.706323,1.0
+load,abrupt stop,18,C6 robust hybrid,C5 hybrid,0.903653,0.837765,0.0658886,nan,nan,nan,0.92975
+load,abrupt stop,18,C6 robust hybrid,C3 aggregate,0.903653,0.736468,0.167185,nan,nan,nan,0.92975
+load,abrupt stop,18,C6 robust hybrid,C1 fixed force,0.903653,0.727997,0.175656,nan,nan,nan,0.92975
+load,abrupt stop,18,Oracle,C1 fixed force,1.0,0.727997,0.272003,nan,nan,nan,0.9165
+load,abrupt stop,18,Oracle,C5 hybrid,1.0,0.837765,0.162235,nan,nan,nan,0.9165
+load,acceleration cycles,18,C4 feed-forward,C1 fixed force,0.806985,0.836075,-0.0290899,-0.127695,0.033673,0.588353,1.0
+load,acceleration cycles,18,C5 hybrid,C3 aggregate,0.750936,0.724274,0.0266626,-0.0333629,0.135827,0.726318,1.0
+load,acceleration cycles,18,C5 hybrid,C4 feed-forward,0.750936,0.806985,-0.0560485,-0.172536,0.0,0.100475,1.0
+load,acceleration cycles,18,C5 hybrid,C1 fixed force,0.750936,0.836075,-0.0851384,-0.242382,0.0,0.075981,1.0
+load,acceleration cycles,18,C3 aggregate,C1 fixed force,0.724274,0.836075,-0.111801,-0.289528,0.0,0.0574856,1.0
+load,acceleration cycles,18,C6 robust hybrid,C5 hybrid,nan,0.750936,nan,nan,nan,nan,0.19725
+load,acceleration cycles,18,C6 robust hybrid,C3 aggregate,nan,0.724274,nan,nan,nan,nan,0.19725
+load,acceleration cycles,18,C6 robust hybrid,C1 fixed force,nan,0.836075,nan,nan,nan,nan,0.19725
+load,acceleration cycles,18,Oracle,C1 fixed force,1.0,0.836075,0.163925,0.0,0.325201,0.0773286,0.9955
+load,acceleration cycles,18,Oracle,C5 hybrid,1.0,0.750936,0.249064,0.0555556,0.449696,0.0135576,0.9955
+load,external moment,36,C4 feed-forward,C1 fixed force,0.443236,0.479918,-0.0366821,-0.123113,0.0411544,0.36091,1.0
+load,external moment,36,C5 hybrid,C3 aggregate,0.435423,0.43709,-0.00166681,-0.00457068,0.0,0.153962,1.0
+load,external moment,36,C5 hybrid,C4 feed-forward,0.435423,0.443236,-0.00781249,-0.0807599,0.0678074,0.884279,1.0
+load,external moment,36,C5 hybrid,C1 fixed force,0.435423,0.479918,-0.0444946,-0.135742,0.0436352,0.338415,1.0
+load,external moment,36,C3 aggregate,C1 fixed force,0.43709,0.479918,-0.0428278,-0.133307,0.0464971,0.366408,1.0
+load,external moment,36,C6 robust hybrid,C5 hybrid,0.442606,0.435423,0.00718305,-0.0352612,0.0584166,0.804299,1.0
+load,external moment,36,C6 robust hybrid,C3 aggregate,0.442606,0.43709,0.00551624,-0.0384229,0.0566333,0.859285,1.0
+load,external moment,36,C6 robust hybrid,C1 fixed force,0.442606,0.479918,-0.0373115,-0.122007,0.0385862,0.383904,1.0
+load,external moment,36,Oracle,C1 fixed force,0.956047,0.479918,0.476129,0.333695,0.623559,0.000499875,1.0
+load,external moment,36,Oracle,C5 hybrid,0.956047,0.435423,0.520623,0.361947,0.666667,0.000499875,1.0
+load,external pull,36,C4 feed-forward,C1 fixed force,0.691812,0.697443,-0.00563061,-0.0287055,0.00473863,0.294926,1.0
+load,external pull,36,C5 hybrid,C3 aggregate,0.736402,0.738122,-0.00171909,-0.00366864,0.0,0.12097,1.0
+load,external pull,36,C5 hybrid,C4 feed-forward,0.736402,0.691812,0.0445902,0.0,0.0879161,0.0609848,1.0
+load,external pull,36,C5 hybrid,C1 fixed force,0.736402,0.697443,0.0389596,-0.00152391,0.0827807,0.0949763,1.0
+load,external pull,36,C3 aggregate,C1 fixed force,0.738122,0.697443,0.0406786,-0.00152391,0.0856831,0.0944764,1.0
+load,external pull,36,C6 robust hybrid,C5 hybrid,0.719579,0.736402,-0.0168236,-0.0352579,0.0,0.0894776,1.0
+load,external pull,36,C6 robust hybrid,C3 aggregate,0.719579,0.738122,-0.0185426,-0.0385525,0.0,0.0894776,1.0
+load,external pull,36,C6 robust hybrid,C1 fixed force,0.719579,0.697443,0.022136,-0.00169732,0.0501569,0.115471,1.0
+load,external pull,36,Oracle,C1 fixed force,0.972222,0.697443,0.274779,0.137319,0.412372,0.000500877,0.998
+load,external pull,36,Oracle,C5 hybrid,0.972222,0.736402,0.23582,0.106825,0.383661,0.000500877,0.998
+load,horizontal acceleration,18,C4 feed-forward,C1 fixed force,0.880623,0.782338,0.0982847,0.0,0.181909,0.0579855,1.0
+load,horizontal acceleration,18,C5 hybrid,C3 aggregate,0.830753,0.819519,0.0112336,-0.0136057,0.0480218,0.787303,1.0
+load,horizontal acceleration,18,C5 hybrid,C4 feed-forward,0.830753,0.880623,-0.0498697,-0.0999053,0.0,0.0649838,1.0
+load,horizontal acceleration,18,C5 hybrid,C1 fixed force,0.830753,0.782338,0.048415,0.0,0.0966586,0.0784804,1.0
+load,horizontal acceleration,18,C3 aggregate,C1 fixed force,0.819519,0.782338,0.0371814,-0.00300961,0.0961641,0.235941,1.0
+load,horizontal acceleration,18,C6 robust hybrid,C5 hybrid,0.972924,0.830753,0.142171,0.0130478,0.318451,0.0294926,1.0
+load,horizontal acceleration,18,C6 robust hybrid,C3 aggregate,0.972924,0.819519,0.153404,0.0110493,0.324187,0.0349913,1.0
+load,horizontal acceleration,18,C6 robust hybrid,C1 fixed force,0.972924,0.782338,0.190586,0.0538754,0.356992,0.0224944,1.0
+load,horizontal acceleration,18,Oracle,C1 fixed force,1.0,0.782338,0.217662,nan,nan,nan,0.84725
+load,horizontal acceleration,18,Oracle,C5 hybrid,1.0,0.830753,0.169247,nan,nan,nan,0.84725
+load,horizontal deceleration,18,C4 feed-forward,C1 fixed force,0.832049,0.782109,0.04994,-0.0630275,0.176677,0.44139,1.0
+load,horizontal deceleration,18,C5 hybrid,C3 aggregate,0.788081,0.743933,0.044148,-0.0152471,0.15329,0.708323,1.0
+load,horizontal deceleration,18,C5 hybrid,C4 feed-forward,0.788081,0.832049,-0.0439673,-0.0985481,0.0,0.173457,1.0
+load,horizontal deceleration,18,C5 hybrid,C1 fixed force,0.788081,0.782109,0.00597273,-0.137138,0.129695,0.904774,1.0
+load,horizontal deceleration,18,C3 aggregate,C1 fixed force,0.743933,0.782109,-0.0381753,-0.168148,0.0529583,0.60185,1.0
+load,horizontal deceleration,18,C6 robust hybrid,C5 hybrid,0.904869,0.788081,0.116788,0.0170022,0.240178,0.0229943,1.0
+load,horizontal deceleration,18,C6 robust hybrid,C3 aggregate,0.904869,0.743933,0.160936,0.0336916,0.299013,0.0109973,1.0
+load,horizontal deceleration,18,C6 robust hybrid,C1 fixed force,0.904869,0.782109,0.122761,0.0320834,0.214218,0.0179955,1.0
+load,horizontal deceleration,18,Oracle,C1 fixed force,1.0,0.782109,0.217891,nan,nan,nan,0.86175
+load,horizontal deceleration,18,Oracle,C5 hybrid,1.0,0.788081,0.211919,nan,nan,nan,0.86175
+load,motion and external load,54,C4 feed-forward,C1 fixed force,0.454374,0.486786,-0.032412,-0.0913661,0.013089,0.211947,1.0
+load,motion and external load,54,C5 hybrid,C3 aggregate,0.449427,0.449626,-0.000199436,-0.0013637,4.95718e-05,0.742814,1.0
+load,motion and external load,54,C5 hybrid,C4 feed-forward,0.449427,0.454374,-0.00494741,-0.0269936,0.0219102,0.904774,1.0
+load,motion and external load,54,C5 hybrid,C1 fixed force,0.449427,0.486786,-0.0373594,-0.0936174,0.00630393,0.111972,1.0
+load,motion and external load,54,C3 aggregate,C1 fixed force,0.449626,0.486786,-0.03716,-0.0933414,0.00717297,0.12147,1.0
+load,motion and external load,54,C6 robust hybrid,C5 hybrid,0.493146,0.449427,0.0437193,0.0,0.0972968,0.0509873,1.0
+load,motion and external load,54,C6 robust hybrid,C3 aggregate,0.493146,0.449626,0.0435199,-2.36983e-07,0.0970953,0.0539865,1.0
+load,motion and external load,54,C6 robust hybrid,C1 fixed force,0.493146,0.486786,0.0063599,-0.0428805,0.0471597,0.711322,1.0
+load,motion and external load,54,Oracle,C1 fixed force,0.972765,0.486786,0.485979,0.367229,0.590544,0.000499875,1.0
+load,motion and external load,54,Oracle,C5 hybrid,0.972765,0.449427,0.523339,0.398631,0.633867,0.000499875,1.0
+load,off-centre lift,18,C4 feed-forward,C1 fixed force,0.277778,0.280512,-0.00273424,-0.00615054,0.00266624,0.299925,1.0
+load,off-centre lift,18,C5 hybrid,C3 aggregate,0.277778,0.277778,0.0,0.0,0.0,1.0,0.98925
+load,off-centre lift,18,C5 hybrid,C4 feed-forward,0.277778,0.277778,0.0,-0.0064707,0.0,1.0,0.98925
+load,off-centre lift,18,C5 hybrid,C1 fixed force,0.277778,0.280512,-0.00273424,-0.00630012,0.0,0.244063,0.98925
+load,off-centre lift,18,C3 aggregate,C1 fixed force,0.277778,0.280512,-0.00273424,-0.00631632,0.0,0.230442,1.0
+load,off-centre lift,18,C6 robust hybrid,C5 hybrid,nan,0.277778,nan,nan,nan,nan,0.121
+load,off-centre lift,18,C6 robust hybrid,C3 aggregate,nan,0.277778,nan,nan,nan,nan,0.121
+load,off-centre lift,18,C6 robust hybrid,C1 fixed force,nan,0.280512,nan,nan,nan,nan,0.121
+load,off-centre lift,18,Oracle,C1 fixed force,0.0924206,0.280512,-0.188091,-0.355533,0.038285,0.0924769,1.0
+load,off-centre lift,18,Oracle,C5 hybrid,0.0924206,0.277778,-0.185357,-0.354492,0.0421468,0.100051,0.98925
+load,orientation change,18,C4 feed-forward,C1 fixed force,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+load,orientation change,18,C5 hybrid,C3 aggregate,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+load,orientation change,18,C5 hybrid,C4 feed-forward,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+load,orientation change,18,C5 hybrid,C1 fixed force,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+load,orientation change,18,C3 aggregate,C1 fixed force,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+load,orientation change,18,C6 robust hybrid,C5 hybrid,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+load,orientation change,18,C6 robust hybrid,C3 aggregate,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+load,orientation change,18,C6 robust hybrid,C1 fixed force,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+load,orientation change,18,Oracle,C1 fixed force,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+load,orientation change,18,Oracle,C5 hybrid,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+load,rotational acceleration,18,C4 feed-forward,C1 fixed force,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+load,rotational acceleration,18,C5 hybrid,C3 aggregate,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+load,rotational acceleration,18,C5 hybrid,C4 feed-forward,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+load,rotational acceleration,18,C5 hybrid,C1 fixed force,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+load,rotational acceleration,18,C3 aggregate,C1 fixed force,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+load,rotational acceleration,18,C6 robust hybrid,C5 hybrid,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+load,rotational acceleration,18,C6 robust hybrid,C3 aggregate,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+load,rotational acceleration,18,C6 robust hybrid,C1 fixed force,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+load,rotational acceleration,18,Oracle,C1 fixed force,nan,1.0,nan,nan,nan,nan,0.39825
+load,rotational acceleration,18,Oracle,C5 hybrid,nan,1.0,nan,nan,nan,nan,0.39825
+load,translation and rotation,18,C4 feed-forward,C1 fixed force,0.965105,0.945998,0.019107,0.0,0.0661269,0.706323,1.0
+load,translation and rotation,18,C5 hybrid,C3 aggregate,0.954404,0.905715,0.048689,0.0,0.138242,0.245939,1.0
+load,translation and rotation,18,C5 hybrid,C4 feed-forward,0.954404,0.965105,-0.0107009,-0.0500125,0.0,0.706323,1.0
+load,translation and rotation,18,C5 hybrid,C1 fixed force,0.954404,0.945998,0.00840609,0.0,0.0231343,0.739815,1.0
+load,translation and rotation,18,C3 aggregate,C1 fixed force,0.905715,0.945998,-0.0402829,-0.135533,0.0,0.242939,1.0
+load,translation and rotation,18,C6 robust hybrid,C5 hybrid,0.922101,0.954404,-0.0323031,-0.118397,0.0254127,0.702798,0.9915
+load,translation and rotation,18,C6 robust hybrid,C3 aggregate,0.922101,0.905715,0.0163859,-0.0121284,0.0703701,0.577262,0.9915
+load,translation and rotation,18,C6 robust hybrid,C1 fixed force,0.922101,0.945998,-0.023897,-0.116273,0.0448721,0.834384,0.9915
+load,translation and rotation,18,Oracle,C1 fixed force,1.0,0.945998,0.0540021,0.0,0.162355,0.688382,0.9745
+load,translation and rotation,18,Oracle,C5 hybrid,1.0,0.954404,0.045596,0.0,0.157084,0.688895,0.9745
+load,undisturbed,36,C4 feed-forward,C1 fixed force,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+load,undisturbed,36,C5 hybrid,C3 aggregate,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+load,undisturbed,36,C5 hybrid,C4 feed-forward,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+load,undisturbed,36,C5 hybrid,C1 fixed force,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+load,undisturbed,36,C3 aggregate,C1 fixed force,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+load,undisturbed,36,C6 robust hybrid,C5 hybrid,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+load,undisturbed,36,C6 robust hybrid,C3 aggregate,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+load,undisturbed,36,C6 robust hybrid,C1 fixed force,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+load,undisturbed,36,Oracle,C1 fixed force,nan,1.0,nan,nan,nan,nan,0.262
+load,undisturbed,36,Oracle,C5 hybrid,nan,1.0,nan,nan,nan,nan,0.262
+load,vertical lift,18,C4 feed-forward,C1 fixed force,1.0,0.945921,0.0540793,0.0,0.162422,0.688828,1.0
+load,vertical lift,18,C5 hybrid,C3 aggregate,1.0,0.960515,0.0394851,0.0,0.134847,0.696326,1.0
+load,vertical lift,18,C5 hybrid,C4 feed-forward,1.0,1.0,0.0,-0.0308264,0.0,1.0,1.0
+load,vertical lift,18,C5 hybrid,C1 fixed force,1.0,0.945921,0.0540793,0.0,0.162309,0.688828,1.0
+load,vertical lift,18,C3 aggregate,C1 fixed force,0.960515,0.945921,0.0145942,-0.0011308,0.0495276,0.754811,1.0
+load,vertical lift,18,C6 robust hybrid,C5 hybrid,1.0,1.0,0.0,0.0,0.0287817,1.0,1.0
+load,vertical lift,18,C6 robust hybrid,C3 aggregate,1.0,0.960515,0.0394851,0.0,0.149444,0.696326,1.0
+load,vertical lift,18,C6 robust hybrid,C1 fixed force,1.0,0.945921,0.0540793,0.0,0.162408,0.688828,1.0
+load,vertical lift,18,Oracle,C1 fixed force,nan,0.945921,nan,nan,nan,nan,0.47775
+load,vertical lift,18,Oracle,C5 hybrid,nan,1.0,nan,nan,nan,nan,0.47775
+shape,cuboid,108,C4 feed-forward,C1 fixed force,0.732075,0.733712,-0.0016371,-0.0301366,0.0267613,0.927768,1.0
+shape,cuboid,108,C5 hybrid,C3 aggregate,0.728826,0.729139,-0.000312244,-0.00726793,0.0113445,0.788303,1.0
+shape,cuboid,108,C5 hybrid,C4 feed-forward,0.728826,0.732075,-0.00324903,-0.0328901,0.0225996,0.812797,1.0
+shape,cuboid,108,C5 hybrid,C1 fixed force,0.728826,0.733712,-0.00488613,-0.0323608,0.0203573,0.725319,1.0
+shape,cuboid,108,C3 aggregate,C1 fixed force,0.729139,0.733712,-0.00457389,-0.0285618,0.0167417,0.684329,1.0
+shape,cuboid,108,C6 robust hybrid,C5 hybrid,0.738207,0.728826,0.0093802,-0.0202088,0.0404127,0.539365,1.0
+shape,cuboid,108,C6 robust hybrid,C3 aggregate,0.738207,0.729139,0.00906796,-0.0220331,0.0401646,0.570357,1.0
+shape,cuboid,108,C6 robust hybrid,C1 fixed force,0.738207,0.733712,0.00449407,-0.0254005,0.0349911,0.768808,1.0
+shape,cuboid,108,Oracle,C1 fixed force,1.0,0.733712,0.266288,0.183774,0.348249,0.000499875,1.0
+shape,cuboid,108,Oracle,C5 hybrid,1.0,0.728826,0.271174,0.18081,0.359401,0.000499875,1.0
+shape,cylinder,108,C4 feed-forward,C1 fixed force,0.734953,0.726486,0.00846731,-0.0186327,0.0359258,0.528868,1.0
+shape,cylinder,108,C5 hybrid,C3 aggregate,0.726266,0.718506,0.00776016,-0.00405239,0.028226,0.338915,1.0
+shape,cylinder,108,C5 hybrid,C4 feed-forward,0.726266,0.734953,-0.00868691,-0.0351387,0.0236204,0.539865,1.0
+shape,cylinder,108,C5 hybrid,C1 fixed force,0.726266,0.726486,-0.000219592,-0.0357122,0.0387868,0.962759,1.0
+shape,cylinder,108,C3 aggregate,C1 fixed force,0.718506,0.726486,-0.00797975,-0.0438847,0.0294737,0.687328,1.0
+shape,cylinder,108,C6 robust hybrid,C5 hybrid,0.765534,0.726266,0.0392681,-0.000940627,0.0763504,0.0574856,1.0
+shape,cylinder,108,C6 robust hybrid,C3 aggregate,0.765534,0.718506,0.0470282,0.00444382,0.0870027,0.0309923,1.0
+shape,cylinder,108,C6 robust hybrid,C1 fixed force,0.765534,0.726486,0.0390485,0.000312151,0.0800608,0.0489878,1.0
+shape,cylinder,108,Oracle,C1 fixed force,1.0,0.726486,0.273514,0.191383,0.360974,0.000499875,1.0
+shape,cylinder,108,Oracle,C5 hybrid,1.0,0.726266,0.273734,0.176187,0.370744,0.000499875,1.0
+shape,sphere,108,C4 feed-forward,C1 fixed force,0.725746,0.725851,-0.000104915,-0.0469346,0.0425676,0.987753,1.0
+shape,sphere,108,C5 hybrid,C3 aggregate,0.717412,0.686757,0.0306551,0.00376855,0.0649299,0.0344914,1.0
+shape,sphere,108,C5 hybrid,C4 feed-forward,0.717412,0.725746,-0.00833449,-0.036971,0.0222404,0.55886,1.0
+shape,sphere,108,C5 hybrid,C1 fixed force,0.717412,0.725851,-0.0084394,-0.0616915,0.0416208,0.722819,1.0
+shape,sphere,108,C3 aggregate,C1 fixed force,0.686757,0.725851,-0.0390945,-0.0862309,0.00322384,0.0764809,1.0
+shape,sphere,108,C6 robust hybrid,C5 hybrid,0.76874,0.717412,0.051328,0.00837006,0.0960088,0.0169958,1.0
+shape,sphere,108,C6 robust hybrid,C3 aggregate,0.76874,0.686757,0.081983,0.0364278,0.127678,0.00099975,1.0
+shape,sphere,108,C6 robust hybrid,C1 fixed force,0.76874,0.725851,0.0428886,-0.00377661,0.0896568,0.0689828,1.0
+shape,sphere,108,Oracle,C1 fixed force,0.969905,0.725851,0.244054,0.173814,0.319439,0.0005,0.99975
+shape,sphere,108,Oracle,C5 hybrid,0.969905,0.717412,0.252493,0.178569,0.333219,0.0005,0.99975

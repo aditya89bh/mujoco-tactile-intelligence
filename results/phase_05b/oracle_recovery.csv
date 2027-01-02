@@ -1,0 +1,29 @@
+family,controller,reference,oracle_advantage,recovered,low,high
+all,C3 aggregate,C1 fixed force,0.258644,-0.0648331,-0.150657,0.0160841
+all,C4 feed-forward,C1 fixed force,0.258644,9.37687e-05,-0.0837458,0.0793613
+all,C4 feed-forward,C3 aggregate,0.275413,0.0609738,-0.0149589,0.134721
+all,C5 hybrid,C1 fixed force,0.258644,-0.0220605,-0.108961,0.0677549
+all,C5 hybrid,C3 aggregate,0.275413,0.0401684,0.0054939,0.0926545
+all,C6 robust hybrid,C1 fixed force,0.258644,0.105006,0.0139999,0.193541
+all,C6 robust hybrid,C3 aggregate,0.275413,0.159499,0.0748978,0.239014
+predictable,C3 aggregate,C1 fixed force,0.183464,-0.153938,-0.321584,-0.0216268
+predictable,C4 feed-forward,C1 fixed force,0.183464,0.0957988,-0.0707733,0.266348
+predictable,C4 feed-forward,C3 aggregate,0.211706,0.216421,0.0867454,0.35058
+predictable,C5 hybrid,C1 fixed force,0.183464,0.000809693,-0.177766,0.201801
+predictable,C5 hybrid,C3 aggregate,0.211706,0.134104,0.0261239,0.282169
+predictable,C6 robust hybrid,C1 fixed force,0.183464,0.287627,0.111018,0.461017
+predictable,C6 robust hybrid,C3 aggregate,0.211706,0.382659,0.249276,0.516778
+unpredictable,C3 aggregate,C1 fixed force,0.377094,0.000854804,-0.158713,0.13189
+unpredictable,C4 feed-forward,C1 fixed force,0.377094,-0.0482759,-0.179665,0.0527789
+unpredictable,C4 feed-forward,C3 aggregate,0.376772,-0.0491727,-0.186407,0.0771925
+unpredictable,C5 hybrid,C1 fixed force,0.377094,-0.00387547,-0.164409,0.124234
+unpredictable,C5 hybrid,C3 aggregate,0.376772,-0.00473433,-0.0103126,-0.00113726
+unpredictable,C6 robust hybrid,C1 fixed force,0.377094,-0.0255121,-0.159011,0.0787277
+unpredictable,C6 robust hybrid,C3 aggregate,0.376772,-0.0263895,-0.0940231,0.0397268
+mixed,C3 aggregate,C1 fixed force,0.485979,-0.0764641,-0.203837,0.0150172
+mixed,C4 feed-forward,C1 fixed force,0.485979,-0.0666942,-0.205507,0.0257116
+mixed,C4 feed-forward,C3 aggregate,0.523139,0.00907593,-0.0493239,0.0522984
+mixed,C5 hybrid,C1 fixed force,0.485979,-0.0768745,-0.204313,0.013052
+mixed,C5 hybrid,C3 aggregate,0.523139,-0.000381229,-0.00295829,9.15704e-05
+mixed,C6 robust hybrid,C1 fixed force,0.485979,0.0130868,-0.0951161,0.101596
+mixed,C6 robust hybrid,C3 aggregate,0.523139,0.0831898,-4.1342e-07,0.184995

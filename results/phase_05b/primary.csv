@@ -1,0 +1,4 @@
+comparison,first,second,exposure_n,first_value,second_value,difference,low,high,p,covered,p_holm,demonstrated,meaningful,equivalent
+P1,C4 feed-forward,C1 fixed force,11.1155,0.72869,0.728665,2.42527e-05,-0.0207202,0.0206686,0.969503,1.0,0.969503,False,False,True
+P2,C5 hybrid,C3 aggregate,11.1155,0.72296,0.711897,0.0110629,0.00143979,0.0245678,0.0211979,1.0,0.0635936,False,False,True
+P3,C5 hybrid,C4 feed-forward,11.1155,0.72296,0.72869,-0.00573007,-0.0208007,0.0105874,0.477752,1.0,0.955504,False,False,True
