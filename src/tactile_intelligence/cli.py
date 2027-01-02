@@ -55,6 +55,10 @@ STUDIES = {
     "adaptive-latency": ("phase_05", "adaptive_latency"),
     "adaptive-robustness": ("phase_05", "adaptive_robustness"),
     "adaptive-examples": ("phase_05", "adaptive_examples"),
+    "motion-stability": ("phase_05b", "motion_validation"),
+    "motion-pilot": ("phase_05b", "motion_pilot"),
+    "motion-tuning": ("phase_05b", "motion_tuning"),
+    "motion-comparison": ("phase_05b", "motion_comparison"),
 }
 
 
