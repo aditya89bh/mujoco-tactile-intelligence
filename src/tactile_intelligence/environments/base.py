@@ -27,7 +27,8 @@ class ArmReference:
 class EnvironmentCommand:
     """Actuator-level command, held until the next one.
 
-    The bench uses ``lift_m``, the gripper's height above its grasp pose. An arm-based
+    The bench uses ``lift_m``, the gripper's height above its grasp pose; the moving bench
+    also ``side_m`` along y and ``turn_rad`` about the closing axis. An arm-based
     environment uses ``arm`` instead and may offer a disturbance rig.
     """
 
@@ -35,6 +36,8 @@ class EnvironmentCommand:
     lift_m: float = float("nan")
     arm: ArmReference | None = None
     rig_force_n: float = 0.0
+    side_m: float = 0.0
+    turn_rad: float = 0.0
 
 
 @dataclass(frozen=True)
