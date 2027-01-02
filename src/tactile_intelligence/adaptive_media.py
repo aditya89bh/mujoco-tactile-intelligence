@@ -8,6 +8,7 @@ matplotlib and an ``ffmpeg`` executable.
 from __future__ import annotations
 
 import subprocess
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -16,7 +17,6 @@ import mujoco
 import numpy as np
 
 from tactile_intelligence.config import ExperimentConfig
-from tactile_intelligence.environments.bench import GripperBench
 from tactile_intelligence.experiments.adaptive_episodes import AdaptiveResult, run_adaptive
 from tactile_intelligence.experiments.adaptive_scenarios import SEQUENCE, needed_over_time
 from tactile_intelligence.experiments.metrics import SLIP_DISPLACEMENT_M, SLIP_ROTATION_RAD
@@ -44,22 +44,37 @@ def used_share(result: AdaptiveResult) -> FloatArray:
     )
 
 
-def record(name: str, config: ExperimentConfig, made: GripController, slowdown: float) -> Shown:
-    """One episode with a rendered scene for every video frame from the lift on."""
-    bench = GripperBench(config)
-    renderer = mujoco.Renderer(bench.model, SCENE[1], SCENE[0])
+Watch = Callable[[Any, Observation, float], None]
+Play = Callable[[GripController, Watch], AdaptiveResult]
+
+
+def record(
+    name: str,
+    config: ExperimentConfig,
+    made: GripController,
+    slowdown: float,
+    play: Play | None = None,
+    view: tuple[float, float] = (0.24, 90),
+) -> Shown:
+    """One episode with a rendered scene for every video frame from the lift on.
+
+    ``play`` runs it, by default on the bench of Phase 05. ``view``: distance and azimuth.
+    """
+    renderer: mujoco.Renderer | None = None
     camera = mujoco.MjvCamera()
-    camera.distance, camera.azimuth, camera.elevation = 0.24, 90, -12
+    (camera.distance, camera.azimuth), camera.elevation = view, -12
     every = round(1 / FRAMES_PER_S / slowdown / config.controller.period_s)
     scenes: list[Image] = []
     normal: list[FloatArray] = []
     shear: list[FloatArray] = []
     count = 0
 
-    def watch(env: GripperBench, seen: Observation, time_s: float) -> None:
-        nonlocal count
+    def watch(env: Any, seen: Observation, time_s: float) -> None:
+        nonlocal count, renderer
         if time_s < LIFT_S - 1e-9:
             return
+        if renderer is None:
+            renderer = mujoco.Renderer(env.model, SCENE[1], SCENE[0])
         if count % every == 0 and seen.tactile is not None:
             camera.lookat = env.data.body("carriage").xpos
             renderer.update_scene(env.data, camera=camera)
@@ -69,9 +84,13 @@ def record(name: str, config: ExperimentConfig, made: GripController, slowdown: 
         count += 1
 
     try:
-        result = run_adaptive(config, made, bench=bench, on_control=watch)
+        if play is None:
+            result = run_adaptive(config, made, on_control=watch)
+        else:
+            result = play(made, watch)
     finally:
-        renderer.close()
+        if renderer is not None:
+            renderer.close()
     return Shown(name, result, scenes, normal, shear)
 
 
@@ -80,6 +99,9 @@ def compare_video(
     controllers: list[tuple[str, GripController]],
     path: Path,
     slowdown: float = 4.0,
+    play: Play | None = None,
+    needs: tuple[FloatArray, FloatArray] | None = None,
+    view: tuple[float, float] = (0.24, 90),
 ) -> list[AdaptiveResult]:
     """Run two controllers and save them next to each other. Returns both results."""
     import matplotlib
@@ -91,7 +113,7 @@ def compare_video(
 
     from tactile_intelligence.studies.figures import AXIS, BLUE, GRID, INK, MUTED, ORANGE, style
 
-    shown = [record(name, config, made, slowdown) for name, made in controllers]
+    shown = [record(name, config, made, slowdown, play, view) for name, made in controllers]
     frames = max(len(s.scenes) for s in shown)
     step = 1 / FRAMES_PER_S / slowdown
     figure = plt.figure(figsize=(SIZE[0] / DPI, SIZE[1] / DPI), dpi=DPI)
@@ -126,7 +148,7 @@ def compare_video(
         drawn.append((picture, pressure, arrows, verdict))
     force = figure.add_axes((0.05, 0.085, 0.42, 0.27))
     motion = figure.add_axes((0.55, 0.085, 0.42, 0.27))
-    time, need = needed_over_time(config)
+    time, need = needs or needed_over_time(config)
     force.fill_between(time, need, color=GRID, linewidth=0, label="true need")
     lines = []
     for one, colour in zip(shown, colours, strict=True):
