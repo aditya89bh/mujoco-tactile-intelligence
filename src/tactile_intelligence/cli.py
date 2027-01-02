@@ -61,6 +61,7 @@ STUDIES = {
     "motion-comparison": ("phase_05b", "motion_comparison"),
     "motion-latency": ("phase_05b", "motion_latency"),
     "motion-sensitivity": ("phase_05b", "motion_sensitivity"),
+    "motion-examples": ("phase_05b", "motion_examples"),
 }
 
 
@@ -210,6 +211,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
             adaptive_figures,
             figures,
             laboratory_figures,
+            motion_figures,
             slip_figures,
             tactile_figures,
             turn_figures,
@@ -221,4 +223,5 @@ def main(arguments: Sequence[str] | None = None) -> int:
         slip_figures.run(options.results / "phase_04", options.output)
         turn_figures.run(options.results / "phase_04b", options.output)
         adaptive_figures.run(options.results / "phase_05", options.output)
+        motion_figures.run(options.results / "phase_05b", options.output)
     return 0
