@@ -71,6 +71,7 @@ Commit counts are planning estimates, not quotas.
 | 04A (done) | Slip detection and signal processing | 30 with 04B | Detectors scored on labelled episodes; none met the target |
 | 04B (done) | Off-centre grasps on the compliant fingertip | | Cause of the failed arm check known; fingertip still not approved there |
 | 05 (done) | Adaptive controllers C2-C4 and the oracle, on the bench ([report](phase_05_report.md)) | 35 | Small gain of C3 over C1; none from the taxel pattern or from slip warnings |
+| 05B (added with approval) | Anticipatory grip: the robot's planned motion as information, on a bench that really moves ([protocol](phase_05b_experimental_protocol.md)) | 15-20 | Share of the oracle's advantage that permitted information recovers is known |
 | 06 | Warehouse sorting station | 30 | Repeated sorting cycles |
 | 07 | Delicate object handling station | 30 | Force-limited handling |
 | 08 | ROS 2 Jazzy integration | 45 | Launch tests pass on Ubuntu 24.04 |
